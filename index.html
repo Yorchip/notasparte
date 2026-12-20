@@ -1107,6 +1107,24 @@ partes_folios_a4_google_sites.html
 ¿Quieres que te genere el archivo ya renombrado como index.html y sin el aviso de Google Sites?   
 partes_folios_a4_google_sites.html
 
+deja la app que no tenga ningún logo. Que cada usuario pueda subir su propio logo en local y que se quede en local.
+
+Your HTML file is ready
+
+Icono de HTML
+index
+ HTML 
+Ya tienes index.html limpio, sin ningún logo precargado y listo para subir tanto a GitHub Pages como a Google Sites.
+
+Qué ha cambiado
+Cero logos por defecto: ni en la cabecera ni en los partes impresos aparece ningún escudo o imagen inventada.
+
+Subida de logo en local (Ajustes → Subir logo): cada usuario puede elegir su propia imagen (PNG, JPG, WebP o SVG, máx. 1,5 MB). Se convierte en el propio dispositivo y se guarda exclusivamente en su localStorage (folios_a4_logo_v1), sin subirse a ningún servidor.
+
+Reflejo automático: si hay un logo guardado, aparece en la barra superior de la app y en la cabecera de cada parte al imprimir el Folio A4; si no hay ninguno (o se pulsa Quitar logo), la cabecera queda completamente limpia.
+
+Listo para GitHub Pages: ya viene llamado index.html para que puedas subirlo directamente al repositorio.
+
 
 
 
@@ -1115,6 +1133,7 @@ partes_folios_a4_google_sites.html
 
 Gemini es una IA y puede cometer errores, incluso sobre personas. Tu privacidad y GeminiSe abre en una ventana nueva
 
+Analizando
 
 <!DOCTYPE html>
 <html lang="es">
@@ -1122,6 +1141,7 @@ Gemini es una IA y puede cometer errores, incluso sobre personas. Tu privacidad 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0f172a">
 <title>Partes de Servicio — Folios A4 (2 por hoja)</title>
 <style>
@@ -1158,8 +1178,24 @@ Gemini es una IA y puede cometer errores, incluso sobre personas. Tu privacidad 
     justify-content: space-between;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
   }
-  header h1 { margin: 0; font-size: 16px; font-weight: 700; }
-  header small { display: block; font-size: 11px; color: #94a3b8; }
+  .hdr-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .hdr-logo-img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    border-radius: 6px;
+    background: #fff;
+    padding: 2px;
+    flex-shrink: 0;
+    display: none;
+  }
+  header h1 { margin: 0; font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  header small { display: block; font-size: 11px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .icon-btn {
     background: rgba(255,255,255,0.14);
     color: #fff;
@@ -1169,6 +1205,7 @@ Gemini es una IA y puede cometer errores, incluso sobre personas. Tu privacidad 
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
+    flex-shrink: 0;
   }
   main { max-width: 820px; margin: 0 auto; padding: 12px; }
   .tab-panel { display: none; }
@@ -1188,16 +1225,6 @@ Gemini es una IA y puede cometer errores, incluso sobre personas. Tu privacidad 
     color: var(--muted);
     font-weight: 700;
     margin: 0 0 10px;
-  }
-  .notice {
-    background: #fffbeb;
-    border: 1px solid #fde68a;
-    color: #78350f;
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 12px;
-    line-height: 1.4;
-    margin-bottom: 12px;
   }
   label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px; }
   input[type="text"], input[type="date"], input[type="time"], textarea, select {
@@ -1254,6 +1281,31 @@ Gemini es una IA y puede cometer errores, incluso sobre personas. Tu privacidad 
   .btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 8px; width: auto; margin-bottom: 0; }
   .inline-action { display: flex; gap: 6px; align-items: center; }
   .inline-action input { margin-bottom: 0; flex: 1; }
+
+  .logo-preview-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    background: #f8fafc;
+  }
+  .logo-preview-box img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    display: none;
+  }
+  .logo-preview-text {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
 
   .toast {
     position: fixed;
@@ -1408,6 +1460,16 @@ Gemini es una IA y puede cometer errores, incluso sobre personas. Tu privacidad 
     padding-bottom: 2.5mm;
     margin-bottom: 2.5mm;
   }
+  .p-brand {
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+  }
+  .p-logo {
+    max-height: 11mm;
+    max-width: 18mm;
+    object-fit: contain;
+  }
   .p-title { font-size: 10.5pt; font-weight: bold; text-transform: uppercase; }
   .p-sub { font-size: 8.5pt; text-align: right; }
   table.p-grid {
@@ -1486,24 +1548,24 @@ Gemini es una IA y puede cometer errores, incluso sobre personas. Tu privacidad 
     .a4-wrapper { overflow: visible !important; padding: 0 !important; }
     .a4-page { box-shadow: none !important; margin: 0 !important; width: 210mm !important; height: 297mm !important; }
     table.p-grid th { background: #eee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .p-logo { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 </style>
 </head>
 <body>
 
 <header>
-  <div>
-    <h1>Partes de Servicio · Folios A4</h1>
-    <small id="hdr-unit">2 partes por hoja · Local</small>
+  <div class="hdr-brand">
+    <img id="hdr-logo-img" class="hdr-logo-img" alt="Logo local">
+    <div>
+      <h1>Partes de Servicio · Folios A4</h1>
+      <small id="hdr-unit">2 partes por hoja · Local</small>
+    </div>
   </div>
   <button class="icon-btn" type="button" onclick="openSettings()">Ajustes</button>
 </header>
 
 <main>
-  <div class="notice no-print">
-    Plantilla limpia y autocontenida (<strong>sin datos operativos precargados</strong>). Los folios y ajustes se guardan en el navegador (<code>localStorage</code>). Si la incrustas en <strong>Google Sites</strong> mediante <em>Insertar código</em>, recuerda usar <strong>Exportar respaldo (JSON)</strong> para no perder los folios.
-  </div>
-
   <!-- TAB 1: AÑADIR / EDITAR SERVICIO -->
   <section id="tab-form" class="tab-panel active">
     <div class="card">
@@ -1665,6 +1727,20 @@ Gemini es una IA y puede cometer errores, incluso sobre personas. Tu privacidad 
   <div class="sheet">
     <div class="sheet-handle"></div>
     <h2 style="margin:0 0 12px; font-size:17px;">Ajustes locales</h2>
+
+    <p class="card-title" style="margin-top:4px;">Logo propio (solo en este dispositivo)</p>
+    <div class="logo-preview-box">
+      <img id="settings-logo-preview" alt="Vista previa del logo">
+      <div class="logo-preview-text" id="settings-logo-text">Sin logo. Sube una imagen PNG, JPG, WebP o SVG; se guarda únicamente en el navegador de este dispositivo.</div>
+    </div>
+    <div class="row" style="margin-bottom:10px;">
+      <button class="btn btn-outline btn-sm" style="width:100%;" type="button" onclick="document.getElementById('logo-file').click()">Subir logo</button>
+      <button class="btn btn-danger btn-sm" style="width:100%;" type="button" onclick="removeLogo()">Quitar logo</button>
+    </div>
+    <input type="file" id="logo-file" accept="image/*" style="display:none" onchange="handleLogoUpload(event)">
+
+    <hr style="border:none; border-top:1px solid #e2e8f0; margin:12px 0;">
+
     <label>Operador / TIP 1</label>
     <input type="text" id="s-tip" placeholder="Opcional">
     <label>Operador / TIP 2</label>
@@ -1687,6 +1763,7 @@ Gemini es una IA y puede cometer errores, incluso sobre personas. Tu privacidad 
 <script>
 const KEY_CFG = 'folios_a4_cfg_v1';
 const KEY_FOLIOS = 'folios_a4_data_v1';
+const KEY_LOGO = 'folios_a4_logo_v1';
 
 let state = {
   polo: 'SI',
@@ -1703,6 +1780,9 @@ function getFolios() {
     const arr = JSON.parse(localStorage.getItem(KEY_FOLIOS));
     return Array.isArray(arr) ? arr : [];
   } catch { return []; }
+}
+function getLogo() {
+  try { return localStorage.getItem(KEY_LOGO) || ''; } catch { return ''; }
 }
 function saveFolios(arr) {
   localStorage.setItem(KEY_FOLIOS, JSON.stringify(arr));
@@ -1734,6 +1814,61 @@ function esc(str) {
   return String(str || '').replace(/[&<>"']/g, s => ({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   }[s]));
+}
+
+function applyLogoUI() {
+  const logo = getLogo();
+  const hdrImg = document.getElementById('hdr-logo-img');
+  const setImg = document.getElementById('settings-logo-preview');
+  const setTxt = document.getElementById('settings-logo-text');
+  if (logo) {
+    hdrImg.src = logo;
+    hdrImg.style.display = 'block';
+    setImg.src = logo;
+    setImg.style.display = 'block';
+    setTxt.textContent = 'Logo guardado en local en este navegador.';
+  } else {
+    hdrImg.removeAttribute('src');
+    hdrImg.style.display = 'none';
+    setImg.removeAttribute('src');
+    setImg.style.display = 'none';
+    setTxt.textContent = 'Sin logo. Sube una imagen PNG, JPG, WebP o SVG; se guarda únicamente en el navegador de este dispositivo.';
+  }
+}
+
+function handleLogoUpload(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  if (!file.type.startsWith('image/')) {
+    toast('Selecciona un archivo de imagen válido');
+    ev.target.value = '';
+    return;
+  }
+  if (file.size > 1500000) {
+    toast('Imagen demasiado grande (máx. 1,5 MB)');
+    ev.target.value = '';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      localStorage.setItem(KEY_LOGO, reader.result);
+      applyLogoUI();
+      renderFolioView();
+      toast('Logo guardado en local');
+    } catch {
+      toast('Sin espacio en localStorage para esa imagen');
+    }
+    ev.target.value = '';
+  };
+  reader.readAsDataURL(file);
+}
+
+function removeLogo() {
+  localStorage.removeItem(KEY_LOGO);
+  applyLogoUI();
+  renderFolioView();
+  toast('Logo eliminado');
 }
 
 function switchTab(name) {
@@ -1769,6 +1904,7 @@ function openSettings() {
   document.getElementById('s-comp').value = cfg.comp || '';
   document.getElementById('s-ind').value = cfg.ind || '';
   document.getElementById('s-unidad').value = cfg.unidad || '';
+  applyLogoUI();
   document.getElementById('settings-modal').classList.add('open');
 }
 function closeSettings() { document.getElementById('settings-modal').classList.remove('open'); }
@@ -1783,18 +1919,21 @@ function saveSettings() {
   document.getElementById('f-policias').value = [cfg.tip, cfg.comp].filter(Boolean).join(' y ');
   document.getElementById('f-indicativo').value = cfg.ind;
   applyCfg();
+  renderFolioView();
   closeSettings();
   toast('Ajustes guardados');
 }
 function wipeAllData() {
   localStorage.removeItem(KEY_CFG);
   localStorage.removeItem(KEY_FOLIOS);
+  localStorage.removeItem(KEY_LOGO);
   state.activeFolioId = null;
   ensureInitialFolio();
   clearForm();
   document.getElementById('f-policias').value = '';
   document.getElementById('f-indicativo').value = '';
   applyCfg();
+  applyLogoUI();
   refreshSelects();
   renderFoliosList();
   renderFolioView();
@@ -1922,7 +2061,7 @@ function clearForm() {
   applyCfg();
 }
 
-function renderParteBox(el, data, cfg) {
+function renderParteBox(el, data, cfg, logo) {
   if (!data) {
     el.className = 'parte-box slot-empty';
     el.innerHTML = '<span>Espacio disponible — Añadir servicio desde la pestaña Servicio</span>';
@@ -1930,9 +2069,13 @@ function renderParteBox(el, data, cfg) {
   }
   el.className = 'parte-box';
   const dir = [data.direccion, data.num ? `nº ${data.num}` : ''].filter(Boolean).join(', ') || '—';
+  const logoHtml = logo ? `<img class="p-logo" src="${logo}" alt="Logo">` : '';
   el.innerHTML = `
     <div class="p-header">
-      <div class="p-title">Parte de Servicio</div>
+      <div class="p-brand">
+        ${logoHtml}
+        <div class="p-title">Parte de Servicio</div>
+      </div>
       <div class="p-sub">${esc(cfg.unidad || '')}</div>
     </div>
     <table class="p-grid">
@@ -1981,8 +2124,9 @@ function renderFolioView() {
   const folios = ensureInitialFolio();
   const f = folios.find(x => x.id === state.activeFolioId) || folios[0];
   const cfg = getCfg();
-  renderParteBox(document.getElementById('box-top'), f.top, cfg);
-  renderParteBox(document.getElementById('box-bottom'), f.bottom, cfg);
+  const logo = getLogo();
+  renderParteBox(document.getElementById('box-top'), f.top, cfg, logo);
+  renderParteBox(document.getElementById('box-bottom'), f.bottom, cfg, logo);
 }
 
 function renderFoliosList() {
@@ -2101,11 +2245,12 @@ function importBackup(ev) {
   document.getElementById('f-fecha').value = new Date().toISOString().slice(0, 10);
   ensureInitialFolio();
   applyCfg();
+  applyLogoUI();
   refreshSelects();
   renderFolioView();
 })();
 </script>
 </body>
 </html>
-partes_folios_a4_google_sites.html
-Mostrando partes_folios_a4_google_sites.html.
+index.html
+Mostrando index.html.
