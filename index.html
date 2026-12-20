@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0f172a">
-<title>Partes de Servicio — Folios A4 (2 por hoja)</title>
+<title>Notas de Parte — Histórico e Impresión A4</title>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -27,7 +27,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
-    padding-bottom: calc(76px + var(--safe-bottom));
+    padding-bottom: calc(78px + var(--safe-bottom));
   }
   header {
     position: sticky;
@@ -41,100 +41,46 @@
     justify-content: space-between;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
   }
-  .hdr-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
+  .hdr-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .hdr-logo-img {
-    width: 34px;
-    height: 34px;
-    object-fit: contain;
-    border-radius: 6px;
-    background: #fff;
-    padding: 2px;
-    flex-shrink: 0;
-    display: none;
+    width: 34px; height: 34px; object-fit: contain; border-radius: 6px;
+    background: #fff; padding: 2px; flex-shrink: 0; display: none;
   }
   header h1 { margin: 0; font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   header small { display: block; font-size: 11px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .icon-btn {
-    background: rgba(255,255,255,0.14);
-    color: #fff;
-    border: none;
-    border-radius: 10px;
-    padding: 8px 12px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    flex-shrink: 0;
+    background: rgba(255,255,255,0.14); color: #fff; border: none; border-radius: 10px;
+    padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer; flex-shrink: 0;
   }
-  main { max-width: 820px; margin: 0 auto; padding: 12px; }
+  main { max-width: 860px; margin: 0 auto; padding: 12px; }
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
   .card {
-    background: var(--card);
-    border-radius: 14px;
-    padding: 14px;
-    margin-bottom: 12px;
-    box-shadow: 0 1px 4px rgba(15,23,42,0.06);
-    border: 1px solid #e2e8f0;
+    background: var(--card); border-radius: 14px; padding: 14px; margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.06); border: 1px solid #e2e8f0;
   }
   .card-title {
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-    color: var(--muted);
-    font-weight: 700;
-    margin: 0 0 10px;
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px;
+    color: var(--muted); font-weight: 700; margin: 0 0 10px;
   }
   label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px; }
-  input[type="text"], input[type="date"], input[type="time"], textarea, select {
-    width: 100%;
-    padding: 10px 12px;
-    font-size: 15px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: #fff;
-    color: var(--text);
-    margin-bottom: 10px;
-    font-family: inherit;
+  input[type="text"], input[type="date"], input[type="time"], input[type="search"], textarea, select {
+    width: 100%; padding: 10px 12px; font-size: 15px; border: 1px solid var(--border);
+    border-radius: 10px; background: #fff; color: var(--text); margin-bottom: 10px; font-family: inherit;
   }
   textarea { resize: vertical; min-height: 74px; }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .row-3 { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; }
-  .seg-group {
-    display: flex;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-    margin-bottom: 10px;
-  }
+  .row-3 { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; }
+  .seg-group { display: flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 10px; }
   .seg-group button {
-    flex: 1;
-    border: none;
-    background: #fff;
-    padding: 10px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #475569;
-    cursor: pointer;
+    flex: 1; border: none; background: #fff; padding: 10px; font-size: 14px;
+    font-weight: 600; color: #475569; cursor: pointer;
   }
   .seg-group button.active { background: var(--accent); color: #fff; }
   .btn {
-    width: 100%;
-    border: none;
-    border-radius: 12px;
-    padding: 12px 14px;
-    font-size: 14.5px;
-    font-weight: 700;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-bottom: 8px;
+    width: 100%; border: none; border-radius: 12px; padding: 12px 14px; font-size: 14.5px;
+    font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    gap: 8px; margin-bottom: 8px;
   }
   .btn-primary { background: var(--accent); color: #fff; }
   .btn-dark { background: var(--primary); color: #fff; }
@@ -145,260 +91,132 @@
   .inline-action { display: flex; gap: 6px; align-items: center; }
   .inline-action input { margin-bottom: 0; flex: 1; }
 
-  .logo-preview-box {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px;
-    border: 1px dashed var(--border);
-    border-radius: 10px;
-    margin-bottom: 10px;
-    background: #f8fafc;
+  .edit-banner {
+    display: none; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af;
+    border-radius: 10px; padding: 9px 12px; font-size: 12.5px; margin-bottom: 10px;
+    justify-content: space-between; align-items: center; gap: 8px;
   }
-  .logo-preview-box img {
-    width: 48px;
-    height: 48px;
-    object-fit: contain;
-    border-radius: 6px;
-    background: #fff;
-    border: 1px solid #e2e8f0;
-    display: none;
+  .edit-banner.show { display: flex; }
+
+  /* Histórico list */
+  .hist-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  .note-item {
+    border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    background: #fff; display: flex; gap: 10px; align-items: flex-start;
   }
-  .logo-preview-text {
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.35;
+  .note-item.selected { border-color: var(--accent); background: #f8fbff; }
+  .note-check {
+    width: 22px; height: 22px; accent-color: var(--accent); margin-top: 2px; flex-shrink: 0; cursor: pointer;
+  }
+  .note-body { flex: 1; min-width: 0; }
+  .note-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .note-ref { font-weight: 700; font-size: 14px; color: var(--primary); }
+  .note-date { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .note-meta { font-size: 12.5px; color: #334155; margin: 3px 0; }
+  .note-text { font-size: 12.5px; color: #475569; margin: 4px 0 8px; white-space: pre-wrap; }
+  .note-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .empty-state { text-align: center; color: var(--muted); padding: 24px 12px; font-size: 13.5px; }
+
+  .batch-bar {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    background: #0f172a; color: #fff; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;
+  }
+  .batch-bar strong { font-size: 13.5px; }
+  .badge-count {
+    background: var(--accent); color: #fff; font-size: 11px; font-weight: 700;
+    padding: 1px 6px; border-radius: 99px; margin-left: 3px;
   }
 
+  /* Logo settings */
+  .logo-preview-box {
+    display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px dashed var(--border);
+    border-radius: 10px; margin-bottom: 10px; background: #f8fafc;
+  }
+  .logo-preview-box img {
+    width: 48px; height: 48px; object-fit: contain; border-radius: 6px;
+    background: #fff; border: 1px solid #e2e8f0; display: none;
+  }
+  .logo-preview-text { font-size: 12px; color: var(--muted); line-height: 1.35; }
+
   .toast {
-    position: fixed;
-    left: 50%;
-    bottom: calc(82px + var(--safe-bottom));
-    transform: translateX(-50%);
-    background: #0f172a;
-    color: #fff;
-    padding: 10px 16px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s;
-    z-index: 90;
-    white-space: nowrap;
+    position: fixed; left: 50%; bottom: calc(82px + var(--safe-bottom)); transform: translateX(-50%);
+    background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 13px;
+    font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 90; white-space: nowrap;
   }
   .toast.show { opacity: 0.96; }
 
   nav.bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: #fff;
-    border-top: 1px solid #e2e8f0;
-    display: flex;
-    padding-bottom: var(--safe-bottom);
-    z-index: 50;
+    position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e2e8f0;
+    display: flex; padding-bottom: var(--safe-bottom); z-index: 50;
   }
   nav.bottom-nav button {
-    flex: 1;
-    border: none;
-    background: transparent;
-    padding: 10px 4px;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--muted);
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
+    flex: 1; border: none; background: transparent; padding: 10px 4px; font-size: 12px; font-weight: 600;
+    color: var(--muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
   }
   nav.bottom-nav button.active { color: var(--accent); }
   nav.bottom-nav .nav-ico { font-size: 18px; line-height: 1; }
 
-  /* Folios list */
-  .folio-item {
-    border: 1px solid #cbd5e1;
-    border-radius: 12px;
-    padding: 12px;
-    margin-bottom: 10px;
-    background: #fff;
-  }
-  .folio-item-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-weight: 700;
-    font-size: 14px;
-    margin-bottom: 6px;
-  }
-  .badge {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 99px;
-    background: #e2e8f0;
-    color: #334155;
-  }
-  .badge.full { background: #dcfce7; color: #166534; }
-  .folio-slot-preview {
-    font-size: 12px;
-    color: #475569;
-    margin: 3px 0;
-    padding-left: 6px;
-    border-left: 2px solid #cbd5e1;
-  }
-  .folio-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-
   /* Modal */
   .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(15,23,42,0.5);
-    z-index: 80;
-    display: none;
-    align-items: flex-end;
-    justify-content: center;
+    position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 80;
+    display: none; align-items: flex-end; justify-content: center;
   }
   .modal-backdrop.open { display: flex; }
   .sheet {
-    background: #fff;
-    width: 100%;
-    max-width: 600px;
-    border-radius: 20px 20px 0 0;
-    padding: 18px 16px calc(20px + var(--safe-bottom));
-    max-height: 88vh;
-    overflow-y: auto;
+    background: #fff; width: 100%; max-width: 600px; border-radius: 20px 20px 0 0;
+    padding: 18px 16px calc(20px + var(--safe-bottom)); max-height: 88vh; overflow-y: auto;
   }
   .sheet-handle { width: 40px; height: 4px; background: #cbd5e1; border-radius: 99px; margin: 0 auto 12px; }
 
-  /* A4 Sheet (2 Partes per page: Superior & Inferior) */
+  /* Print Preview A4 Pages (2 notes per sheet, auto-paginated) */
   .a4-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 6px 0 14px; }
   .a4-page {
-    width: 210mm;
-    height: 297mm;
-    background: #fff;
-    margin: 0 auto;
-    padding: 6mm;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    color: #000;
-    font-family: Arial, Helvetica, sans-serif;
+    width: 210mm; height: 297mm; background: #fff; margin: 0 auto 14px; padding: 6mm;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12); display: flex; flex-direction: column;
+    justify-content: space-between; color: #000; font-family: Arial, Helvetica, sans-serif;
+    page-break-after: always; break-after: page;
   }
+  .a4-page:last-child { page-break-after: auto; break-after: auto; margin-bottom: 0; }
   .parte-box {
-    width: 100%;
-    height: 136mm;
-    border: 1.5px solid #000;
-    padding: 4.5mm 5mm;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
+    width: 100%; height: 136mm; border: 1.5px solid #000; padding: 4.5mm 5mm;
+    display: flex; flex-direction: column; overflow: hidden;
   }
-  .cut-line {
-    border-top: 1px dashed #64748b;
-    margin: 0;
-    position: relative;
-    height: 0;
-  }
+  .cut-line { border-top: 1px dashed #64748b; margin: 0; position: relative; height: 0; }
   .cut-line::after {
-    content: "✂ Línea de corte — A4 (2 partes por folio)";
-    position: absolute;
-    top: -6.5px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #fff;
-    padding: 0 6px;
-    font-size: 7pt;
-    color: #64748b;
-    letter-spacing: 0.4px;
+    content: "✂ Línea de corte — A4 (2 notas por hoja)";
+    position: absolute; top: -6.5px; left: 50%; transform: translateX(-50%);
+    background: #fff; padding: 0 6px; font-size: 7pt; color: #64748b; letter-spacing: 0.4px;
   }
   .p-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1.5px solid #000;
-    padding-bottom: 2.5mm;
-    margin-bottom: 2.5mm;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1.5px solid #000; padding-bottom: 2.5mm; margin-bottom: 2.5mm;
   }
-  .p-brand {
-    display: flex;
-    align-items: center;
-    gap: 3mm;
-  }
-  .p-logo {
-    max-height: 11mm;
-    max-width: 18mm;
-    object-fit: contain;
-  }
+  .p-brand { display: flex; align-items: center; gap: 3mm; }
+  .p-logo { max-height: 11mm; max-width: 18mm; object-fit: contain; }
   .p-title { font-size: 10.5pt; font-weight: bold; text-transform: uppercase; }
   .p-sub { font-size: 8.5pt; text-align: right; }
-  table.p-grid {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 2.5mm;
-    table-layout: fixed;
-  }
+  table.p-grid { width: 100%; border-collapse: collapse; margin-bottom: 2.5mm; table-layout: fixed; }
   table.p-grid th, table.p-grid td {
-    border: 1px solid #000;
-    padding: 1.4mm 2mm;
-    text-align: left;
-    vertical-align: top;
-    word-wrap: break-word;
+    border: 1px solid #000; padding: 1.4mm 2mm; text-align: left; vertical-align: top; word-wrap: break-word;
   }
-  table.p-grid th {
-    background: #f1f5f9;
-    font-size: 7pt;
-    font-weight: bold;
-    text-transform: uppercase;
-  }
-  table.p-grid td {
-    font-size: 9pt;
-    height: 6mm;
-  }
+  table.p-grid th { background: #f1f5f9; font-size: 7pt; font-weight: bold; text-transform: uppercase; }
+  table.p-grid td { font-size: 9pt; height: 6mm; }
   .p-notes {
-    border: 1px solid #000;
-    padding: 2mm 2.5mm;
-    flex: 1;
-    font-size: 9pt;
-    line-height: 1.35;
-    white-space: pre-wrap;
-    margin-bottom: 2.5mm;
-    overflow: hidden;
+    border: 1px solid #000; padding: 2mm 2.5mm; flex: 1; font-size: 9pt;
+    line-height: 1.35; white-space: pre-wrap; margin-bottom: 2.5mm; overflow: hidden;
   }
-  .p-notes-label {
-    font-size: 7pt;
-    font-weight: bold;
-    text-transform: uppercase;
-    display: block;
-    margin-bottom: 1.2mm;
-  }
+  .p-notes-label { font-size: 7pt; font-weight: bold; text-transform: uppercase; display: block; margin-bottom: 1.2mm; }
   .p-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 8pt;
-    font-weight: bold;
-    border-top: 1px solid #000;
-    padding-top: 2mm;
+    display: flex; justify-content: space-between; align-items: center; font-size: 8pt;
+    font-weight: bold; border-top: 1px solid #000; padding-top: 2mm;
   }
   .chk {
-    display: inline-block;
-    width: 3.8mm;
-    height: 3.8mm;
-    border: 1px solid #000;
-    vertical-align: middle;
-    margin: 0 1mm 0 2.5mm;
+    display: inline-block; width: 3.8mm; height: 3.8mm; border: 1px solid #000;
+    vertical-align: middle; margin: 0 1mm 0 2.5mm;
   }
   .slot-empty {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #94a3b8;
-    font-size: 11pt;
-    border-style: dashed;
+    display: flex; align-items: center; justify-content: center;
+    color: #94a3b8; font-size: 11pt; border-style: dashed;
   }
 
   @page { size: A4 portrait; margin: 0; }
@@ -407,7 +225,7 @@
     header, nav.bottom-nav, .no-print, .toast, .modal-backdrop { display: none !important; }
     main { max-width: none !important; padding: 0 !important; margin: 0 !important; }
     .tab-panel { display: none !important; }
-    #tab-folio { display: block !important; }
+    #tab-print { display: block !important; }
     .a4-wrapper { overflow: visible !important; padding: 0 !important; }
     .a4-page { box-shadow: none !important; margin: 0 !important; width: 210mm !important; height: 297mm !important; }
     table.p-grid th { background: #eee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -421,41 +239,29 @@
   <div class="hdr-brand">
     <img id="hdr-logo-img" class="hdr-logo-img" alt="Logo local">
     <div>
-      <h1>Partes de Servicio · Folios A4</h1>
-      <small id="hdr-unit">2 partes por hoja · Local</small>
+      <h1>Notas de Parte</h1>
+      <small id="hdr-unit">Histórico local · Impresión A4 en lote</small>
     </div>
   </div>
   <button class="icon-btn" type="button" onclick="openSettings()">Ajustes</button>
 </header>
 
 <main>
-  <!-- TAB 1: AÑADIR / EDITAR SERVICIO -->
+  <!-- TAB 1: NUEVA NOTA (UNA SOLA) -->
   <section id="tab-form" class="tab-panel active">
-    <div class="card">
-      <p class="card-title">Destino del servicio en el folio</p>
-      <div class="row">
-        <div>
-          <label>Folio</label>
-          <select id="f-folio-select" onchange="onFolioSelectChange()"></select>
-        </div>
-        <div>
-          <label>Mitad del folio</label>
-          <div class="seg-group" id="seg-slot">
-            <button type="button" class="active" data-val="top" onclick="setSlot('top')">Superior</button>
-            <button type="button" data-val="bottom" onclick="setSlot('bottom')">Inferior</button>
-          </div>
-        </div>
-      </div>
+    <div class="edit-banner" id="edit-banner">
+      <span>Editando nota guardada en histórico</span>
+      <button type="button" class="btn btn-outline btn-sm" onclick="cancelEdit()">Cancelar</button>
     </div>
 
     <div class="card">
       <p class="card-title">Pegado rápido (texto bruto)</p>
-      <textarea id="raw-input" placeholder="Pega aquí el texto del aviso para extraer Demanda, Código (6 cifras), Ubicación, Fecha y Hora (+15 min)..."></textarea>
+      <textarea id="raw-input" placeholder="Pega aquí el aviso para extraer Demanda, Código (6 cifras), Ubicación, Fecha y Hora (+15 min)..."></textarea>
       <button class="btn btn-dark" type="button" onclick="parseRaw()">Rellenar campos automáticamente</button>
     </div>
 
     <div class="card">
-      <p class="card-title">Datos del parte</p>
+      <p class="card-title">Datos de la nota</p>
       <div class="row">
         <div>
           <label>Nº Demanda / Ref.</label>
@@ -530,60 +336,50 @@
       <label>Notas (escueto, sin repetir SIRE ni dirección)</label>
       <textarea id="f-notas" style="min-height:90px;" placeholder="Actuación realizada..."></textarea>
 
-      <button class="btn btn-primary" type="button" onclick="saveSlotToFolio()">Guardar en el folio</button>
+      <button class="btn btn-primary" type="button" onclick="saveNote()">Guardar nota en histórico</button>
       <button class="btn btn-outline" type="button" onclick="clearForm()">Limpiar formulario</button>
     </div>
   </section>
 
-  <!-- TAB 2: VISTA FOLIO A4 -->
-  <section id="tab-folio" class="tab-panel">
-    <div class="card no-print">
-      <div class="row">
-        <div>
-          <label>Folio visible</label>
-          <select id="view-folio-select" onchange="selectViewFolio(this.value)"></select>
-        </div>
-        <div style="display:flex; align-items:flex-end; gap:6px; margin-bottom:10px;">
-          <button class="btn btn-primary" style="margin-bottom:0;" type="button" onclick="printFolio()">Imprimir / PDF A4</button>
-        </div>
-      </div>
-      <div class="row">
-        <button class="btn btn-success" style="margin-bottom:0;" type="button" onclick="shareFolioWhatsApp()">Resumen WhatsApp</button>
-        <button class="btn btn-dark" style="margin-bottom:0;" type="button" onclick="exportBackup()">Exportar respaldo JSON</button>
+  <!-- TAB 2: HISTÓRICO Y SELECCIÓN -->
+  <section id="tab-hist" class="tab-panel">
+    <div class="batch-bar">
+      <strong id="sel-summary">0 notas seleccionadas</strong>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" type="button" onclick="openPrintSelected()">Ver / Imprimir lote</button>
+        <button class="btn btn-success btn-sm" type="button" onclick="shareSelectedWhatsApp()">WhatsApp</button>
       </div>
     </div>
 
-    <div class="a4-wrapper">
-      <div class="a4-page" id="a4-page">
-        <div class="parte-box" id="box-top"></div>
-        <div class="cut-line"></div>
-        <div class="parte-box" id="box-bottom"></div>
+    <div class="card">
+      <input type="search" id="hist-search" placeholder="Buscar por SIRE, demanda, dirección, fecha o texto..." oninput="renderHistory()">
+      <div class="hist-toolbar">
+        <button class="btn btn-outline btn-sm" type="button" onclick="selectAllVisible()">Seleccionar todo</button>
+        <button class="btn btn-outline btn-sm" type="button" onclick="clearSelection()">Quitar selección</button>
+        <button class="btn btn-dark btn-sm" type="button" onclick="exportBackup()">Exportar JSON</button>
+        <button class="btn btn-outline btn-sm" type="button" onclick="document.getElementById('import-file').click()">Importar JSON</button>
       </div>
+      <div id="hist-list"></div>
     </div>
   </section>
 
-  <!-- TAB 3: ARCHIVO DE FOLIOS -->
-  <section id="tab-folios" class="tab-panel">
+  <!-- TAB 3: VISTA PREVIA E IMPRESIÓN EN LOTE (A4, 2 por hoja) -->
+  <section id="tab-print" class="tab-panel">
     <div class="card no-print">
       <div class="row">
-        <button class="btn btn-primary" style="margin-bottom:0;" type="button" onclick="createNewFolio()">+ Nuevo folio vacío</button>
-        <button class="btn btn-dark" style="margin-bottom:0;" type="button" onclick="exportBackup()">Exportar JSON</button>
+        <button class="btn btn-primary" style="margin-bottom:0;" type="button" onclick="printBatch()">Imprimir / Guardar PDF</button>
+        <button class="btn btn-outline" style="margin-bottom:0;" type="button" onclick="switchTab('hist')">Volver al histórico</button>
       </div>
-      <div style="margin-top:8px;">
-        <button class="btn btn-outline" style="margin-bottom:0;" type="button" onclick="document.getElementById('import-file').click()">Importar respaldo JSON</button>
-      </div>
+      <p id="print-info" style="font-size:12px; color:var(--muted); margin:8px 0 0; text-align:center;"></p>
     </div>
-    <div class="card">
-      <p class="card-title">Folios guardados en este dispositivo</p>
-      <div id="folios-list"></div>
-    </div>
+    <div class="a4-wrapper" id="print-pages"></div>
   </section>
 </main>
 
 <nav class="bottom-nav">
-  <button type="button" class="active" data-tab="form" onclick="switchTab('form')"><span class="nav-ico">✎</span><span>Servicio</span></button>
-  <button type="button" data-tab="folio" onclick="switchTab('folio')"><span class="nav-ico">▤</span><span>Folio A4</span></button>
-  <button type="button" data-tab="folios" onclick="switchTab('folios')"><span class="nav-ico">◷</span><span>Folios</span></button>
+  <button type="button" class="active" data-tab="form" onclick="switchTab('form')"><span class="nav-ico">✎</span><span>Nueva nota</span></button>
+  <button type="button" data-tab="hist" onclick="switchTab('hist')"><span class="nav-ico">◷</span><span>Histórico<span class="badge-count" id="nav-count" style="display:none">0</span></span></button>
+  <button type="button" data-tab="print" onclick="switchTab('print')"><span class="nav-ico">▤</span><span>Imprimir</span></button>
 </nav>
 
 <div class="modal-backdrop" id="settings-modal" onclick="if(event.target===this) closeSettings()">
@@ -594,7 +390,7 @@
     <p class="card-title" style="margin-top:4px;">Logo propio (solo en este dispositivo)</p>
     <div class="logo-preview-box">
       <img id="settings-logo-preview" alt="Vista previa del logo">
-      <div class="logo-preview-text" id="settings-logo-text">Sin logo. Sube una imagen PNG, JPG, WebP o SVG; se guarda únicamente en el navegador de este dispositivo.</div>
+      <div class="logo-preview-text" id="settings-logo-text">Sin logo. Sube una imagen PNG, JPG, WebP o SVG; se guarda únicamente en este navegador.</div>
     </div>
     <div class="row" style="margin-bottom:10px;">
       <button class="btn btn-outline btn-sm" style="width:100%;" type="button" onclick="document.getElementById('logo-file').click()">Subir logo</button>
@@ -624,43 +420,27 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const KEY_CFG = 'folios_a4_cfg_v1';
-const KEY_FOLIOS = 'folios_a4_data_v1';
-const KEY_LOGO = 'folios_a4_logo_v1';
+const KEY_CFG = 'notas_parte_cfg_v2';
+const KEY_NOTES = 'notas_parte_hist_v2';
+const KEY_LOGO = 'notas_parte_logo_v2';
 
 let state = {
   polo: 'SI',
   mediable: 'NO',
-  slot: 'top',
-  activeFolioId: null
+  editingId: null,
+  selected: new Set()
 };
 
-function getCfg() {
-  try { return JSON.parse(localStorage.getItem(KEY_CFG)) || {}; } catch { return {}; }
-}
-function getFolios() {
+function getCfg() { try { return JSON.parse(localStorage.getItem(KEY_CFG)) || {}; } catch { return {}; } }
+function getNotes() {
   try {
-    const arr = JSON.parse(localStorage.getItem(KEY_FOLIOS));
+    const arr = JSON.parse(localStorage.getItem(KEY_NOTES));
     return Array.isArray(arr) ? arr : [];
   } catch { return []; }
 }
-function getLogo() {
-  try { return localStorage.getItem(KEY_LOGO) || ''; } catch { return ''; }
-}
-function saveFolios(arr) {
-  localStorage.setItem(KEY_FOLIOS, JSON.stringify(arr));
-}
-function ensureInitialFolio() {
-  let folios = getFolios();
-  if (!folios.length) {
-    folios = [{ id: 1, num: 1, top: null, bottom: null, createdAt: new Date().toISOString() }];
-    saveFolios(folios);
-  }
-  if (!state.activeFolioId || !folios.some(f => f.id === state.activeFolioId)) {
-    state.activeFolioId = folios[folios.length - 1].id;
-  }
-  return folios;
-}
+function saveNotes(arr) { localStorage.setItem(KEY_NOTES, JSON.stringify(arr)); updateNavBadge(); }
+function getLogo() { try { return localStorage.getItem(KEY_LOGO) || ''; } catch { return ''; } }
+
 function toast(msg) {
   const el = document.getElementById('toast');
   el.textContent = msg;
@@ -679,58 +459,51 @@ function esc(str) {
   }[s]));
 }
 
+function updateNavBadge() {
+  const badge = document.getElementById('nav-count');
+  const count = state.selected.size;
+  if (count > 0) { badge.textContent = count; badge.style.display = 'inline'; }
+  else { badge.style.display = 'none'; }
+  const sum = document.getElementById('sel-summary');
+  if (sum) sum.textContent = count === 1 ? '1 nota seleccionada' : `${count} notas seleccionadas`;
+}
+
 function applyLogoUI() {
   const logo = getLogo();
   const hdrImg = document.getElementById('hdr-logo-img');
   const setImg = document.getElementById('settings-logo-preview');
   const setTxt = document.getElementById('settings-logo-text');
   if (logo) {
-    hdrImg.src = logo;
-    hdrImg.style.display = 'block';
-    setImg.src = logo;
-    setImg.style.display = 'block';
+    hdrImg.src = logo; hdrImg.style.display = 'block';
+    setImg.src = logo; setImg.style.display = 'block';
     setTxt.textContent = 'Logo guardado en local en este navegador.';
   } else {
-    hdrImg.removeAttribute('src');
-    hdrImg.style.display = 'none';
-    setImg.removeAttribute('src');
-    setImg.style.display = 'none';
-    setTxt.textContent = 'Sin logo. Sube una imagen PNG, JPG, WebP o SVG; se guarda únicamente en el navegador de este dispositivo.';
+    hdrImg.removeAttribute('src'); hdrImg.style.display = 'none';
+    setImg.removeAttribute('src'); setImg.style.display = 'none';
+    setTxt.textContent = 'Sin logo. Sube una imagen PNG, JPG, WebP o SVG; se guarda únicamente en este navegador.';
   }
 }
-
 function handleLogoUpload(ev) {
   const file = ev.target.files[0];
   if (!file) return;
-  if (!file.type.startsWith('image/')) {
-    toast('Selecciona un archivo de imagen válido');
-    ev.target.value = '';
-    return;
-  }
-  if (file.size > 1500000) {
-    toast('Imagen demasiado grande (máx. 1,5 MB)');
-    ev.target.value = '';
-    return;
-  }
+  if (!file.type.startsWith('image/')) { toast('Selecciona una imagen válida'); ev.target.value = ''; return; }
+  if (file.size > 1500000) { toast('Imagen demasiado grande (máx. 1,5 MB)'); ev.target.value = ''; return; }
   const reader = new FileReader();
   reader.onload = () => {
     try {
       localStorage.setItem(KEY_LOGO, reader.result);
       applyLogoUI();
-      renderFolioView();
+      renderPrintPages();
       toast('Logo guardado en local');
-    } catch {
-      toast('Sin espacio en localStorage para esa imagen');
-    }
+    } catch { toast('Sin espacio en localStorage para esa imagen'); }
     ev.target.value = '';
   };
   reader.readAsDataURL(file);
 }
-
 function removeLogo() {
   localStorage.removeItem(KEY_LOGO);
   applyLogoUI();
-  renderFolioView();
+  renderPrintPages();
   toast('Logo eliminado');
 }
 
@@ -739,9 +512,8 @@ function switchTab(name) {
   document.querySelectorAll('nav.bottom-nav button').forEach(b => b.classList.remove('active'));
   document.getElementById('tab-' + name).classList.add('active');
   document.querySelector(`nav.bottom-nav button[data-tab="${name}"]`).classList.add('active');
-  refreshSelects();
-  if (name === 'folio') renderFolioView();
-  if (name === 'folios') renderFoliosList();
+  if (name === 'hist') renderHistory();
+  if (name === 'print') renderPrintPages();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
@@ -749,14 +521,10 @@ function setSeg(group, val) {
   state[group] = val;
   document.querySelectorAll(`#seg-${group} button`).forEach(b => b.classList.toggle('active', b.dataset.val === val));
 }
-function setSlot(slot) {
-  state.slot = slot;
-  document.querySelectorAll('#seg-slot button').forEach(b => b.classList.toggle('active', b.dataset.val === slot));
-}
 
 function applyCfg() {
   const cfg = getCfg();
-  document.getElementById('hdr-unit').textContent = cfg.unidad ? `2 partes por hoja · ${cfg.unidad}` : '2 partes por hoja · Local';
+  document.getElementById('hdr-unit').textContent = cfg.unidad ? `${cfg.unidad} · Local` : 'Histórico local · Impresión A4 en lote';
   const pol = [cfg.tip, cfg.comp].filter(Boolean).join(' y ');
   if (pol && !document.getElementById('f-policias').value) document.getElementById('f-policias').value = pol;
   if (cfg.ind && !document.getElementById('f-indicativo').value) document.getElementById('f-indicativo').value = cfg.ind;
@@ -782,24 +550,25 @@ function saveSettings() {
   document.getElementById('f-policias').value = [cfg.tip, cfg.comp].filter(Boolean).join(' y ');
   document.getElementById('f-indicativo').value = cfg.ind;
   applyCfg();
-  renderFolioView();
+  renderPrintPages();
   closeSettings();
   toast('Ajustes guardados');
 }
 function wipeAllData() {
   localStorage.removeItem(KEY_CFG);
-  localStorage.removeItem(KEY_FOLIOS);
+  localStorage.removeItem(KEY_NOTES);
   localStorage.removeItem(KEY_LOGO);
-  state.activeFolioId = null;
-  ensureInitialFolio();
+  state.selected.clear();
+  state.editingId = null;
+  document.getElementById('edit-banner').classList.remove('show');
   clearForm();
   document.getElementById('f-policias').value = '';
   document.getElementById('f-indicativo').value = '';
   applyCfg();
   applyLogoUI();
-  refreshSelects();
-  renderFoliosList();
-  renderFolioView();
+  updateNavBadge();
+  renderHistory();
+  renderPrintPages();
   closeSettings();
   toast('Todos los datos locales eliminados');
 }
@@ -841,46 +610,6 @@ function parseRaw() {
   toast('Datos extraídos');
 }
 
-function refreshSelects() {
-  const folios = ensureInitialFolio();
-  const fSel = document.getElementById('f-folio-select');
-  const vSel = document.getElementById('view-folio-select');
-  const opts = folios.map(f => {
-    const count = (f.top ? 1 : 0) + (f.bottom ? 1 : 0);
-    return `<option value="${f.id}">Folio ${pad2(f.num)} (${count}/2)</option>`;
-  }).join('');
-  fSel.innerHTML = opts;
-  vSel.innerHTML = opts;
-  fSel.value = String(state.activeFolioId);
-  vSel.value = String(state.activeFolioId);
-}
-function onFolioSelectChange() {
-  state.activeFolioId = Number(document.getElementById('f-folio-select').value);
-  const f = getFolios().find(x => x.id === state.activeFolioId);
-  if (f) {
-    if (!f.top) setSlot('top');
-    else if (!f.bottom) setSlot('bottom');
-  }
-}
-function selectViewFolio(id) {
-  state.activeFolioId = Number(id);
-  refreshSelects();
-  renderFolioView();
-}
-
-function createNewFolio() {
-  const folios = ensureInitialFolio();
-  const nextNum = folios.length ? Math.max(...folios.map(f => f.num)) + 1 : 1;
-  const nf = { id: Date.now(), num: nextNum, top: null, bottom: null, createdAt: new Date().toISOString() };
-  folios.push(nf);
-  saveFolios(folios);
-  state.activeFolioId = nf.id;
-  setSlot('top');
-  refreshSelects();
-  renderFoliosList();
-  toast(`Folio ${pad2(nextNum)} creado`);
-}
-
 function collectData() {
   return {
     demanda: document.getElementById('f-demanda').value.trim(),
@@ -899,21 +628,30 @@ function collectData() {
   };
 }
 
-function saveSlotToFolio() {
+function saveNote() {
   const data = collectData();
   if (!data.demanda && !data.sire && !data.direccion && !data.notas) {
     toast('Rellena algún dato antes de guardar');
     return;
   }
-  const folios = ensureInitialFolio();
-  const f = folios.find(x => x.id === state.activeFolioId);
-  if (!f) return;
-  f[state.slot] = data;
-  saveFolios(folios);
-  toast(`Guardado en Folio ${pad2(f.num)} (${state.slot === 'top' ? 'Superior' : 'Inferior'})`);
-  if (state.slot === 'top' && !f.bottom) setSlot('bottom');
-  refreshSelects();
-  renderFolioView();
+  const notes = getNotes();
+  if (state.editingId) {
+    const idx = notes.findIndex(n => n.id === state.editingId);
+    if (idx !== -1) {
+      notes[idx] = { ...notes[idx], ...data, updatedAt: new Date().toISOString() };
+      saveNotes(notes);
+      toast('Nota actualizada');
+    }
+    cancelEdit();
+  } else {
+    const id = Date.now();
+    notes.unshift({ id, ...data, createdAt: new Date().toISOString() });
+    state.selected.add(id);
+    saveNotes(notes);
+    clearForm();
+    toast('Guardada en histórico y añadida al lote');
+  }
+  renderHistory();
 }
 
 function clearForm() {
@@ -924,162 +662,226 @@ function clearForm() {
   applyCfg();
 }
 
-function renderParteBox(el, data, cfg, logo) {
-  if (!data) {
-    el.className = 'parte-box slot-empty';
-    el.innerHTML = '<span>Espacio disponible — Añadir servicio desde la pestaña Servicio</span>';
+function cancelEdit() {
+  state.editingId = null;
+  document.getElementById('edit-banner').classList.remove('show');
+  clearForm();
+}
+
+function editNote(id) {
+  const n = getNotes().find(x => x.id === id);
+  if (!n) return;
+  state.editingId = id;
+  document.getElementById('edit-banner').classList.add('show');
+  document.getElementById('f-demanda').value = n.demanda || '';
+  document.getElementById('f-sire').value = n.sire || '';
+  setSeg('polo', n.polo || 'SI');
+  setSeg('mediable', n.mediable || 'NO');
+  document.getElementById('f-policias').value = n.policias || '';
+  document.getElementById('f-indicativo').value = n.indicativo || '';
+  document.getElementById('f-externas').value = n.externas || '';
+  document.getElementById('f-fecha').value = n.fecha || '';
+  document.getElementById('f-inicio').value = n.inicio || '';
+  document.getElementById('f-final').value = n.final || '';
+  document.getElementById('f-direccion').value = n.direccion || '';
+  document.getElementById('f-num').value = n.num || '';
+  document.getElementById('f-notas').value = n.notas || '';
+  switchTab('form');
+}
+
+function deleteNote(id) {
+  const notes = getNotes().filter(n => n.id !== id);
+  state.selected.delete(id);
+  saveNotes(notes);
+  renderHistory();
+  toast('Nota eliminada');
+}
+
+function toggleSelect(id) {
+  if (state.selected.has(id)) state.selected.delete(id);
+  else state.selected.add(id);
+  updateNavBadge();
+  renderHistory();
+}
+
+function getFilteredNotes() {
+  const q = (document.getElementById('hist-search').value || '').trim().toLowerCase();
+  const notes = getNotes();
+  if (!q) return notes;
+  return notes.filter(n =>
+    [n.demanda, n.sire, n.direccion, n.num, n.fecha, formatDateES(n.fecha), n.notas, n.policias, n.indicativo]
+      .join(' ').toLowerCase().includes(q)
+  );
+}
+
+function selectAllVisible() {
+  getFilteredNotes().forEach(n => state.selected.add(n.id));
+  updateNavBadge();
+  renderHistory();
+}
+function clearSelection() {
+  state.selected.clear();
+  updateNavBadge();
+  renderHistory();
+}
+
+function renderHistory() {
+  updateNavBadge();
+  const box = document.getElementById('hist-list');
+  const notes = getFilteredNotes();
+  if (!notes.length) {
+    box.innerHTML = '<div class="empty-state">No hay notas en el histórico. Crea una en la pestaña <strong>Nueva nota</strong>.</div>';
     return;
   }
-  el.className = 'parte-box';
-  const dir = [data.direccion, data.num ? `nº ${data.num}` : ''].filter(Boolean).join(', ') || '—';
-  const logoHtml = logo ? `<img class="p-logo" src="${logo}" alt="Logo">` : '';
-  el.innerHTML = `
-    <div class="p-header">
-      <div class="p-brand">
-        ${logoHtml}
-        <div class="p-title">Parte de Servicio</div>
-      </div>
-      <div class="p-sub">${esc(cfg.unidad || '')}</div>
-    </div>
-    <table class="p-grid">
-      <colgroup>
-        <col style="width:26%"><col style="width:18%"><col style="width:16%"><col style="width:14%"><col style="width:26%">
-      </colgroup>
-      <tr>
-        <th>Nº Demanda</th><th>Nº SIRE</th><th>Comisiona Polo</th><th>Mediable</th><th>Indicativo</th>
-      </tr>
-      <tr>
-        <td>${esc(data.demanda || '—')}</td>
-        <td>${esc(data.sire || '—')}</td>
-        <td>${esc(data.polo || 'SI')}</td>
-        <td>${esc(data.mediable || 'NO')}</td>
-        <td>${esc(data.indicativo || '—')}</td>
-      </tr>
-      <tr>
-        <th colspan="2">Policías</th><th colspan="3">Unidades Externas</th>
-      </tr>
-      <tr>
-        <td colspan="2">${esc(data.policias || '—')}</td>
-        <td colspan="3">${esc(data.externas || '—')}</td>
-      </tr>
-      <tr>
-        <th>Fecha</th><th>Hora de Inicio</th><th>Hora Final</th><th colspan="2">Dirección / Núm.</th>
-      </tr>
-      <tr>
-        <td>${esc(formatDateES(data.fecha))}</td>
-        <td>${esc(data.inicio || '—')}</td>
-        <td>${esc(data.final || '—')}</td>
-        <td colspan="2">${esc(dir)}</td>
-      </tr>
-    </table>
-    <div class="p-notes">
-      <span class="p-notes-label">Notas / Actuación realizada</span>
-      ${esc(data.notas || '')}
-    </div>
-    <div class="p-footer">
-      <div>GENERA HORAS EXTRA: SI <span class="chk"></span> NO <span class="chk"></span></div>
-      <div>Folio A4 — 1/2 hoja</div>
-    </div>
-  `;
-}
-
-function renderFolioView() {
-  const folios = ensureInitialFolio();
-  const f = folios.find(x => x.id === state.activeFolioId) || folios[0];
-  const cfg = getCfg();
-  const logo = getLogo();
-  renderParteBox(document.getElementById('box-top'), f.top, cfg, logo);
-  renderParteBox(document.getElementById('box-bottom'), f.bottom, cfg, logo);
-}
-
-function renderFoliosList() {
-  const folios = ensureInitialFolio();
-  const box = document.getElementById('folios-list');
-  box.innerHTML = folios.slice().reverse().map(f => {
-    const full = Boolean(f.top && f.bottom);
-    const tLabel = f.top ? `${esc(f.top.sire || f.top.demanda || 'Sin ref')} · ${esc(f.top.direccion || '')} ${esc(f.top.inicio || '')}-${esc(f.top.final || '')}` : 'Libre';
-    const bLabel = f.bottom ? `${esc(f.bottom.sire || f.bottom.demanda || 'Sin ref')} · ${esc(f.bottom.direccion || '')} ${esc(f.bottom.inicio || '')}-${esc(f.bottom.final || '')}` : 'Libre';
+  box.innerHTML = notes.map(n => {
+    const isSel = state.selected.has(n.id);
+    const dir = [n.direccion, n.num ? `nº ${n.num}` : ''].filter(Boolean).join(', ') || 'Sin dirección';
+    const ref = [n.sire ? `SIRE ${n.sire}` : '', n.demanda || ''].filter(Boolean).join(' · ') || 'Nota sin ref.';
     return `
-      <div class="folio-item">
-        <div class="folio-item-head">
-          <span>Folio ${pad2(f.num)}</span>
-          <span class="badge ${full ? 'full' : ''}">${full ? 'Completo (2/2)' : `${(f.top?1:0)+(f.bottom?1:0)}/2`}</span>
-        </div>
-        <div class="folio-slot-preview"><strong>Arriba:</strong> ${tLabel}</div>
-        <div class="folio-slot-preview"><strong>Abajo:</strong> ${bLabel}</div>
-        <div class="folio-actions">
-          <button class="btn btn-primary btn-sm" onclick="openFolio(${f.id})">Ver / Imprimir A4</button>
-          <button class="btn btn-outline btn-sm" onclick="editFolioSlot(${f.id}, 'top')">Editar arriba</button>
-          <button class="btn btn-outline btn-sm" onclick="editFolioSlot(${f.id}, 'bottom')">Editar abajo</button>
-          <button class="btn btn-danger btn-sm" onclick="deleteFolio(${f.id})">Borrar</button>
+      <div class="note-item ${isSel ? 'selected' : ''}">
+        <input class="note-check" type="checkbox" ${isSel ? 'checked' : ''} onchange="toggleSelect(${n.id})">
+        <div class="note-body">
+          <div class="note-head">
+            <span class="note-ref">${esc(ref)}</span>
+            <span class="note-date">${esc(formatDateES(n.fecha))} · ${esc(n.inicio || '--:--')}-${esc(n.final || '--:--')}</span>
+          </div>
+          <div class="note-meta">${esc(dir)}</div>
+          ${n.notas ? `<div class="note-text">${esc(n.notas)}</div>` : ''}
+          <div class="note-actions">
+            <button class="btn btn-primary btn-sm" type="button" onclick="printSingle(${n.id})">Imprimir</button>
+            <button class="btn btn-outline btn-sm" type="button" onclick="editNote(${n.id})">Editar</button>
+            <button class="btn btn-danger btn-sm" type="button" onclick="deleteNote(${n.id})">Borrar</button>
+          </div>
         </div>
       </div>
     `;
   }).join('');
 }
 
-function openFolio(id) {
-  state.activeFolioId = id;
-  switchTab('folio');
-}
-function editFolioSlot(id, slot) {
-  state.activeFolioId = id;
-  setSlot(slot);
-  const f = getFolios().find(x => x.id === id);
-  const d = f && f[slot];
-  if (d) {
-    document.getElementById('f-demanda').value = d.demanda || '';
-    document.getElementById('f-sire').value = d.sire || '';
-    setSeg('polo', d.polo || 'SI');
-    setSeg('mediable', d.mediable || 'NO');
-    document.getElementById('f-policias').value = d.policias || '';
-    document.getElementById('f-indicativo').value = d.indicativo || '';
-    document.getElementById('f-externas').value = d.externas || '';
-    document.getElementById('f-fecha').value = d.fecha || '';
-    document.getElementById('f-inicio').value = d.inicio || '';
-    document.getElementById('f-final').value = d.final || '';
-    document.getElementById('f-direccion').value = d.direccion || '';
-    document.getElementById('f-num').value = d.num || '';
-    document.getElementById('f-notas').value = d.notas || '';
-  } else {
-    clearForm();
+function buildParteHtml(data, cfg, logo) {
+  if (!data) {
+    return `<div class="parte-box slot-empty"><span>Espacio libre</span></div>`;
   }
-  switchTab('form');
-}
-function deleteFolio(id) {
-  let folios = getFolios().filter(f => f.id !== id);
-  saveFolios(folios);
-  state.activeFolioId = null;
-  ensureInitialFolio();
-  refreshSelects();
-  renderFoliosList();
-  renderFolioView();
-  toast('Folio eliminado');
+  const dir = [data.direccion, data.num ? `nº ${data.num}` : ''].filter(Boolean).join(', ') || '—';
+  const logoHtml = logo ? `<img class="p-logo" src="${logo}" alt="Logo">` : '';
+  return `
+    <div class="parte-box">
+      <div class="p-header">
+        <div class="p-brand">
+          ${logoHtml}
+          <div class="p-title">Parte de Servicio</div>
+        </div>
+        <div class="p-sub">${esc(cfg.unidad || '')}</div>
+      </div>
+      <table class="p-grid">
+        <colgroup>
+          <col style="width:26%"><col style="width:18%"><col style="width:16%"><col style="width:14%"><col style="width:26%">
+        </colgroup>
+        <tr>
+          <th>Nº Demanda</th><th>Nº SIRE</th><th>Comisiona Polo</th><th>Mediable</th><th>Indicativo</th>
+        </tr>
+        <tr>
+          <td>${esc(data.demanda || '—')}</td>
+          <td>${esc(data.sire || '—')}</td>
+          <td>${esc(data.polo || 'SI')}</td>
+          <td>${esc(data.mediable || 'NO')}</td>
+          <td>${esc(data.indicativo || '—')}</td>
+        </tr>
+        <tr>
+          <th colspan="2">Policías</th><th colspan="3">Unidades Externas</th>
+        </tr>
+        <tr>
+          <td colspan="2">${esc(data.policias || '—')}</td>
+          <td colspan="3">${esc(data.externas || '—')}</td>
+        </tr>
+        <tr>
+          <th>Fecha</th><th>Hora de Inicio</th><th>Hora Final</th><th colspan="2">Dirección / Núm.</th>
+        </tr>
+        <tr>
+          <td>${esc(formatDateES(data.fecha))}</td>
+          <td>${esc(data.inicio || '—')}</td>
+          <td>${esc(data.final || '—')}</td>
+          <td colspan="2">${esc(dir)}</td>
+        </tr>
+      </table>
+      <div class="p-notes">
+        <span class="p-notes-label">Notas / Actuación realizada</span>
+        ${esc(data.notas || '')}
+      </div>
+      <div class="p-footer">
+        <div>GENERA HORAS EXTRA: SI <span class="chk"></span> NO <span class="chk"></span></div>
+        <div>A4 — 1/2 hoja</div>
+      </div>
+    </div>
+  `;
 }
 
-function printFolio() {
-  renderFolioView();
-  const f = getFolios().find(x => x.id === state.activeFolioId);
+function getNotesForPrint() {
+  const all = getNotes();
+  const sel = all.filter(n => state.selected.has(n.id));
+  return sel.reverse(); // orden cronológico al imprimir
+}
+
+function renderPrintPages() {
+  const container = document.getElementById('print-pages');
+  const info = document.getElementById('print-info');
+  const list = getNotesForPrint();
+  if (!list.length) {
+    info.textContent = 'No hay notas seleccionadas.';
+    container.innerHTML = '<div class="empty-state">Selecciona una o varias notas en <strong>Histórico</strong> para generar las hojas A4.</div>';
+    return;
+  }
+  const pages = Math.ceil(list.length / 2);
+  info.textContent = `${list.length} nota${list.length > 1 ? 's' : ''} lista${list.length > 1 ? 's' : ''} en ${pages} hoja${pages > 1 ? 's' : ''} A4 (2 por hoja).`;
+  const cfg = getCfg();
+  const logo = getLogo();
+  let html = '';
+  for (let i = 0; i < list.length; i += 2) {
+    html += `
+      <div class="a4-page">
+        ${buildParteHtml(list[i], cfg, logo)}
+        <div class="cut-line"></div>
+        ${buildParteHtml(list[i + 1] || null, cfg, logo)}
+      </div>
+    `;
+  }
+  container.innerHTML = html;
+}
+
+function openPrintSelected() {
+  if (!state.selected.size) { toast('Selecciona al menos una nota'); return; }
+  switchTab('print');
+}
+function printSingle(id) {
+  state.selected = new Set([id]);
+  updateNavBadge();
+  switchTab('print');
+}
+function printBatch() {
+  if (!state.selected.size) { toast('Selecciona al menos una nota'); return; }
+  renderPrintPages();
   const prevTitle = document.title;
-  document.title = `Partes_Folio_${pad2(f ? f.num : 1)}`;
+  document.title = `Partes_Lote_${new Date().toISOString().slice(0,10)}`;
   window.print();
   setTimeout(() => { document.title = prevTitle; }, 1000);
 }
-function shareFolioWhatsApp() {
-  const f = getFolios().find(x => x.id === state.activeFolioId);
-  if (!f) return;
-  const line = (label, d) => d
-    ? `${label}: ${d.sire || d.demanda || '-'} | ${formatDateES(d.fecha)} ${d.inicio || ''}-${d.final || ''} | ${d.direccion || ''} ${d.num || ''}\n${d.notas || ''}`
-    : `${label}: [Libre]`;
-  const txt = `FOLIO ${pad2(f.num)}\n\n${line('ARRIBA', f.top)}\n\n${line('ABAJO', f.bottom)}`;
+
+function shareSelectedWhatsApp() {
+  const list = getNotesForPrint();
+  if (!list.length) { toast('Selecciona al menos una nota'); return; }
+  const txt = list.map((n, i) => {
+    const dir = [n.direccion, n.num ? `nº ${n.num}` : ''].filter(Boolean).join(', ');
+    return `${i + 1}) ${n.sire || n.demanda || 'Sin ref'} | ${formatDateES(n.fecha)} ${n.inicio || ''}-${n.final || ''} | ${dir}\n${n.notas || ''}`;
+  }).join('\n\n');
   window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
 }
+
 function exportBackup() {
-  const payload = { cfg: getCfg(), folios: getFolios(), exportedAt: new Date().toISOString() };
+  const payload = { cfg: getCfg(), notes: getNotes(), exportedAt: new Date().toISOString() };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `respaldo_folios_a4_${new Date().toISOString().slice(0,10)}.json`;
+  a.download = `historico_notas_parte_${new Date().toISOString().slice(0,10)}.json`;
   a.click();
   toast('Respaldo JSON exportado');
 }
@@ -1091,26 +893,25 @@ function importBackup(ev) {
     try {
       const data = JSON.parse(reader.result);
       if (data.cfg) localStorage.setItem(KEY_CFG, JSON.stringify(data.cfg));
-      if (Array.isArray(data.folios)) localStorage.setItem(KEY_FOLIOS, JSON.stringify(data.folios));
-      state.activeFolioId = null;
-      ensureInitialFolio();
+      if (Array.isArray(data.notes)) localStorage.setItem(KEY_NOTES, JSON.stringify(data.notes));
+      state.selected.clear();
       applyCfg();
-      refreshSelects();
-      renderFoliosList();
-      renderFolioView();
+      updateNavBadge();
+      renderHistory();
+      renderPrintPages();
       toast('Respaldo importado');
     } catch { toast('Archivo JSON no válido'); }
+    ev.target.value = '';
   };
   reader.readAsText(file);
 }
 
 (function init() {
   document.getElementById('f-fecha').value = new Date().toISOString().slice(0, 10);
-  ensureInitialFolio();
   applyCfg();
   applyLogoUI();
-  refreshSelects();
-  renderFolioView();
+  updateNavBadge();
+  renderHistory();
 })();
 </script>
 </body>
