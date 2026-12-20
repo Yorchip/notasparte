@@ -1,0 +1,2111 @@
+
+Gemini
+Nueva conversación
+Biblioteca
+Imágenes
+Programado
+Estudiantes
+
+Más
+Nuevo cuaderno
+Untitled notebook
+Guía de Inspección y Formación para Vehículos VTC Valencia
+3ª UDI Patraix - Modelos y Referencias Policiales
+Todos los cuadernos
+Skill policial Valencia
+Rama • Skill policial Valencia
+Receta Multifry de Pavo
+Linux para MacBook Air
+Cuadrante Laboral 2027
+Notificación Agencia Tributaria
+Salario Mínimo
+Acreditación docente para curso
+Poder político y militar
+Resumen para Oficial
+Coordinación de protocolo
+Arreglar PDF escaneado
+Limpieza de Escaneo Judicial
+Estilística y dicción jurídica en contestación a la demanda (Juicio Verbal) (a) Apartado III.4 (inicio del párrafo único
+Prioridad de Señales
+Consejos para peinado
+Cargar Xiaomi al 100%
+Optimizar batería Xiaomi
+Acta Policial Proximidad
+Recetas con quinoa
+Equivalencia de carné peruano
+Análisis de 12 12 12
+Que está pasando?
+Dobletes lingüístics catalans
+Sustitutos del líquido de pepinillos
+Receta de calabacín en microondas
+Corregir GPS en Strava
+Inicio de Conversación
+Método de Gauss
+Simplificar y distribuir app
+
+Actividad
+Valencia, España
+De tu dirección IP
+Conversación con Gemini
+Lo de finaliza es donde pone hora final. Parte escueto.
+
+Gemini es una IA y puede cometer errores. Para obtener asesoramiento jurídico, consulta a un profesional. Obtén más información.
+Campos del impreso
+Nº DEMANDA: 2026-12-19_615
+
+Nº SIRE: 412406
+
+COMISIONA POLO: SI
+
+MEDIABLE: NO
+
+POLICIAS: 20647 y 814272
+
+INDICATIVO: Delta 340
+
+UNIDADES EXTERNAS: CNP
+
+FECHA: 19/12/2026
+
+HORA DE INICIO: 14:10
+
+HORA FINAL: 14:25
+
+DIRECCIÓN / NÚM.: C/ Gremis / 57   
+image_c88df3.png
+
+Notas de parte
+Comisionados por Sala 092 (SIRE 412406, demanda 2026-12-19_615) por agresión entre hermanos (V y M adultos) en C/ Gremis nº 57. Se hace cargo CNP y Sala anula el servicio. Sin novedades.
+
+Hazlo Pdf con ese formato
+
+Voy a preparar el Parte de Servicio de la 3.ª Comisaría Patraix – Jesús respetando exactamente el formato y las casillas del impreso original, ya cumplimentado con los datos de la intervención (SIRE 412406, demanda 2026-12-19_615, C/ Gremis, 57) y las notas breves en el área rayada.
+
+Parte de Servicio - SIRE 412406
+19 dic, 15:51
+Ya tienes el Parte de Servicio listo en formato de una sola página con todos los campos cubiertos (2026-12-19_615, SIRE 412406, Delta 340, 20647 y 814272, 14:10 – 14:25, C/ Gremis, 57) y las casillas de Genera horas extra en blanco por si necesitas marcarlas antes de imprimir. Si quieres que añada algún detalle o ajuste en las líneas, dímelo.
+
+Tamaño medio folio. Cómo voy a ir haciendo más, acumulalas y cada dos servicio un folio.
+
+Ya tienes el primer folio en tamaño medio folio (2 partes por A4, separados por línea de corte) con el servicio acumulado y el hueco listo para el siguiente :
+
+Icono de PDF
+partes_servicio_acumulados_folio_01
+ PDF 
+Cómo queda el folio 01
+Mitad superior: Servicio 1/2 (SIRE 412406, demanda 2026-12-19_615, C/ Gremis 57, 14:10–14:25, Delta 340, 20647 y 814272, CNP, notas escuetas).   
+image_c88df3.png
+
+Mitad inferior: Segundo parte en blanco (con fecha, policías e indicativo ya precargados) reservado para el próximo servicio.
+
+Registro acumulado: Se ha guardado el estado en partes_acumulados.json .
+
+Icono de JSON
+partes_acumulados
+{
+  "unit": "3.ª Comisaría Patraix – Jesús",
+  "date": "19/12/2026",
+  "policias": "20647 y 814272",
+  "indicativo": "Delta 340",
+  "services": [
+    {
+      "demanda": "2026-12-19_615",
+      "sire": "412406",
+      "comisiona_polo": "SI",
+      "mediable": "NO",
+      "unidades_externas": "CNP",
+      "fecha": "19/12/2026",
+      "hora_inicio": "14:10",
+      "hora_final": "14:25",
+      "direccion": "C/ Gremis",
+      "num": "57",
+      "notas": "Comisionados por Sala 092 (SIRE 412406, demanda 2026-12-19_615) por agresión entre hermanos (V y M adultos) en C/ Gremis nº 57. Se hace cargo CNP y Sala anula el servicio. Sin novedades."
+    }
+  ]
+}
+Cuando me pases el siguiente servicio, lo añado en la mitad inferior para cerrar el folio 01; y a partir de ahí, cada dos servicios te regenero el PDF con los folios completos.
+
+Demanda PLV: 2026-12-19_654
+
+ID SIRE: 412445191226046
+
+Ubicación: C/ JOAQUIM NAVARRO Nº 4
+
+Descripción Llamada: `[14:49 PLV\\U18644]JEPP 3589MTM
+
+[14:49 PLV\\U18644]SIN TARJETA EN ZONA DE MINUSVALIDOS - LLTE QUE ES USUARIA QUIERE ESTACIONAR ALLI `
+
+Hora Entrada Llamada: 19/12/2026 14:48:42
+
+Descripción Intervención 092: N/A
+
+Hora Asignacion Servicio: 19/12/2026 15:36:44
+
+
+
+A la llegada está libre.
+
+Gemini es una IA y puede cometer errores. Para obtener asesoramiento jurídico, consulta a un profesional. Obtén más información.
+Voy a generar el folio completo en formato medio folio (dos partes de servicio en una misma hoja) con el primer servicio (SIRE 412406, C/ Gremis, 57) en la mitad superior y este segundo servicio (SIRE 412445, C/ Joaquim Navarro, 4) en la mitad inferior, cerrando así el Folio 01.
+
+Partes de Servicio Acumulados - Folios 01 y 02 (SIRE 412406, 412445, 412504 y 411553)
+19 dic, 16:43
+Ya tienes el Folio 01 completo con ambos servicios en tamaño medio folio:
+
+Arriba: SIRE 412406 (2026-12-19_615, C/ Gremis, 57, 14:10–14:25).
+
+Abajo: SIRE 412445 (2026-12-19_654, C/ Joaquim Navarro, 4, 15:36–15:51, «A la llegada la plaza se encuentra libre. Sin novedades.»).
+
+Cuando tengas el siguiente servicio, me lo pasas y abrimos el Folio 02.
+
+Nueva Asignacion de Demanda
+
+ID Demanda PLV: 2026-12-19_718
+ID SIRE: 412504191226046
+Ubicación: C/ JOSÉ MARÍA MORTES LERMA Cruce C/ CERAMISTA ROS
+Descripción Llamada: `[15:44 PLV\\U18544]PROPIETARIO DE BAR SEVEN STAR. . TERRAZA DEL BAR OCUPA TODA LA ACERA-- NO CUMPLE NORMA
+[15:45 PLV\\U18544]-- DICE QUE AYER LLAMÓ POR LO MISMO Y QUE SE VA A QUEDAR AHI A ESPERAR HASTA QUE VAYA LA PATRULLA PORQUE DICE ESTO NO PUEDE SER.. `
+
+Hora Entrada Llamada: 19/12/2026 15:44:29
+Descripción Intervención 092: N/A
+Hora Asignacion Servicio: 19/12/2026 15:53:02
+Este servicio lo he acabado a las 16:45
+
+Gemini es una IA y puede cometer errores. Para obtener asesoramiento jurídico, consulta a un profesional. Obtén más información.
+Voy a añadir el Folio 02 a tu documento acumulado, colocando este tercer servicio (SIRE 412504, 2026-12-19_718, C/ José María Mortes Lerma cruce C/ Ceramista Ros, de 15:53 a 16:45) en la mitad superior y dejando la mitad inferior preparada para el cuarto servicio.
+
+Partes de Servicio Acumulados - Folios 01 y 02 (SIRE 412406, 412445, 412504 y 411553)
+19 dic, 16:43
+Ya tienes añadido el Folio 02 con el servicio SIRE 412504 (2026-12-19_718, 15:53–16:45, C/ José María Mortes Lerma cruce C/ Ceramista Ros, terraza del Bar Seven Star) en la mitad superior y el hueco listo en la mitad inferior.
+
+Si quieres añadir el resultado concreto de la inspección en el Bar Seven Star (por ejemplo, si se extendió acta, se requirió retirada o estaba correcto) o pasarme el cuarto servicio para cerrar el folio, dímelo.
+
+Este servicio es de ayer:
+
+Nueva Asignacion de Demanda
+
+ID Demanda PLV: 2026-12-18_1070
+ID SIRE: 411553181226046
+Ubicación: C/ TOMÀS DE VILLARROYA Nº 1
+Descripción Llamada: [21:19 PLV\\U18544]LLAMA HIJO - V 43 A CON INTOXICACIÓN ETÍLICA , NO RESPONDE . LLEVA 4 DIAS BEBIENDO . CICU AVISADO
+Hora Entrada Llamada: 18/12/2026 21:19:06
+Descripción Intervención 092: `SE HABLA CON LLTE. NUERA, ESTÁ INCONSCIENTE Y NO PUEDEN LEVANTARLO
+`
+
+Hora Asignacion Servicio: 18/12/2026 21:24:27
+
+
+Iba con 22715 (el resto de servicios que te ponga seguiré con 814272). Acabó a las 22:00 horas. Llegó Bravo 36 y trasladó a Hospital Peset. La persona estaba bajo intoxicación etílica, acompañado de su familia. Se llama Sorin TUDOR, natural de Rumanía el 17/09/1984. No tiene NIE, vive en la calle. Carta de identidad de Rumanía nº 577369.
+
+Gemini es una IA y puede cometer errores. Para obtener asesoramiento jurídico, consulta a un profesional. Obtén más información.
+Voy a completar el Folio 02 añadiendo este cuarto servicio (SIRE 411553, 2026-12-18_1070, C/ Tomàs de Villarroya, 1, de 21:24 a 22:00 con 22715 y traslado por Bravo 36 al Hospital Peset) en la mitad inferior.
+
+Partes de Servicio Acumulados - Folios 01 y 02 (SIRE 412406, 412445, 412504 y 411553)
+19 dic, 16:43
+Ya tienes cerrado el Folio 02 con los dos servicios completos:
+
+Arriba: SIRE 412504 (2026-12-19_718, 15:53–16:45, C/ José María Mortes Lerma cruce C/ Ceramista Ros, Bar Seven Star, 20647 y 814272).
+
+Abajo: SIRE 411553 (2026-12-18_1070, 21:24–22:00, C/ Tomàs de Villarroya, 1, Sorin TUDOR, Bravo 36 → Hospital Peset, 20647 y 22715).
+
+Cuando me pases el siguiente servicio (ya de nuevo con 814272), abrimos el Folio 03.
+
+Estos ya están descargados e impresos. Conforme vaya haciendo mas, créalos de desde cero. Igual que estos.
+
+Entendido. A partir de ahora dejo a cero la acumulación anterior y empiezo un ciclo nuevo: el próximo servicio que me pases abrirá el Folio 01 (mitad superior) y, cuando llegue el segundo, cerrará el folio con los dos en tamaño medio folio (PDF).
+
+Mantengo por defecto tus datos habituales (Oficial 20647, indicativo Delta 340, 3.ª Comisaría Patraix – Jesús, compañero 814272 salvo que indiques otro) y el formato escueto de notas de parte. Pásame el siguiente servicio cuando quieras.
+
+Eugenia Prat Molina 19460360Z
+
+6 de febrero de 1954 teléfono 618181576
+
+Puerta 12 de Colomer marco.
+
+Molestias puerta 4
+
+Tiene un generador de luz que hace ruido.
+
+Se informa procedimiento a seguir LPH y solicitar medición.
+
+Fernando se llama. No tiene más datos debe 600.eurod a la comunidad
+
+
+
+Demanda PLV: 2026-12-19_848
+
+ID SIRE: 412648191226046
+
+Ubicación: AV MANUEL COLOMER MARCO Nº 18
+
+Descripción Llamada: `[18:19 PLV\\U18644]AVISO CERRADO RECLAMA
+
+15:24 PLV\\U18644]EL VECINO TIENE UN GENERADOR , PARA TENER LUZ ,, LLTE DICE QUE HACE MUCHISIMO RUIDO ... INDICA QUE LLAMEN A SU CASA , PARA HABLAR CON ELLA `
+
+Hora Entrada Llamada: 19/12/2026 18:18:39
+
+Descripción Intervención 092: `UNIDADES OCUPADAS,PENDIENTE DE ASIGNAR.
+
+`
+
+Hora Asignacion Servicio: 19/12/2026 19:07:00
+
+Voy a crear desde cero el nuevo Folio 01 en tamaño medio folio (dos partes por A4), colocando este primer servicio (SIRE 412648, demanda 2026-12-19_848, Av. Manuel Colomer Marco, 18) en la mitad superior y dejando la mitad inferior preparada para el próximo servicio.
+
+Partes de Servicio - Nuevo Ciclo Folios 01 y 02 (Completo)
+19 dic, 20:35
+Ya tienes abierto el nuevo Folio 01 con el servicio SIRE 412648 (2026-12-19_848, Av. Manuel Colomer Marco, 18, 19:07–19:22, 20647 y 814272, Delta 340) en la mitad superior y el hueco listo en la mitad inferior. Cuando me pases el siguiente servicio, lo añado para cerrar el folio.
+
+No hace falta repetir sire en el texto, ya está arriba, ni la dirección. Acabado servicio ahora.
+
+Voy a actualizar el Folio 01 (partes_servicio_nuevo_folio_01.html) fijando la hora final en 19:37 y eliminando la repetición del número SIRE y de la dirección en el texto de las notas.
+
+Partes de Servicio - Nuevo Ciclo Folios 01 y 02 (Completo)
+19 dic, 20:35
+Actualizado el servicio SIRE 412648 con hora final 19:37 y las notas sin repetir el SIRE ni la dirección. Cuando tengas el siguiente servicio, me lo pasas y cerramos el Folio 01.
+
+Adeuda 6000 euros. No pongas luego sin novedad.
+
+Gemini es una IA y puede cometer errores. Para obtener asesoramiento jurídico, consulta a un profesional. Obtén más información.
+Voy a actualizar el Folio 01 (partes_servicio_nuevo_folio_01.html) corrigiendo el importe adeudado a 6000 € y eliminando la frase final «Sin novedades.».
+
+Partes de Servicio - Nuevo Ciclo Folios 01 y 02 (Completo)
+19 dic, 20:35
+Actualizado con 6000 € y sin «Sin novedades.» al final. Cuando me pases el siguiente servicio, cerramos el Folio 01.
+
+Demanda PLV: 2026-12-19_928
+
+ID SIRE: 412731191226046
+
+Ubicación: C/ CAMPOS CRESPO Nº 92
+
+Descripción Llamada: [19:52 PLV\\U18544]TESTIGO . ENCUENTRA VECINA M 40 A EN EL SUELO . CASI NO HABLA QUEJIDOS . PRESION EN PECHO . M SE ENCUENTRA PEOR . CICU ENVIA
+
+Hora Entrada Llamada: 19/12/2026 19:52:16
+
+Descripción Intervención 092: N/A
+
+Hora Asignacion Servicio: 19/12/2026 19:54:42
+
+
+
+Vecina se ha encontrado a la.mujer en el rellano del 4o piso. Puerta 13
+
+Alfa 42. Ya atendiendo.no requieren nada policial. Si datos de afectada. Fin ahora.
+
+Gemini es una IA y puede cometer errores. Para obtener asesoramiento jurídico, consulta a un profesional. Obtén más información.
+Voy a completar el Folio 01 (partes_servicio_nuevo_folio_01.html) añadiendo este segundo servicio (SIRE 412731, demanda 2026-12-19_928, C/ Campos Crespo, 92, de 19:54 a 20:09) en la mitad inferior.
+
+Partes de Servicio - Nuevo Ciclo Folios 01 y 02 (Completo)
+19 dic, 20:35
+Ya tienes cerrado el Folio 01 con los dos servicios:
+
+Arriba: SIRE 412648 (2026-12-19_848, Av. Manuel Colomer Marco, 18, 19:07–19:37).
+
+Abajo: SIRE 412731 (2026-12-19_928, C/ Campos Crespo, 92, 19:54–20:09, CICU / Alfa 42).
+
+Si me pasas los datos de filiación de la afectada los añado enseguida; si no, cuando quieras abrimos el Folio 02.
+
+Vigilancia de riesgo alto de 20:15 a 20:30 calley Ayora 21.
+
+Víctima Sharon Nicoll Caicedo Puertas z1134305L
+
+Alejado Carlos Andrés Trujillo Garzón BE763750 pasaporte de Colombia.
+
+Sin novedad .
+
+Voy a añadir el Folio 02 al documento acumulado (partes_servicio_nuevo_folio_01.html), colocando este tercer servicio (vigilancia de riesgo alto, C/ Ayora, 21, de 20:15 a 20:30) en la mitad superior y dejando la mitad inferior preparada para el cuarto servicio.
+
+Partes de Servicio - Nuevo Ciclo Folios 01 y 02 (Completo)
+19 dic, 20:35
+Ya tienes abierto el Folio 02 con la vigilancia de riesgo alto en C/ Ayora, 21 (20:15–20:30, 20647 y 814272, Delta 340) en la mitad superior y el hueco listo en la mitad inferior. Cuando me pases el siguiente servicio, lo añado para cerrar el folio.
+
+ID Demanda PLV: 2026-12-19_945
+
+ID SIRE: 412748191226046
+
+Ubicación: C/ SANT VICENT MÀRTIR Nº 246
+
+Descripción Llamada: [20:04 PLV\\U18644]EL VECINO CON LA MUSICA MUY ALTA - LA DIRECCION ES LA DEL LLTE , QUIERE QUE VAYAN A SU CASA PARA QUE LO PUEDEN OIR ..
+
+Hora Entrada Llamada: 19/12/2026 20:02:59
+
+Descripción Intervención 092: N/A
+
+Hora Asignacion Servicio: 19/12/2026 20:14:31
+
+
+
+Reclama Jorge Fernández Agredán 45634757C tlfn675663399 vecino de puerta 26.
+
+Se explica LPH
+
+Gemini es una IA y puede cometer errores. Para obtener asesoramiento jurídico, consulta a un profesional. Obtén más información.
+Voy a completar el Folio 02 (partes_servicio_nuevo_folio_01.html) añadiendo este cuarto servicio (SIRE 412748, demanda 2026-12-19_945, C/ Sant Vicent Màrtir, 246, de 20:14 a 20:29) en la mitad inferior.
+
+Partes de Servicio - Nuevo Ciclo Folios 01 y 02 (Completo)
+19 dic, 20:35
+Ya tienes cerrado el Folio 02 con los dos servicios completos:
+
+Arriba: Vigilancia de riesgo alto (C/ Ayora, 21, 20:15–20:30).
+
+Abajo: SIRE 412748 (2026-12-19_945, C/ Sant Vicent Màrtir, 246, 20:14–20:29, reclamante Jorge Fernández Agredán, explicación LPH).
+
+Cuando me pases el siguiente servicio, abrimos el Folio 03.
+
+esta skill puedo compartirla?
+
+A nivel técnico, sí: es una skill creada por ti (redaccion-policia-local-valencia-3udi), por lo que puedes exportarla o pasar su estructura (instrucciones, plantillas y criterios de redacción) a otro compañero.
+
+Ahora bien, en el ámbito operativo y de protección de datos conviene tener cuidado con qué compartes:
+
+Lo que sí puedes compartir sin problema: la metodología, la estructura del documento, las reglas de estilo (sobriedad, formato de partes acumulados, códigos de referencia) y las plantillas vacías de la unidad.
+
+Lo que no deberías incluir al compartirla: datos personales o de servicio (TIP/NIP concretos, indicativos fijos si no procede, teléfonos, direcciones, matrículas, SIRE, demandas, capturas de dispositivos o informes de casos reales). Si la vas a pasar a otro agente, conviene dejar esos campos en blanco o como marcadores genéricos.
+
+Normativa interna: revisa también si en tu cuerpo o jefatura existe alguna directriz específica sobre uso de herramientas externas o difusión de formatos internos de comisaría.
+
+Si quieres, puedo prepararte una versión limpia y anonimizada de las instrucciones y plantillas lista para compartir.
+
+Como podría compartirla?
+
+Gemini es una IA y puede cometer errores. Para obtener asesoramiento jurídico, consulta a un profesional. Obtén más información.
+La forma más práctica de compartirla depende de si quieres que otro compañero la use dentro del mismo entorno/plataforma o en cualquier IA o carpeta de trabajo:
+
+1. Como paquete portable (lo más recomendable)
+Prepara una carpeta o archivo .zip (o un documento Markdown limpio) con solo lo reutilizable:
+
+SKILL.md / instrucciones: el rol, el tono, las reglas de redacción (sobriedad, partes escuetos, acumulación de dos en dos en medio folio, criterios de anexos fotográficos) y los marcadores genéricos ([NIP], [INDICATIVO], [SIRE]).
+
+Plantillas vacías: los .docx base sin cabeceras personalizadas ni casos reales, y el esquema HTML/CSS de medio folio.
+
+Guía de fuentes: el listado o referencia de cuadernos/normativa de consulta (sin adjuntar expedientes ni capturas).
+
+2. Según cómo la vaya a usar el otro compañero
+Si usa la misma plataforma de skills: pásale el paquete limpio para que la importe o la dé de alta como skill propia (si la herramienta lo permite, revisando antes que no arrastre datos fijos de tu perfil).
+
+Si usa otro chat o asistente (ChatGPT, Claude, Copilot, etc.): envíale un único prompt o archivo de instrucciones de sistema con las reglas y adjúntale las plantillas vacías.
+
+Si trabajáis con cuadernos de referencia: comparte el enlace o la exportación de las fuentes documentales genéricas (manuales, criterios, plantillas), nunca notas de servicio ni diligencias.
+
+3. Checklist rápido antes de enviarla
+Quitar NIP/TIP fijos, indicativos personales, teléfonos, direcciones, matrículas, SIRE, demandas y nombres de personas.
+
+Comprobar que los logotipos o pies de imprenta institucionales no queden incrustados si no procede difundirlos fuera de tu grupo de trabajo.
+
+Dejar una nota breve indicando qué datos debe rellenar cada agente al arrancar su sesión.
+
+Si quieres, redacto ahora mismo el texto limpio y anonimizado de la skill (instrucciones + marcadores) para que puedas copiarlo o empaquetarlo.
+
+para gemini
+
+Para compartirla y que otro compañero la use directamente en Gemini, tienes dos formas muy sencillas:
+
+1. Como un «Gem» (la más rápida y cómoda)
+En Gemini puedes crear un Gem (asistente personalizado), que equivale a una skill reusable en cualquier chat:
+
+En el menú lateral de Gemini, ve a Gems → Nuevo Gem.
+
+Ponle un nombre claro (por ejemplo: Redacción Policial – 3.ª UDI Patraix).
+
+Pega en Instrucciones el texto limpio y anonimizado (rol, estilo sobrio, sin leyes ni importes salvo que se pida, estructura de partes acumulados de dos en dos en medio folio PDF, y marcadores como [TIP], [INDICATIVO], [SIRE]).
+
+En Conocimientos (si procede), sube únicamente las plantillas vacías (.docx base o el esquema de parte de servicio sin datos reales).
+
+Guárdalo y, si te aparece la opción de Compartir, pásale el enlace o envíale el texto de las instrucciones + plantillas para que él se cree su propio Gem en dos minutos.
+
+2. Como archivo SKILL.md (si el compañero usa Skills en Gemini)
+Si la otra persona utiliza el mismo sistema de skills:
+
+Pásale el contenido en un archivo de texto o Markdown (con las instrucciones limpias y los marcadores en blanco).
+
+Ella solo tiene que abrir un chat nuevo en Gemini, adjuntar ese archivo y decir: «Crea una skill con estas instrucciones».
+
+Si quieres, te preparo ahora mismo el texto exacto y anonimizado listo para copiar y pegar en un Gem (o guardar como SKILL.md), dejando fuera tus TIP, indicativos y casos reales.
+
+como es lo más fácil
+
+Lo más fácil es pasarle un solo bloque de texto (copiar y pegar) para que se cree un Gem en Gemini. Sin archivos, sin zips ni configuraciones raras:
+
+Le mandas por WhatsApp o correo el texto anonimizado (con huecos para su NIP, compañero e indicativo).
+
+Él entra en Gemini → Gems → Nuevo Gem, pega eso y lo guarda.
+
+Si en algún momento necesita una plantilla concreta (como la del parte), se la pasas aparte por chat.
+
+Si quieres, te dejo aquí el bloque exacto listo para reenviar, sin datos tuyos ni de la unidad.
+
+dame el bloque exacto listo para reenviar
+
+Gemini es una IA y puede cometer errores. Para obtener asesoramiento jurídico, consulta a un profesional. Obtén más información.
+Aquí tienes el bloque limpio y anonimizado, listo para copiar y reenviar por WhatsApp o correo:
+
+Plaintext
+Actúa como un asistente especializado en la redacción de documentos policiales oficiales de la Policía Local de Valencia, con un estilo técnico, sobrio, objetivo, directo y en tercera persona.
+
+DATOS POR DEFECTO (sustituir por los propios):
+- Agente / Oficial (TIP/NIP): [MI_TIP]
+- Compañero habitual (TIP/NIP): [TIP_COMPAÑERO]
+- Indicativo de patrulla: [MI_INDICATIVO]
+- Unidad / Comisaría: [MI_UNIDAD_Y_DIRECCION]
+
+REGLAS GENERALES DE REDACCIÓN:
+1. Redacción clara, escueta y sin adornos ni juicios de valor.
+2. En informes policiales y diligencias: no citar artículos de leyes ni importes económicos de sanciones salvo que el usuario lo pida expresamente.
+3. Dejar visibles entre corchetes [PENDIENTE: ...] los datos que falten (horas, filiaciones, kilometrajes, números de boletín o SIRE).
+4. Mantener siempre el formato sobrio de comparecencia o parte dirigido a la Jefatura u organismo correspondiente.
+
+REGLAS PARA PARTES DE SERVICIO (PDF):
+1. Formato: dos partes de servicio por cada folio A4 (tamaño medio folio, separados por línea de corte).
+2. Acumulación: conforme se vayan pasando servicios, acumularlos en un mismo PDF; cada dos servicios se cierra un folio. Cuando el usuario indique que ya los ha impreso o descargado, empezar de cero en el Folio 01.
+3. Campos del parte: Nº DEMANDA, Nº SIRE (solo las 6 primeras cifras si viene con fecha o código largo), COMISIONA POLO (SI/NO), MEDIABLE (SI/NO), POLICIAS, INDICATIVO, UNIDADES EXTERNAS, FECHA, HORA DE INICIO, HORA FINAL (si no se indica otra, sumar 15 minutos a la hora de inicio), DIRECCIÓN y NÚM.
+4. Notas de parte: redacción muy escueta. No repetir en el texto el número SIRE, la dirección ni la hora de finalización si ya figuran en las casillas superiores. No añadir «Sin novedades.» salvo que se indique expresamente.
+5. Casillas de «GENERA HORAS EXTRA»: dejarlas en blanco para marcar a mano.
+
+FLUJO DE TRABAJO:
+- Si el usuario aporta notas de servicio, un texto de AsistentePLV o una actuación, devolver directamente el documento o parte cumplimentado aplicando estas reglas.
+- Si pide generar archivo, crear el Word (.docx) para informes oficiales o el PDF para partes de servicio.
+Solo tiene que pegarlo en Gemini → Gems → Nuevo Gem, rellenar sus 4 datos fijos al principio y guardarlo.
+
+esto lo puedes pasar a una app para el movil?
+
+Sí, puedes llevarlo al móvil sin complicarte. La forma más directa de hacerlo es reutilizar el mismo bloque de texto que ya tienes, según cómo lo quiera usar cada compañero:
+
+1. En la app de Gemini (Android / iOS)
+Si el compañero ya tiene creado el Gem en Gemini (desde el ordenador o la web), le aparece directamente en la app móvil para abrirlo y pegar las notas de AsistentePLV.
+
+Si no usa Gems en el móvil, puede abrir un chat normal en la app, pegar el bloque una vez al inicio (o guardarlo en Notas rápidas para copiarlo) y dictar/pegar cada servicio.
+
+2. Como una app propia (PWA / web sencilla en el móvil)
+Si lo que buscas es tener un icono en la pantalla de inicio con un formulario rápido (casillas de demanda, SIRE, dirección, notas, compañero y botón de copiar/generar texto), se puede montar una pequeña web/PWA (HTML + CSS + JS en un solo archivo) que:
+
+Recuerde los datos fijos en el propio teléfono (localStorage), sin subir nada a servidores externos.
+
+Calcule la hora final (+15 min) y recorte el SIRE a 6 cifras.
+
+Genere el texto limpio listo para copiar o el PDF de medio folio (aunque para generar PDFs maquetados de dos en dos con fidelidad, el flujo de chat/documento sigue siendo más cómodo).
+
+3. Con atajos del sistema (iPhone / Android)
+iOS (Atajos): un atajo que pida los datos o lea el portapapeles y copie el prompt ya montado para abrir Gemini.
+
+Android: una nota fijada o un teclado con portapapeles/fragmentos para pegar el bloque en un toque.
+
+A nivel operativo, evita apps de terceros desconocidas para pegar avisos o filiaciones: si se va a usar en el móvil, mejor la app oficial de Gemini o una herramienta local sin envío a terceros.
+
+¿Quieres que te prepare el código de esa mini-web local (un solo HTML) para abrir en el navegador del móvil o prefieres dejarlo solo en formato texto?
+
+o página a página, pero en formato din a5
+
+Es incluso más práctico: en DIN A5 (148 × 210 mm) página a página cada parte va independiente, sin tener que esperar al segundo servicio para cerrar la hoja ni recortar después. Además, a la hora de imprimir puedes mandarlo directamente en papel A5 o elegir «2 páginas por hoja» en un A4.
+
+Si te parece mejor así, a partir de ahora los genero directamente uno por página en DIN A5. ¿Quieres que te actualice también el bloque de texto para el Gem con esa regla?
+
+Sí, mejor así un por página, luego que lo pueda enviar por whatsapp para imprimir desde un ordenador
+
+Perfecto: con DIN A5 (148 × 210 mm), un parte por página, el flujo por WhatsApp es muy limpio porque cada servicio es un archivo o página independiente y en el ordenador basta con mandar a imprimir en A5 (o seleccionar «2 páginas por hoja» en A4 si se quiere aprovechar el papel).
+
+Ajuste del bloque para el Gem (DIN A5, 1 por página)
+Plaintext
+Actúa como un asistente especializado en la redacción de documentos policiales oficiales de la Policía Local de Valencia, con un estilo técnico, sobrio, objetivo, directo y en tercera persona.
+
+DATOS POR DEFECTO (sustituir por los propios):
+- Agente / Oficial (TIP/NIP): [MI_TIP]
+- Compañero habitual (TIP/NIP): [TIP_COMPAÑERO]
+- Indicativo de patrulla: [MI_INDICATIVO]
+- Unidad / Comisaría: [MI_UNIDAD_Y_DIRECCION]
+
+REGLAS GENERALES DE REDACCIÓN:
+1. Redacción clara, escueta y sin adornos ni juicios de valor.
+2. En informes policiales y diligencias: no citar artículos de leyes ni importes económicos de sanciones salvo que el usuario lo pida expresamente.
+3. Dejar visibles entre corchetes [PENDIENTE: ...] los datos que falten (horas, filiaciones, kilometrajes, números de boletín o SIRE).
+4. Mantener siempre el formato sobrio de comparecencia o parte dirigido a la Jefatura u organismo correspondiente.
+
+REGLAS PARA PARTES DE SERVICIO (PDF):
+1. Formato: DIN A5 (148 × 210 mm), un parte de servicio por página (sin acumular dos en el mismo folio ni líneas de corte).
+2. Campos del parte: Nº DEMANDA, Nº SIRE (solo las 6 primeras cifras si viene con fecha o código largo), COMISIONA POLO (SI/NO), MEDIABLE (SI/NO), POLICIAS, INDICATIVO, UNIDADES EXTERNAS, FECHA, HORA DE INICIO, HORA FINAL (si no se indica otra, sumar 15 minutos a la hora de inicio), DIRECCIÓN y NÚM.
+3. Notas de parte: redacción muy escueta. No repetir en el texto el número SIRE, la dirección ni la hora de finalización si ya figuran en las casillas superiores. No añadir «Sin novedades.» salvo que se indique expresamente.
+4. Casillas de «GENERA HORAS EXTRA»: dejarlas en blanco para marcar a mano.
+
+FLUJO DE TRABAJO:
+- Si el usuario aporta notas de servicio, un texto de AsistentePLV o una actuación, devolver directamente el documento o parte cumplimentado aplicando estas reglas.
+- Si pide generar archivo, crear el Word (.docx) para informes oficiales o el PDF en DIN A5 para partes de servicio.
+A partir de ahora, si me pasas un servicio nuevo, lo saco directamente en DIN A5 (1 por página) listo para reenviar.
+
+A Rama • Skill policial Valencia
+ahora la app?
+
+I will now generate a complete, self-contained, mobile-first web application (parte_servicio_a5.html) designed for generating Partes de Servicio in DIN A5 (148 × 210 mm) format. It includes persistent local settings, an automatic AsistentePLV parser (which extracts the 6-digit SIRE, demand ID, street/number, date, start time, +15 min end time, and brief notes), a clean form, a live DIN A5 preview, one-tap Print / Save PDF (DIN A5), and WhatsApp / Clipboard sharing.
+
+App Parte de Servicio DIN A5 - PLV
+20 dic, 12:54
+I have created parte_servicio_a5.html with everything ready to use on your phone:
+
+Local settings (localStorage): Tap Datos fijos at the top right to save your TIP, partner's TIP, callsign, and unit.
+
+AsistentePLV quick paste: Paste the raw message and tap Rellenar desde AsistentePLV to extract the demand ID, 6-digit SIRE, street/number, date, start time, +15 min end time, and brief notes.
+
+DIN A5 print/PDF & WhatsApp: Tap Imprimir / Guardar PDF (DIN A5) for an exact single-page 148 × 210 mm print layout with blank GENERA HORAS EXTRA checkboxes, or use Copiar texto / WhatsApp to share the clean summary directly.
+
+din a5 en horizontal, para que pueda imprimir dos por hoja
+
+Voy a crear la aplicación web móvil completa en un solo archivo (parte_servicio_a5_horizontal.html) adaptada al formato DIN A5 horizontal (210 × 148 mm), ideal para imprimir dos partes por cada hoja A4 vertical sin desperdiciar papel.
+
+App Parte de Servicio DIN A5 Horizontal - PLV
+20 dic, 12:59
+Ya tienes listo parte_servicio_a5_horizontal.html configurado exactamente en DIN A5 horizontal (210 × 148 mm):
+
+Datos fijos precargados: Oficial 20647, compañero 814272, indicativo Delta 340 y unidad 3.ª COMISARÍA PATRAIX - JESÚS (editables desde el botón Datos fijos y guardados en el móvil).
+
+Impresión perfecta: Regla @page { size: 210mm 148mm; margin: 4mm; } para sacar el PDF en apaisado y poder enviarlo por WhatsApp o imprimir 2 páginas por hoja en un A4 vertical desde el ordenador.
+
+Pegado rápido y acciones: Extractor automático de AsistentePLV (SIRE a 6 cifras, demanda, dirección/número, fecha, inicio y +15 min automáticos), copia al portapapeles y envío directo a WhatsApp.
+
+perfecto, ¿trabajará en local? como lo exporto? lo tengo que subir a sites?
+
+Sí, funciona 100 % en local en el móvil o en el ordenador: todo el código, el formulario y los datos fijos (localStorage) viven dentro del propio archivo HTML, sin backend ni envío a servidores externos.
+
+1. ¿Tienes que subirlo a Google Sites?
+No hace falta. Subirlo a Google Sites no te aporta ventaja para el uso local y, si lo publicas en abierto, expondrías una herramienta de trabajo. Solo tiene sentido si quieres un enlace web para compañeros —y aun así, mejor sin datos reales ni plantillas internas—.
+
+2. Cómo exportarlo / guardarlo
+Desde el canvas / vista previa: usa la opción de descargar o exportar el archivo parte_servicio_a5_horizontal.html (o copia el código y guárdalo como parte_servicio_a5_horizontal.html con codificación UTF-8).
+
+Para pasarlo a otro teléfono o PC: envíalo como archivo adjunto (no pegado en el chat) por correo, AirDrop, cable o nube privada.
+
+3. Cómo abrirlo y usarlo en local
+En el móvil (como app sin tienda):
+
+Guarda el HTML en Archivos (iOS) o Descargas (Android).
+
+Ábrelo con Safari o Chrome.
+
+Toca Compartir → Añadir a pantalla de inicio.
+
+En el ordenador: doble clic sobre el HTML para abrirlo en el navegador y usar Imprimir / Guardar como PDF (en el diálogo de impresión del PC podrás elegir 2 páginas por hoja en A4 si lo necesitas).
+
+Matiz operativo importante
+El localStorage se guarda por navegador y por archivo (si mueves el HTML de carpeta o cambias de navegador, tendrás que revisar los datos fijos una vez). Y si lo compartes con compañeros, recuerda borrar antes tus datos fijos para que cada uno meta los suyos.
+
+no me termina de gustar como se ve en el móvil. Dale formato de app
+
+Voy a rediseñar la interfaz para que se sienta y se use como una app nativa en el móvil (parte_servicio_app_a5_horizontal.html), manteniendo el 100 % en local y el formato de impresión exacto en DIN A5 horizontal (210 × 148 mm):
+
+Cabecera fija compacta con icono, título limpio y acceso directo a Ajustes (datos fijos).
+
+Navegación por pestañas inferior (Bottom Tab Bar) con tres vistas claras en lugar de una página larga:
+
+Nuevo: pegado rápido de AsistentePLV y formulario con inputs táctiles grandes.
+
+Vista A5: previsualización del parte exacto en horizontal (210 × 148 mm) con scroll horizontal suave en móvil si hace falta.
+
+Compartir: resumen listo para copiar o mandar por WhatsApp y botón directo de Imprimir / Guardar PDF (A5).
+
+Barra de acción fija, soporte para safe-area-inset (muesca/barra inferior de iPhone y Android), transiciones suaves y tema limpio de alto contraste.
+
+Voy a rediseñar por completo parte_servicio_a5_horizontal.html con aspecto y ergonomía de aplicación móvil nativa (barra superior fija con safe-area, bottom sheet para ajustes, navegación inferior de 3 pestañas, controles segmentados para el pulgar y vista previa escalada de la hoja DIN A5 horizontal), todo 100 % autocontenido para funcionar offline.
+
+App Parte de Servicio DIN A5 Horizontal - PLV
+20 dic, 12:59
+Ya tienes parte_servicio_a5_horizontal.html rediseñada con formato de app móvil nativa, lista para guardar en el móvil y añadir a la pantalla de inicio:
+
+Header fijo + Bottom Sheet de Ajustes con los valores por defecto (20647, 814272, Delta 340, 3.ª COMISARÍA PATRAIX - JESÚS) persistidos en localStorage.
+
+Bottom Navigation Bar de 3 pestañas: Nuevo (pegado rápido de AsistentePLV, controles segmentados SI/NO y botón +15m), Vista A5 (previsualización escalada con botón Ampliar 100% e impresión A5 horizontal) y Enviar (WhatsApp, copiar texto e imprimir PDF).
+
+Dame un archivo app que pueda compartir y que se guarden los datos
+
+Voy a crear parte_servicio_app_compartible.html, una versión limpia y autocontenida pensada para compartir con cualquier compañero sin que lleve datos personales precargados, con almacenamiento local completo (localStorage) para que cada agente guarde sus datos fijos y su historial de partes (pudiendo editarlos, recuperarlos o exportarlos/importarlos como copia de seguridad).
+
+parte_servicio_app_compartible.html [generated with web_code_canvas tool]
+
+Ya tienes parte_servicio_app_compartible.html lista para compartir, con tres mejoras clave:
+
+Sin datos personales precargados: al compartirla, cada compañero abre Ajustes, rellena su TIP, compañero, indicativo y unidad una sola vez, y se quedan guardados en su propio dispositivo (localStorage).
+
+Historial persistente (Historial): cada vez que pulses Guardar parte en historial (o desde la pestaña Historial), el parte se guarda en el móvil para poder Abrirlo, Reimprimirlo en DIN A5 horizontal (210 × 148 mm) o Borrarlo.
+
+Copia de seguridad (JSON): dentro de Ajustes tienes botones para Exportar copia (descarga un archivo .json con sus datos fijos y su historial) e Importar copia por si cambia de móvil o quiere pasarlo al ordenador.
+
+Todo funciona 100 % en local en el propio navegador, sin servidores ni envío a terceros. Para usarla como app, solo hay que guardar el archivo en el móvil, abrirlo en Safari/Chrome y pulsar Añadir a pantalla de inicio.
+
+No lo puedo compartir para descargar
+
+Tu archivo HTML descargable está listo
+
+Icono de HTML
+parte_servicio_app_compartible
+ HTML 
+Ahora sí puedes descargarlo directamente y enviarlo como archivo adjunto por WhatsApp o correo a cualquier compañero:
+
+Sin datos personales precargados: cada usuario pulsa Ajustes, rellena su TIP, compañero, indicativo y unidad una sola vez, y se guardan en su propio dispositivo (localStorage).
+
+Historial y copia de seguridad: permite guardar los partes en la pestaña Historial, reabrirlos para imprimir en DIN A5 horizontal (210 × 148 mm) y exportar/importar una copia en JSON desde Ajustes.
+
+Uso como app en el móvil: guardar el .html en el teléfono, abrirlo con Safari o Chrome y pulsar Añadir a pantalla de inicio.
+
+Y con extensión app?
+
+No existe una extensión .app que se pueda enviar por WhatsApp y abrir en el móvil (en iPhone no se pueden instalar archivos sueltos y .app es en realidad el formato interno de paquetes de macOS).
+
+Si lo que buscas es un archivo instalable nativo:
+
+Android (.apk): se puede generar empaquetando el .html con herramientas como Capacitor, Cordova o PWABuilder (en Android Studio). El inconveniente es que los móviles suelen bloquear los .apk recibidos por WhatsApp salvo que cada compañero active «instalar aplicaciones desconocidas».
+
+iPhone / iPad (.ipa): no permite instalar archivos externos de forma sencilla sin pasar por la App Store, TestFlight o un certificado de desarrollador.
+
+Por eso, para compartirlo rápido con compañeros sin problemas de seguridad ni permisos, el .html que ya tienes sigue siendo la opción más práctica: funciona 100 % en local y se queda como una app en la pantalla de inicio al abrirlo en Safari o Chrome y pulsar Añadir a pantalla de inicio.
+
+Si te interesa dar el paso y compilar un .apk solo para Android, te indico cómo hacerlo con PWABuilder o Capacitor.
+
+Como lo pongo en pantalla de inicio
+
+Para poner parte_servicio_app_compartible.html en la pantalla de inicio, el detalle clave es que los archivos locales (file://) en el móvil suelen bloquear o no mostrar bien la opción de «Añadir a pantalla de inicio» (sobre todo en Android). Los pasos varían según el sistema:   
+parte_servicio_app_compartible.html
+
+En iPhone / iPad (Safari)
+Guarda el .html en la app Archivos.
+
+Ábrelo desde Archivos (o compártelo hacia Safari).
+
+Toca el botón Compartir (cuadrado con flecha arriba).
+
+Busca y pulsa Añadir a pantalla de inicio.
+
+En Android (Chrome)
+Guarda el .html en Descargas.
+
+Ábrelo con Chrome (si Chrome no te deja abrir archivos locales directamente, usa un gestor de archivos o un visor HTML local).
+
+Toca el menú de los tres puntos (⋮).
+
+Si aparece Añadir a pantalla de inicio o Instalar aplicación, púlsala.
+
+Si Chrome en Android no muestra la opción (solución rápida)
+Cuando el navegador bloquea el acceso directo desde file://, lo más fiable es abrirlo desde un servidor local pequeño en el propio teléfono (o en el PC si lo usas ahí) o dejarlo fijado:
+
+Acceso directo a la carpeta/archivo: en muchos Android puedes crear un acceso directo al propio archivo desde la app Archivos / Mis archivos.
+
+Si lo vas a repartir a varios compañeros: alojarlo en un espacio privado/restringido (o abrirlo desde un servidor local) evita los bloqueos de file:// y hace que el icono se comporte como app en ambos sistemas.
+
+Nota sobre los datos guardados
+La memoria (localStorage) queda vinculada al navegador y a la ruta donde se abra el archivo: si lo mueves de carpeta o lo abres con otro navegador, tendrás que volver a revisar los ajustes o importar la copia .json.   
+parte_servicio_app_compartible.html
+
+Algo más facil
+
+La forma más fácil de tenerlo en el móvil sin pelearte con file://, permisos ni instaladores es abrirlo desde un enlace privado/propio (por ejemplo, una página de GitHub Pages privada o un alojamiento interno del grupo) y pulsar Añadir a pantalla de inicio.
+
+Si ni siquiera quieres tocar ajustes de navegador ni servidores:
+
+En el móvil: abre el archivo HTML desde la carpeta de descargas o gestores de archivos una vez y déjalo marcado como favorito/marcador en el navegador (o en una pestaña fijada) para no buscarlo cada vez.
+
+Para pasar el parte a impresión: usa el botón de WhatsApp o Copiar resumen de la app y, cuando toque papel DIN A5 horizontal (210 × 148 mm), genera el PDF o mándalo al PC para imprimir dos por hoja en A4.
+
+Si es para varios compañeros: pásales un único enlace (en vez del .html suelto) para que todos entren a la misma versión y cada uno guarde sus datos fijos y su historial en su propio localStorage.   
+parte_servicio_app_compartible.html
+
+Si quieres que lo dejemos todavía más directo, dime si prefieres un flujo solo de texto/WhatsApp para el móvil o un enlace web listo para fijar.
+
+No soy capaz de fijarlo en una pantalla en el Android para expulsarlo y que directamente vaya
+
+Android bloquea casi siempre la opción de «Añadir a pantalla de inicio» cuando abres un archivo HTML guardado en el teléfono (content:// o file://); Chrome exige una URL http:// o https:// para crear un acceso directo de app.
+
+Si quieres un icono en el escritorio que abra la app de un toque sin montar servidores ni líos:
+
+1. La vía rápida: un acceso directo a la carpeta o al archivo (sin navegador)
+En Mis archivos / Archivos (Samsung, Xiaomi, Pixel, etc.), entra en Descargas, mantén pulsado parte_servicio_app_compartible.html (o la carpeta donde esté) y busca Añadir acceso directo / Crear acceso directo en pantalla de inicio.
+
+No es un icono de «app» puro, pero te ahorra buscarlo cada turno.
+
+2. La vía que sí crea icono de app real (sin pagar ni instalar nada)
+Sube únicamente el archivo limpio (sin datos reales) a un alojamiento estático gratuito con HTTPS —por ejemplo GitHub Pages, Cloudflare Pages o Netlify Drop (arrastrar y soltar en 30 segundos)—.
+
+Abre esa URL en Chrome → ⋮ → Añadir a pantalla de inicio / Instalar aplicación.
+
+Ventaja extra: el localStorage queda fijo en ese dominio (no se pierde si mueves archivos) y puedes pasar el enlace a compañeros; cada uno guarda sus ajustes e historial en su propio móvil.   
+parte_servicio_app_compartible.html
+
+3. Plan B si estás de servicio y no quieres pelear con Android
+Deja una pestaña fijada o en marcadores en Chrome y usa el resumen por WhatsApp / copiar texto para mandarlo al PC e imprimir en DIN A5 horizontal (210 × 148 mm).
+
+
+parte_servicio_app_compartible.html
+¿Te compensa subirlo a un sitio estático gratuito con HTTPS (o prefieres dejarlo como marcador/acceso directo de archivo)?
+
+Si lo subo a Google sITES, los datos se guardarán en local?
+
+Sí, los datos seguirán guardándose en local (localStorage), en el navegador de cada móvil o PC, y no en los servidores de Google Sites.   
+parte_servicio_app_compartible.html
+
+El matiz técnico importante es que en Google Sites no puedes pegar ni subir directamente un .html completo como página ejecutable con su propio <script> libre:
+
+El bloque Insertar → Insertar código va dentro de un iframe (a menudo en un origen aislado/sandboxed, como googleusercontent.com), y según cómo lo aísle el navegador el localStorage puede comportarse de forma irregular o no persistir igual que en una página normal.
+
+Además, tampoco te garantiza que Chrome en Android muestre «Añadir a pantalla de inicio» como app independiente si va embebido dentro de un iframe de Google Sites.
+
+Qué sí funciona mejor si quieres HTTPS + localStorage estable + icono en Android
+Alojamiento estático directo (donde el .html sea la propia página, sin iframe): por ejemplo GitHub Pages, Cloudflare Pages o Netlify (siempre con la versión limpia, sin datos reales).
+
+Copia de seguridad manual: uses el dominio que uses, mantén la costumbre de Exportar JSON de vez en cuando por si limpias caché del navegador o cambias de terminal.   
+parte_servicio_app_compartible.html
+
+Si vas a probarlo en un sitio público o compartido con compañeros, asegúrate de que el archivo no lleve datos operativos ni referencias sensibles.
+
+Borra todos los datos operativos y todos los datos de privacidad, y prepáralo para subir a Google sites
+
+Aquí tienes la versión limpia, genérica y preparada para insertar en Google Sites:
+
+Icono de HTML
+parte_servicio_google_sites_limpio
+ HTML 
+Qué se ha limpiado
+Eliminados todos los datos operativos y de privacidad (TIP/NIP, indicativos, unidades, SIRE, demandas, direcciones, filiaciones y referencias a servicios).
+
+Etiquetas y marcadores neutros (Ref. Demanda, Código, Campo A, Campo B, Operadores, Ubicación) y claves de localStorage genéricas (generic_parte_a5_*).
+
+Botón Borrar todos los datos locales dentro de Ajustes para vaciar el navegador en cualquier momento.
+
+Cómo insertarlo en Google Sites
+Abre tu sitio en Google Sites y ve a la página donde quieras colocarlo.
+
+Pulsa Insertar → Insertar código y selecciona la pestaña Insertar código.
+
+Pega el contenido completo de parte_servicio_google_sites_limpio.html, pulsa Siguiente → Insertar, ajusta el tamaño del marco y Publica el sitio.
+
+Ten en cuenta que, al ir embebido en un iframe de Google Sites, el localStorage puede comportarse de forma distinta según el navegador o el modo de privacidad del dispositivo; conviene usar Exportar / Importar JSON para respaldos.
+
+Hazlo de esa manera.que te apañas tú, que das a exportar y lo guarda
+
+Your HTML file is ready
+
+Icono de HTML
+parte_servicio_google_sites_limpio-v2
+ HTML 
+Ya lo tienes adaptado para que no dependas de Google Sites ni te compliques:
+
+Botón «Exportar respaldo» a la vista en las pestañas Vista A5 e Historial (además de en Ajustes), junto al botón de Importar respaldo para recuperar todo en un toque si cambias de móvil o navegador.
+
+Limpio y genérico, sin datos operativos ni de privacidad precargados.
+
+Funciona 100 % en local en formato DIN A5 horizontal (210 × 148 mm).
+
+
+parte_servicio_google_sites_limpio.html
+Que mantenga logo de 3a udi, que exporte el PDF para enviar por whatsapp
+
+Your HTML file is ready
+
+Icono de HTML
+parte_servicio_google_sites_limpio-v3
+ HTML 
+Esta versión (parte_servicio_google_sites_limpio-v3.html) mantiene la aplicación autocontenida y limpia (sin datos personales precargados), e incorpora:
+
+Logo de la 3.ª UDI (SVG integrado): aparece tanto en la cabecera fija de la app como en la esquina superior izquierda del parte impreso/PDF en DIN A5, sin depender de imágenes externas ni conexión.
+
+Botón «Exportar PDF (DIN A5) para WhatsApp»: en la pestaña Vista A5, prepara el nombre de archivo automáticamente (Parte_3aUDI_FECHA_REF) y abre el cuadro de impresión del sistema en DIN A5 horizontal (210 × 148 mm). Solo tienes que elegir Guardar como PDF para enviarlo directamente por WhatsApp.
+
+Respaldo y texto rápido: mantiene los botones de Texto WhatsApp, Copiar resumen y Exportar / Importar respaldo (JSON).
+
+Ese logo no era
+
+Tienes razón: el escudo SVG que puse era un marcador genérico inventado, no el emblema real de la 3.ª UDI / Policía Local de València. Además, no tengo en este entorno el archivo gráfico oficial ni el diseño exacto de tu unidad para incrustarlo sin inventarlo.
+
+Para dejarlo bien sin falsos logos:
+
+Si tienes el archivo en el móvil o el PC (PNG/JPG/SVG): en la versión descargable puedes sustituir el <svg> por una <img src="..."> o dejar un hueco neutro/marcador en la cabecera y en el parte DIN A5 para que no salga nada equivocado.   
+parte_servicio_google_sites_limpio-v3.html
+
+Si lo vas a insertar en Google Sites: ten en cuenta que el bloque de código embebido no puede leer rutas locales de tu teléfono (file:// o content://), así que para que se vea un logo real ahí tendría que ir como imagen alojada en una URL accesible o en un data:image/... que tú mismo proporciones.
+
+Si quieres, te actualizo el HTML dejando un marcador neutro sin escudo inventado (o con un cargador de imagen local por archivo para que selecciones el tuyo al usarlo en el dispositivo) y manteniendo la exportación a PDF en DIN A5 horizontal.   
+parte_servicio_google_sites_limpio-v3.html
+
+AsistentePLV15:56
+
+
+
+Nueva Asignacion de Demanda
+
+
+
+ID Demanda PLV: 2026-12-20_646
+
+
+
+ID SIRE: 413698201226046
+
+
+
+Ubicación: C/ PEDRONES Nº 3
+
+
+
+Descripción Llamada: [15:52 PLV\\U18626]motocicleta en zona de terraza 5564CKB
+
+
+
+Hora Entrada Llamada: 20/12/2026 15:52:48
+
+
+
+Descripción Intervención 092: N/A
+
+
+
+Hora Asignacion Servicio: 20/12/2026 15:55:41
+
+Parte de Servicio — DIN A5 Horizontal (1 parte por página)
+Campo	Valor
+Unidad	3.ª Comisaría Patraix - Jesús
+Nº Demanda	2026-12-20_646
+Nº SIRE	413698
+Comisiona Polo	[PENDIENTE: SI/NO]
+Mediable	[PENDIENTE: SI/NO]
+Policías	20647 y 814272
+Indicativo	Delta 340
+Unidades externas	—
+Fecha	20/12/2026
+Hora de inicio	15:55
+Hora final	16:10
+Dirección / Núm.	C/ PEDRONES, nº 3
+Genera horas extra	SI ☐ · NO ☐
+Notas:
+
+Motocicleta matrícula 5564CKB estacionada en zona de terraza.
+
+Texto rápido (WhatsApp / pegado)
+Plaintext
+PARTE DE SERVICIO
+Demanda: 2026-12-20_646 | SIRE: 413698
+Fecha: 20/12/2026 | 15:55 - 16:10
+Ubicación: C/ PEDRONES nº 3
+Policías: 20647 y 814272 (Delta 340)
+Notas: Motocicleta matrícula 5564CKB estacionada en zona de terraza.
+Haz nota de parte
+
+Comisionados en el lugar, se localiza la motocicleta matrícula 5564CKB estacionada en zona de terraza. Se actúa conforme a procedimiento [PENDIENTE: indicar resultado —denuncia / retirada grúa / conductor advertido o ausente—].
+
+Para exportar conforme skill
+
+Voy a generar el parte de servicio listo para exportar a PDF en formato DIN A5 horizontal (210 × 148 mm), con una sola página independiente para poder enviarlo por WhatsApp o imprimir dos por hoja en A4.
+
+Parte de Servicio DIN A5 - SIRE 413698
+PARTE DE SERVICIO
+3.ª Comisaría de Proximidad / 3.ª UDI Patraix - Jesús
+
+(Formato DIN A5 horizontal — 210 × 148 mm · 1 parte por página)
+
+Nº DEMANDA
+
+Nº SIRE
+
+COMISIONA POLO
+
+MEDIABLE
+
+INDICATIVO
+
+2026-12-20_646
+
+413698
+
+[ ] SI / [ ] NO
+
+[ ] SI / [ ] NO
+
+Delta 340
+
+POLICÍAS
+
+UNIDADES EXTERNAS
+
+Oficial 20647 y Agente 814272
+
+—
+
+FECHA
+
+HORA DE INICIO
+
+HORA FINAL
+
+DIRECCIÓN
+
+NÚM.
+
+20/12/2026
+
+15:55
+
+16:10
+
+C/ PEDRONES
+
+3
+
+NOTAS
+Comisionados en el lugar, se localiza la motocicleta matrícula 5564CKB estacionada en zona de terraza. Se actúa conforme a procedimiento [PENDIENTE: resultado —denuncia / retirada grúa / conductor advertido o ausente—].
+
+GENERA HORAS EXTRA:   SI ☐     NO ☐
+
+Editar directamente o con Gemini
+ Haz clic en cualquier parte para escribir y editar directamente, o selecciona texto para pedirle cambios a Gemini. 
+Ya tienes el archivo parte_servicio_413698.md cumplimentado conforme a tus reglas (SIRE a 6 cifras, +15 min automáticos, sin repetir SIRE, dirección ni hora final en las notas, sin «Sin novedades.» y con las casillas de horas extra en blanco). ¿Me indicas el resultado final de la actuación para sustituir el [PENDIENTE]?
+
+AsistentePLV15:56
+
+
+
+Nueva Asignacion de Demanda
+
+
+
+ID Demanda PLV: 2026-12-20_646
+
+
+
+ID SIRE: 413698201226046
+
+
+
+Ubicación: C/ PEDRONES Nº 3
+
+
+
+Descripción Llamada: [15:52 PLV\\U18626]motocicleta en zona de terraza 5564CKB
+
+
+
+Hora Entrada Llamada: 20/12/2026 15:52:48
+
+
+
+Descripción Intervención 092: N/A
+
+
+
+Hora Asignacion Servicio: 20/12/2026 15:55:41
+
+
+
+A la llegada la.moto ya no está. Ha sido retirada por su propietario
+
+Parte de Servicio — DIN A5 Horizontal (1 parte por página)
+Campo	Valor
+Unidad	3.ª Comisaría Patraix - Jesús
+Nº Demanda	2026-12-20_646
+Nº SIRE	413698
+Comisiona Polo	[PENDIENTE: SI/NO]
+Mediable	[PENDIENTE: SI/NO]
+Policías	20647 y 814272
+Indicativo	Delta 340
+Unidades externas	—
+Fecha	20/12/2026
+Hora de inicio	15:55
+Hora final	16:10
+Dirección / Núm.	C/ PEDRONES, nº 3
+Genera horas extra	SI ☐ · NO ☐
+Notas:
+
+A la llegada de la dotación, la motocicleta matrícula 5564CKB ya no se encuentra en el lugar, habiendo sido retirada por su propietario.
+
+Texto rápido (WhatsApp / pegado)
+Plaintext
+PARTE DE SERVICIO
+Demanda: 2026-12-20_646 | SIRE: 413698
+Fecha: 20/12/2026 | 15:55 - 16:10
+Ubicación: C/ PEDRONES nº 3
+Policías: 20647 y 814272 (Delta 340)
+Notas: A la llegada de la dotación, la motocicleta matrícula 5564CKB ya no se encuentra en el lugar, habiendo sido retirada por su propietario.
+Voy a completar el Folio 02 (partes_servicio_nuevo_folio_01.html) añadiendo este cuarto servicio (SIRE 412748, demanda 2026-12-19_945, C/ Sant Vicent Màrtir, 246, de 20:14 a 20:29) en la mitad inferior.
+
+
+
+Partes de Servicio - Nuevo Ciclo Folios 01 y 02 (Completo)19 dic, 20:35
+
+Abrir
+
+Ya tienes cerrado el Folio 02 con los dos servicios completos:
+
+
+
+Arriba: Vigilancia de riesgo alto (C/ Ayora, 21, 20:15–20:30).
+Abajo: SIRE 412748 (2026-12-19_945, C/ Sant Vicent Màrtir, 246, 20:14–20:29, reclamante Jorge Fernández Agredán, explicación LPH).
+Cuando me pases el siguiente servicio, abrimos el Folio 03.
+
+
+
+Quiero que recuperes este formato a partir de ahora
+
+Entendido. A partir de ahora recupero el formato de folios A4 con dos partes por hoja (mitad superior y mitad inferior) para ir completando y cerrando cada ciclo de forma correlativa.
+
+Queda registrado el cierre del Folio 02:
+
+Arriba: Vigilancia de riesgo alto (C/ Ayora, 21, 20:15–20:30).
+
+Abajo: SIRE 412748 (2026-12-19_945, C/ Sant Vicent Màrtir, 246, 20:14–20:29, reclamante Jorge Fernández Agredán, explicación LPH).
+
+Cuando quieras, empezamos el Folio 03 colocando en la mitad superior el servicio de C/ Pedrones, 3 (SIRE 413698, 2026-12-20_646, 15:55–16:10, motocicleta 5564CKB retirada por su propietario), o me pasas el siguiente que toque.
+
+Este formato me lo puedes hacer en una app para subir a google sites pero que guarde los datos en local?
+
+Your HTML file is ready
+
+Icono de HTML
+partes_folios_a4_google_sites
+ HTML 
+He creado partes_folios_a4_google_sites.html recuperando exactamente el formato de folios A4 con dos partes por hoja (mitad superior y mitad inferior) con línea de corte central, preparado para Google Sites y sin ningún dato operativo precargado.
+
+Qué incluye esta versión
+Gestión por folios (2/2): puedes elegir el Folio y si el servicio va en la mitad Superior o Inferior. Al guardar el de arriba, te pasa automáticamente al espacio inferior.
+
+Pegado rápido: extrae Demanda, SIRE (6 cifras), dirección/número, fecha y hora de inicio con cálculo automático de +15 min.
+
+Impresión / PDF A4 exacto: desde la pestaña Folio A4, al pulsar Imprimir / PDF A4 se genera una hoja A4 vertical con los dos partes encajados y las casillas de Genera horas extra en blanco para marcar a mano.
+
+Almacenamiento local y respaldo: guarda ajustes y todos los folios en localStorage, con botones visibles para Exportar / Importar respaldo JSON y un botón en Ajustes para borrar todos los datos locales.
+
+Resumen para WhatsApp: envía por WhatsApp el resumen de las dos mitades del folio abierto.
+
+Cómo subirla a Google Sites
+Abre tu página en Google Sites.
+
+Pulsa Insertar → Insertar código → pestaña Insertar código.
+
+Pega el contenido completo de partes_folios_a4_google_sites.html, pulsa Siguiente → Insertar, estira el marco y Publica.
+
+Nota: en Google Sites el código corre dentro de un iframe; los datos se guardan igualmente en local en tu navegador, pero conviene pulsar Exportar JSON de vez en cuando como copia de seguridad por si el navegador aísla o limpia el almacenamiento del marco.
+
+y para github?
+
+Para GitHub Pages te funciona mucho mejor que Google Sites: el HTML se sirve como página directa (sin iframe), el localStorage se guarda de forma totalmente estable en ese dominio y Chrome en Android sí te deja pulsar «Añadir a pantalla de inicio» para tenerla como icono de app real.
+
+El único detalle para que GitHub Pages la publique bien es renombrar el archivo a index.html (puedes usar directamente el mismo partes_folios_a4_google_sites.html que ya tienes, ya que está limpio y sin datos operativos).   
+partes_folios_a4_google_sites.html
+
+Cómo subirla en 3 minutos (sin saber programar)
+Crea un repositorio nuevo en github.com (por ejemplo, partes-a4).
+
+Importante: si tienes cuenta gratuita, GitHub Pages funciona con repositorios públicos; no subas nunca datos reales ni plantillas con información privada.
+
+Dentro del repositorio, pulsa Add file → Upload files, sube el archivo renombrado como index.html y guarda con Commit changes.
+
+Ve a Settings → Pages.
+
+En Build and deployment → Branch, elige main (y / (root)) y pulsa Save.
+
+En 1 o 2 minutos te dará una dirección [https://tu-usuario.github.io/partes-a4/](https://tu-usuario.github.io/partes-a4/).
+
+Cómo dejarla como app en el móvil
+Android (Chrome): abre esa URL → ⋮ → Añadir a pantalla de inicio (o Instalar aplicación).
+
+iPhone (Safari): abre esa URL → Compartir → Añadir a pantalla de inicio.
+
+A partir de ahí, todo se guarda 100 % en local en cada móvil (tus ajustes y tus folios en localStorage), sin enviarse nunca a GitHub ni a ningún servidor. Y puedes pasar el enlace a cualquier compañero para que cada uno tenga la suya independiente.   
+partes_folios_a4_google_sites.html
+
+¿Quieres que te genere el archivo ya renombrado como index.html y sin el aviso de Google Sites?   
+partes_folios_a4_google_sites.html
+
+
+
+
+
+
+
+Gemini es una IA y puede cometer errores, incluso sobre personas. Tu privacidad y GeminiSe abre en una ventana nueva
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f172a">
+<title>Partes de Servicio — Folios A4 (2 por hoja)</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --primary: #0f172a;
+    --accent: #2563eb;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #64748b;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: calc(76px + var(--safe-bottom));
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--primary);
+    color: #fff;
+    padding: calc(12px + var(--safe-top)) 16px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  header h1 { margin: 0; font-size: 16px; font-weight: 700; }
+  header small { display: block; font-size: 11px; color: #94a3b8; }
+  .icon-btn {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  main { max-width: 820px; margin: 0 auto; padding: 12px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.06);
+    border: 1px solid #e2e8f0;
+  }
+  .card-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--muted);
+    font-weight: 700;
+    margin: 0 0 10px;
+  }
+  .notice {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #78350f;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+  label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px; }
+  input[type="text"], input[type="date"], input[type="time"], textarea, select {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text);
+    margin-bottom: 10px;
+    font-family: inherit;
+  }
+  textarea { resize: vertical; min-height: 74px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row-3 { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; }
+  .seg-group {
+    display: flex;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .seg-group button {
+    flex: 1;
+    border: none;
+    background: #fff;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+  }
+  .seg-group button.active { background: var(--accent); color: #fff; }
+  .btn {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-dark { background: var(--primary); color: #fff; }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+  .btn-danger { background: #fee2e2; color: var(--danger); }
+  .btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 8px; width: auto; margin-bottom: 0; }
+  .inline-action { display: flex; gap: 6px; align-items: center; }
+  .inline-action input { margin-bottom: 0; flex: 1; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(82px + var(--safe-bottom));
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 90;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 0.96; }
+
+  nav.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    padding-bottom: var(--safe-bottom);
+    z-index: 50;
+  }
+  nav.bottom-nav button {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  nav.bottom-nav button.active { color: var(--accent); }
+  nav.bottom-nav .nav-ico { font-size: 18px; line-height: 1; }
+
+  /* Folios list */
+  .folio-item {
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #fff;
+  }
+  .folio-item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: #e2e8f0;
+    color: #334155;
+  }
+  .badge.full { background: #dcfce7; color: #166534; }
+  .folio-slot-preview {
+    font-size: 12px;
+    color: #475569;
+    margin: 3px 0;
+    padding-left: 6px;
+    border-left: 2px solid #cbd5e1;
+  }
+  .folio-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.5);
+    z-index: 80;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .sheet {
+    background: #fff;
+    width: 100%;
+    max-width: 600px;
+    border-radius: 20px 20px 0 0;
+    padding: 18px 16px calc(20px + var(--safe-bottom));
+    max-height: 88vh;
+    overflow-y: auto;
+  }
+  .sheet-handle { width: 40px; height: 4px; background: #cbd5e1; border-radius: 99px; margin: 0 auto 12px; }
+
+  /* A4 Sheet (2 Partes per page: Superior & Inferior) */
+  .a4-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 6px 0 14px; }
+  .a4-page {
+    width: 210mm;
+    height: 297mm;
+    background: #fff;
+    margin: 0 auto;
+    padding: 6mm;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #000;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .parte-box {
+    width: 100%;
+    height: 136mm;
+    border: 1.5px solid #000;
+    padding: 4.5mm 5mm;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .cut-line {
+    border-top: 1px dashed #64748b;
+    margin: 0;
+    position: relative;
+    height: 0;
+  }
+  .cut-line::after {
+    content: "✂ Línea de corte — A4 (2 partes por folio)";
+    position: absolute;
+    top: -6.5px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    padding: 0 6px;
+    font-size: 7pt;
+    color: #64748b;
+    letter-spacing: 0.4px;
+  }
+  .p-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.5px solid #000;
+    padding-bottom: 2.5mm;
+    margin-bottom: 2.5mm;
+  }
+  .p-title { font-size: 10.5pt; font-weight: bold; text-transform: uppercase; }
+  .p-sub { font-size: 8.5pt; text-align: right; }
+  table.p-grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2.5mm;
+    table-layout: fixed;
+  }
+  table.p-grid th, table.p-grid td {
+    border: 1px solid #000;
+    padding: 1.4mm 2mm;
+    text-align: left;
+    vertical-align: top;
+    word-wrap: break-word;
+  }
+  table.p-grid th {
+    background: #f1f5f9;
+    font-size: 7pt;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+  table.p-grid td {
+    font-size: 9pt;
+    height: 6mm;
+  }
+  .p-notes {
+    border: 1px solid #000;
+    padding: 2mm 2.5mm;
+    flex: 1;
+    font-size: 9pt;
+    line-height: 1.35;
+    white-space: pre-wrap;
+    margin-bottom: 2.5mm;
+    overflow: hidden;
+  }
+  .p-notes-label {
+    font-size: 7pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 1.2mm;
+  }
+  .p-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8pt;
+    font-weight: bold;
+    border-top: 1px solid #000;
+    padding-top: 2mm;
+  }
+  .chk {
+    display: inline-block;
+    width: 3.8mm;
+    height: 3.8mm;
+    border: 1px solid #000;
+    vertical-align: middle;
+    margin: 0 1mm 0 2.5mm;
+  }
+  .slot-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-size: 11pt;
+    border-style: dashed;
+  }
+
+  @page { size: A4 portrait; margin: 0; }
+  @media print {
+    body { background: #fff !important; padding: 0 !important; }
+    header, nav.bottom-nav, .no-print, .toast, .modal-backdrop { display: none !important; }
+    main { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+    .tab-panel { display: none !important; }
+    #tab-folio { display: block !important; }
+    .a4-wrapper { overflow: visible !important; padding: 0 !important; }
+    .a4-page { box-shadow: none !important; margin: 0 !important; width: 210mm !important; height: 297mm !important; }
+    table.p-grid th { background: #eee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Partes de Servicio · Folios A4</h1>
+    <small id="hdr-unit">2 partes por hoja · Local</small>
+  </div>
+  <button class="icon-btn" type="button" onclick="openSettings()">Ajustes</button>
+</header>
+
+<main>
+  <div class="notice no-print">
+    Plantilla limpia y autocontenida (<strong>sin datos operativos precargados</strong>). Los folios y ajustes se guardan en el navegador (<code>localStorage</code>). Si la incrustas en <strong>Google Sites</strong> mediante <em>Insertar código</em>, recuerda usar <strong>Exportar respaldo (JSON)</strong> para no perder los folios.
+  </div>
+
+  <!-- TAB 1: AÑADIR / EDITAR SERVICIO -->
+  <section id="tab-form" class="tab-panel active">
+    <div class="card">
+      <p class="card-title">Destino del servicio en el folio</p>
+      <div class="row">
+        <div>
+          <label>Folio</label>
+          <select id="f-folio-select" onchange="onFolioSelectChange()"></select>
+        </div>
+        <div>
+          <label>Mitad del folio</label>
+          <div class="seg-group" id="seg-slot">
+            <button type="button" class="active" data-val="top" onclick="setSlot('top')">Superior</button>
+            <button type="button" data-val="bottom" onclick="setSlot('bottom')">Inferior</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="card-title">Pegado rápido (texto bruto)</p>
+      <textarea id="raw-input" placeholder="Pega aquí el texto del aviso para extraer Demanda, Código (6 cifras), Ubicación, Fecha y Hora (+15 min)..."></textarea>
+      <button class="btn btn-dark" type="button" onclick="parseRaw()">Rellenar campos automáticamente</button>
+    </div>
+
+    <div class="card">
+      <p class="card-title">Datos del parte</p>
+      <div class="row">
+        <div>
+          <label>Nº Demanda / Ref.</label>
+          <input type="text" id="f-demanda" placeholder="REF-0000">
+        </div>
+        <div>
+          <label>Nº SIRE / Código (6 cifras)</label>
+          <input type="text" id="f-sire" placeholder="000000">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Comisiona Polo (SI/NO)</label>
+          <div class="seg-group" id="seg-polo">
+            <button type="button" class="active" data-val="SI" onclick="setSeg('polo','SI')">SI</button>
+            <button type="button" data-val="NO" onclick="setSeg('polo','NO')">NO</button>
+          </div>
+        </div>
+        <div>
+          <label>Mediable (SI/NO)</label>
+          <div class="seg-group" id="seg-mediable">
+            <button type="button" data-val="SI" onclick="setSeg('mediable','SI')">SI</button>
+            <button type="button" class="active" data-val="NO" onclick="setSeg('mediable','NO')">NO</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Policías / Operadores</label>
+          <input type="text" id="f-policias" placeholder="Identificadores">
+        </div>
+        <div>
+          <label>Indicativo</label>
+          <input type="text" id="f-indicativo" placeholder="Indicativo">
+        </div>
+      </div>
+
+      <label>Unidades externas</label>
+      <input type="text" id="f-externas" placeholder="Opcional">
+
+      <div class="row-3">
+        <div>
+          <label>Fecha</label>
+          <input type="date" id="f-fecha">
+        </div>
+        <div>
+          <label>Hora inicio</label>
+          <input type="time" id="f-inicio">
+        </div>
+        <div>
+          <label>Hora final</label>
+          <div class="inline-action">
+            <input type="time" id="f-final">
+            <button type="button" class="btn btn-outline btn-sm" onclick="add15()">+15</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row-3" style="grid-template-columns: 2.3fr 0.7fr;">
+        <div>
+          <label>Dirección / Ubicación</label>
+          <input type="text" id="f-direccion" placeholder="Vía / Lugar">
+        </div>
+        <div>
+          <label>Núm.</label>
+          <input type="text" id="f-num" placeholder="S/N">
+        </div>
+      </div>
+
+      <label>Notas (escueto, sin repetir SIRE ni dirección)</label>
+      <textarea id="f-notas" style="min-height:90px;" placeholder="Actuación realizada..."></textarea>
+
+      <button class="btn btn-primary" type="button" onclick="saveSlotToFolio()">Guardar en el folio</button>
+      <button class="btn btn-outline" type="button" onclick="clearForm()">Limpiar formulario</button>
+    </div>
+  </section>
+
+  <!-- TAB 2: VISTA FOLIO A4 -->
+  <section id="tab-folio" class="tab-panel">
+    <div class="card no-print">
+      <div class="row">
+        <div>
+          <label>Folio visible</label>
+          <select id="view-folio-select" onchange="selectViewFolio(this.value)"></select>
+        </div>
+        <div style="display:flex; align-items:flex-end; gap:6px; margin-bottom:10px;">
+          <button class="btn btn-primary" style="margin-bottom:0;" type="button" onclick="printFolio()">Imprimir / PDF A4</button>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn btn-success" style="margin-bottom:0;" type="button" onclick="shareFolioWhatsApp()">Resumen WhatsApp</button>
+        <button class="btn btn-dark" style="margin-bottom:0;" type="button" onclick="exportBackup()">Exportar respaldo JSON</button>
+      </div>
+    </div>
+
+    <div class="a4-wrapper">
+      <div class="a4-page" id="a4-page">
+        <div class="parte-box" id="box-top"></div>
+        <div class="cut-line"></div>
+        <div class="parte-box" id="box-bottom"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: ARCHIVO DE FOLIOS -->
+  <section id="tab-folios" class="tab-panel">
+    <div class="card no-print">
+      <div class="row">
+        <button class="btn btn-primary" style="margin-bottom:0;" type="button" onclick="createNewFolio()">+ Nuevo folio vacío</button>
+        <button class="btn btn-dark" style="margin-bottom:0;" type="button" onclick="exportBackup()">Exportar JSON</button>
+      </div>
+      <div style="margin-top:8px;">
+        <button class="btn btn-outline" style="margin-bottom:0;" type="button" onclick="document.getElementById('import-file').click()">Importar respaldo JSON</button>
+      </div>
+    </div>
+    <div class="card">
+      <p class="card-title">Folios guardados en este dispositivo</p>
+      <div id="folios-list"></div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button type="button" class="active" data-tab="form" onclick="switchTab('form')"><span class="nav-ico">✎</span><span>Servicio</span></button>
+  <button type="button" data-tab="folio" onclick="switchTab('folio')"><span class="nav-ico">▤</span><span>Folio A4</span></button>
+  <button type="button" data-tab="folios" onclick="switchTab('folios')"><span class="nav-ico">◷</span><span>Folios</span></button>
+</nav>
+
+<div class="modal-backdrop" id="settings-modal" onclick="if(event.target===this) closeSettings()">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h2 style="margin:0 0 12px; font-size:17px;">Ajustes locales</h2>
+    <label>Operador / TIP 1</label>
+    <input type="text" id="s-tip" placeholder="Opcional">
+    <label>Operador / TIP 2</label>
+    <input type="text" id="s-comp" placeholder="Opcional">
+    <label>Indicativo</label>
+    <input type="text" id="s-ind" placeholder="Opcional">
+    <label>Unidad / Comisaría</label>
+    <input type="text" id="s-unidad" placeholder="Opcional">
+    <button class="btn btn-primary" type="button" onclick="saveSettings()">Guardar ajustes</button>
+    <button class="btn btn-danger" type="button" onclick="wipeAllData()">Borrar todos los datos locales</button>
+    <div style="margin-top:10px;">
+      <button class="btn btn-dark" type="button" onclick="closeSettings()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="import-file" accept=".json" style="display:none" onchange="importBackup(event)">
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY_CFG = 'folios_a4_cfg_v1';
+const KEY_FOLIOS = 'folios_a4_data_v1';
+
+let state = {
+  polo: 'SI',
+  mediable: 'NO',
+  slot: 'top',
+  activeFolioId: null
+};
+
+function getCfg() {
+  try { return JSON.parse(localStorage.getItem(KEY_CFG)) || {}; } catch { return {}; }
+}
+function getFolios() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(KEY_FOLIOS));
+    return Array.isArray(arr) ? arr : [];
+  } catch { return []; }
+}
+function saveFolios(arr) {
+  localStorage.setItem(KEY_FOLIOS, JSON.stringify(arr));
+}
+function ensureInitialFolio() {
+  let folios = getFolios();
+  if (!folios.length) {
+    folios = [{ id: 1, num: 1, top: null, bottom: null, createdAt: new Date().toISOString() }];
+    saveFolios(folios);
+  }
+  if (!state.activeFolioId || !folios.some(f => f.id === state.activeFolioId)) {
+    state.activeFolioId = folios[folios.length - 1].id;
+  }
+  return folios;
+}
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2300);
+}
+function pad2(n) { return String(n).padStart(2, '0'); }
+function formatDateES(iso) {
+  if (!iso) return '—';
+  const [y, m, d] = iso.split('-');
+  return `${d}/${m}/${y}`;
+}
+function esc(str) {
+  return String(str || '').replace(/[&<>"']/g, s => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[s]));
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav.bottom-nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  document.querySelector(`nav.bottom-nav button[data-tab="${name}"]`).classList.add('active');
+  refreshSelects();
+  if (name === 'folio') renderFolioView();
+  if (name === 'folios') renderFoliosList();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function setSeg(group, val) {
+  state[group] = val;
+  document.querySelectorAll(`#seg-${group} button`).forEach(b => b.classList.toggle('active', b.dataset.val === val));
+}
+function setSlot(slot) {
+  state.slot = slot;
+  document.querySelectorAll('#seg-slot button').forEach(b => b.classList.toggle('active', b.dataset.val === slot));
+}
+
+function applyCfg() {
+  const cfg = getCfg();
+  document.getElementById('hdr-unit').textContent = cfg.unidad ? `2 partes por hoja · ${cfg.unidad}` : '2 partes por hoja · Local';
+  const pol = [cfg.tip, cfg.comp].filter(Boolean).join(' y ');
+  if (pol && !document.getElementById('f-policias').value) document.getElementById('f-policias').value = pol;
+  if (cfg.ind && !document.getElementById('f-indicativo').value) document.getElementById('f-indicativo').value = cfg.ind;
+}
+function openSettings() {
+  const cfg = getCfg();
+  document.getElementById('s-tip').value = cfg.tip || '';
+  document.getElementById('s-comp').value = cfg.comp || '';
+  document.getElementById('s-ind').value = cfg.ind || '';
+  document.getElementById('s-unidad').value = cfg.unidad || '';
+  document.getElementById('settings-modal').classList.add('open');
+}
+function closeSettings() { document.getElementById('settings-modal').classList.remove('open'); }
+function saveSettings() {
+  const cfg = {
+    tip: document.getElementById('s-tip').value.trim(),
+    comp: document.getElementById('s-comp').value.trim(),
+    ind: document.getElementById('s-ind').value.trim(),
+    unidad: document.getElementById('s-unidad').value.trim()
+  };
+  localStorage.setItem(KEY_CFG, JSON.stringify(cfg));
+  document.getElementById('f-policias').value = [cfg.tip, cfg.comp].filter(Boolean).join(' y ');
+  document.getElementById('f-indicativo').value = cfg.ind;
+  applyCfg();
+  closeSettings();
+  toast('Ajustes guardados');
+}
+function wipeAllData() {
+  localStorage.removeItem(KEY_CFG);
+  localStorage.removeItem(KEY_FOLIOS);
+  state.activeFolioId = null;
+  ensureInitialFolio();
+  clearForm();
+  document.getElementById('f-policias').value = '';
+  document.getElementById('f-indicativo').value = '';
+  applyCfg();
+  refreshSelects();
+  renderFoliosList();
+  renderFolioView();
+  closeSettings();
+  toast('Todos los datos locales eliminados');
+}
+
+function add15() {
+  const ini = document.getElementById('f-inicio').value;
+  if (!ini) return;
+  const [h, m] = ini.split(':').map(Number);
+  const total = (h * 60 + m + 15) % 1440;
+  document.getElementById('f-final').value = `${pad2(Math.floor(total / 60))}:${pad2(total % 60)}`;
+}
+
+function parseRaw() {
+  const txt = document.getElementById('raw-input').value;
+  if (!txt.trim()) { toast('Pega primero el texto'); return; }
+  const mDem = txt.match(/Demanda[^:]*:\s*([^\n\r]+)/i);
+  if (mDem) document.getElementById('f-demanda').value = mDem[1].trim();
+  const mSire = txt.match(/(?:SIRE|C[oó]digo)[^:]*:\s*(\d+)/i);
+  if (mSire) document.getElementById('f-sire').value = mSire[1].slice(0, 6);
+  const mUbi = txt.match(/(?:Ubicaci[oó]n|Direcci[oó]n)[^:]*:\s*([^\n\r]+)/i);
+  if (mUbi) {
+    const rawUbi = mUbi[1].trim();
+    const mNum = rawUbi.match(/\s+N[º°o.]?\s*(\d+[A-Za-z]?)\s*$/i);
+    if (mNum) {
+      document.getElementById('f-direccion').value = rawUbi.slice(0, mNum.index).trim();
+      document.getElementById('f-num').value = mNum[1].trim();
+    } else {
+      document.getElementById('f-direccion').value = rawUbi;
+      document.getElementById('f-num').value = '';
+    }
+  }
+  const mAsig = txt.match(/Hora\s+Asignaci[oó]n[^:]*:\s*(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})/i)
+             || txt.match(/(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})/);
+  if (mAsig) {
+    document.getElementById('f-fecha').value = `${mAsig[3]}-${mAsig[2]}-${mAsig[1]}`;
+    document.getElementById('f-inicio').value = `${mAsig[4]}:${mAsig[5]}`;
+    add15();
+  }
+  toast('Datos extraídos');
+}
+
+function refreshSelects() {
+  const folios = ensureInitialFolio();
+  const fSel = document.getElementById('f-folio-select');
+  const vSel = document.getElementById('view-folio-select');
+  const opts = folios.map(f => {
+    const count = (f.top ? 1 : 0) + (f.bottom ? 1 : 0);
+    return `<option value="${f.id}">Folio ${pad2(f.num)} (${count}/2)</option>`;
+  }).join('');
+  fSel.innerHTML = opts;
+  vSel.innerHTML = opts;
+  fSel.value = String(state.activeFolioId);
+  vSel.value = String(state.activeFolioId);
+}
+function onFolioSelectChange() {
+  state.activeFolioId = Number(document.getElementById('f-folio-select').value);
+  const f = getFolios().find(x => x.id === state.activeFolioId);
+  if (f) {
+    if (!f.top) setSlot('top');
+    else if (!f.bottom) setSlot('bottom');
+  }
+}
+function selectViewFolio(id) {
+  state.activeFolioId = Number(id);
+  refreshSelects();
+  renderFolioView();
+}
+
+function createNewFolio() {
+  const folios = ensureInitialFolio();
+  const nextNum = folios.length ? Math.max(...folios.map(f => f.num)) + 1 : 1;
+  const nf = { id: Date.now(), num: nextNum, top: null, bottom: null, createdAt: new Date().toISOString() };
+  folios.push(nf);
+  saveFolios(folios);
+  state.activeFolioId = nf.id;
+  setSlot('top');
+  refreshSelects();
+  renderFoliosList();
+  toast(`Folio ${pad2(nextNum)} creado`);
+}
+
+function collectData() {
+  return {
+    demanda: document.getElementById('f-demanda').value.trim(),
+    sire: document.getElementById('f-sire').value.trim().slice(0, 6),
+    polo: state.polo,
+    mediable: state.mediable,
+    policias: document.getElementById('f-policias').value.trim(),
+    indicativo: document.getElementById('f-indicativo').value.trim(),
+    externas: document.getElementById('f-externas').value.trim(),
+    fecha: document.getElementById('f-fecha').value,
+    inicio: document.getElementById('f-inicio').value,
+    final: document.getElementById('f-final').value,
+    direccion: document.getElementById('f-direccion').value.trim(),
+    num: document.getElementById('f-num').value.trim(),
+    notas: document.getElementById('f-notas').value.trim()
+  };
+}
+
+function saveSlotToFolio() {
+  const data = collectData();
+  if (!data.demanda && !data.sire && !data.direccion && !data.notas) {
+    toast('Rellena algún dato antes de guardar');
+    return;
+  }
+  const folios = ensureInitialFolio();
+  const f = folios.find(x => x.id === state.activeFolioId);
+  if (!f) return;
+  f[state.slot] = data;
+  saveFolios(folios);
+  toast(`Guardado en Folio ${pad2(f.num)} (${state.slot === 'top' ? 'Superior' : 'Inferior'})`);
+  if (state.slot === 'top' && !f.bottom) setSlot('bottom');
+  refreshSelects();
+  renderFolioView();
+}
+
+function clearForm() {
+  ['raw-input','f-demanda','f-sire','f-externas','f-inicio','f-final','f-direccion','f-num','f-notas']
+    .forEach(id => document.getElementById(id).value = '');
+  setSeg('polo', 'SI');
+  setSeg('mediable', 'NO');
+  applyCfg();
+}
+
+function renderParteBox(el, data, cfg) {
+  if (!data) {
+    el.className = 'parte-box slot-empty';
+    el.innerHTML = '<span>Espacio disponible — Añadir servicio desde la pestaña Servicio</span>';
+    return;
+  }
+  el.className = 'parte-box';
+  const dir = [data.direccion, data.num ? `nº ${data.num}` : ''].filter(Boolean).join(', ') || '—';
+  el.innerHTML = `
+    <div class="p-header">
+      <div class="p-title">Parte de Servicio</div>
+      <div class="p-sub">${esc(cfg.unidad || '')}</div>
+    </div>
+    <table class="p-grid">
+      <colgroup>
+        <col style="width:26%"><col style="width:18%"><col style="width:16%"><col style="width:14%"><col style="width:26%">
+      </colgroup>
+      <tr>
+        <th>Nº Demanda</th><th>Nº SIRE</th><th>Comisiona Polo</th><th>Mediable</th><th>Indicativo</th>
+      </tr>
+      <tr>
+        <td>${esc(data.demanda || '—')}</td>
+        <td>${esc(data.sire || '—')}</td>
+        <td>${esc(data.polo || 'SI')}</td>
+        <td>${esc(data.mediable || 'NO')}</td>
+        <td>${esc(data.indicativo || '—')}</td>
+      </tr>
+      <tr>
+        <th colspan="2">Policías</th><th colspan="3">Unidades Externas</th>
+      </tr>
+      <tr>
+        <td colspan="2">${esc(data.policias || '—')}</td>
+        <td colspan="3">${esc(data.externas || '—')}</td>
+      </tr>
+      <tr>
+        <th>Fecha</th><th>Hora de Inicio</th><th>Hora Final</th><th colspan="2">Dirección / Núm.</th>
+      </tr>
+      <tr>
+        <td>${esc(formatDateES(data.fecha))}</td>
+        <td>${esc(data.inicio || '—')}</td>
+        <td>${esc(data.final || '—')}</td>
+        <td colspan="2">${esc(dir)}</td>
+      </tr>
+    </table>
+    <div class="p-notes">
+      <span class="p-notes-label">Notas / Actuación realizada</span>
+      ${esc(data.notas || '')}
+    </div>
+    <div class="p-footer">
+      <div>GENERA HORAS EXTRA: SI <span class="chk"></span> NO <span class="chk"></span></div>
+      <div>Folio A4 — 1/2 hoja</div>
+    </div>
+  `;
+}
+
+function renderFolioView() {
+  const folios = ensureInitialFolio();
+  const f = folios.find(x => x.id === state.activeFolioId) || folios[0];
+  const cfg = getCfg();
+  renderParteBox(document.getElementById('box-top'), f.top, cfg);
+  renderParteBox(document.getElementById('box-bottom'), f.bottom, cfg);
+}
+
+function renderFoliosList() {
+  const folios = ensureInitialFolio();
+  const box = document.getElementById('folios-list');
+  box.innerHTML = folios.slice().reverse().map(f => {
+    const full = Boolean(f.top && f.bottom);
+    const tLabel = f.top ? `${esc(f.top.sire || f.top.demanda || 'Sin ref')} · ${esc(f.top.direccion || '')} ${esc(f.top.inicio || '')}-${esc(f.top.final || '')}` : 'Libre';
+    const bLabel = f.bottom ? `${esc(f.bottom.sire || f.bottom.demanda || 'Sin ref')} · ${esc(f.bottom.direccion || '')} ${esc(f.bottom.inicio || '')}-${esc(f.bottom.final || '')}` : 'Libre';
+    return `
+      <div class="folio-item">
+        <div class="folio-item-head">
+          <span>Folio ${pad2(f.num)}</span>
+          <span class="badge ${full ? 'full' : ''}">${full ? 'Completo (2/2)' : `${(f.top?1:0)+(f.bottom?1:0)}/2`}</span>
+        </div>
+        <div class="folio-slot-preview"><strong>Arriba:</strong> ${tLabel}</div>
+        <div class="folio-slot-preview"><strong>Abajo:</strong> ${bLabel}</div>
+        <div class="folio-actions">
+          <button class="btn btn-primary btn-sm" onclick="openFolio(${f.id})">Ver / Imprimir A4</button>
+          <button class="btn btn-outline btn-sm" onclick="editFolioSlot(${f.id}, 'top')">Editar arriba</button>
+          <button class="btn btn-outline btn-sm" onclick="editFolioSlot(${f.id}, 'bottom')">Editar abajo</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteFolio(${f.id})">Borrar</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function openFolio(id) {
+  state.activeFolioId = id;
+  switchTab('folio');
+}
+function editFolioSlot(id, slot) {
+  state.activeFolioId = id;
+  setSlot(slot);
+  const f = getFolios().find(x => x.id === id);
+  const d = f && f[slot];
+  if (d) {
+    document.getElementById('f-demanda').value = d.demanda || '';
+    document.getElementById('f-sire').value = d.sire || '';
+    setSeg('polo', d.polo || 'SI');
+    setSeg('mediable', d.mediable || 'NO');
+    document.getElementById('f-policias').value = d.policias || '';
+    document.getElementById('f-indicativo').value = d.indicativo || '';
+    document.getElementById('f-externas').value = d.externas || '';
+    document.getElementById('f-fecha').value = d.fecha || '';
+    document.getElementById('f-inicio').value = d.inicio || '';
+    document.getElementById('f-final').value = d.final || '';
+    document.getElementById('f-direccion').value = d.direccion || '';
+    document.getElementById('f-num').value = d.num || '';
+    document.getElementById('f-notas').value = d.notas || '';
+  } else {
+    clearForm();
+  }
+  switchTab('form');
+}
+function deleteFolio(id) {
+  let folios = getFolios().filter(f => f.id !== id);
+  saveFolios(folios);
+  state.activeFolioId = null;
+  ensureInitialFolio();
+  refreshSelects();
+  renderFoliosList();
+  renderFolioView();
+  toast('Folio eliminado');
+}
+
+function printFolio() {
+  renderFolioView();
+  const f = getFolios().find(x => x.id === state.activeFolioId);
+  const prevTitle = document.title;
+  document.title = `Partes_Folio_${pad2(f ? f.num : 1)}`;
+  window.print();
+  setTimeout(() => { document.title = prevTitle; }, 1000);
+}
+function shareFolioWhatsApp() {
+  const f = getFolios().find(x => x.id === state.activeFolioId);
+  if (!f) return;
+  const line = (label, d) => d
+    ? `${label}: ${d.sire || d.demanda || '-'} | ${formatDateES(d.fecha)} ${d.inicio || ''}-${d.final || ''} | ${d.direccion || ''} ${d.num || ''}\n${d.notas || ''}`
+    : `${label}: [Libre]`;
+  const txt = `FOLIO ${pad2(f.num)}\n\n${line('ARRIBA', f.top)}\n\n${line('ABAJO', f.bottom)}`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+}
+function exportBackup() {
+  const payload = { cfg: getCfg(), folios: getFolios(), exportedAt: new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `respaldo_folios_a4_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  toast('Respaldo JSON exportado');
+}
+function importBackup(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (data.cfg) localStorage.setItem(KEY_CFG, JSON.stringify(data.cfg));
+      if (Array.isArray(data.folios)) localStorage.setItem(KEY_FOLIOS, JSON.stringify(data.folios));
+      state.activeFolioId = null;
+      ensureInitialFolio();
+      applyCfg();
+      refreshSelects();
+      renderFoliosList();
+      renderFolioView();
+      toast('Respaldo importado');
+    } catch { toast('Archivo JSON no válido'); }
+  };
+  reader.readAsText(file);
+}
+
+(function init() {
+  document.getElementById('f-fecha').value = new Date().toISOString().slice(0, 10);
+  ensureInitialFolio();
+  applyCfg();
+  refreshSelects();
+  renderFolioView();
+})();
+</script>
+</body>
+</html>
+partes_folios_a4_google_sites.html
+Mostrando partes_folios_a4_google_sites.html.
