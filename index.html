@@ -49,7 +49,7 @@ html,body{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSyste
 .btn-chip{min-height:44px;padding:0 12px;border-radius:var(--radius-sm);background:#e2e8f0;color:var(--navy);font-size:13px;font-weight:700;border:none;cursor:pointer;white-space:nowrap}
 .btn-row{display:flex;gap:8px;margin-top:10px}
 .stack{display:flex;flex-direction:column;gap:10px}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(3,1fr);padding:6px 8px calc(6px + var(--safe-bottom))}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px calc(6px + var(--safe-bottom))}
 .nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;color:var(--text-muted);font-size:11px;font-weight:600;padding:4px 0;cursor:pointer}
 .nav-item.active{color:var(--navy)}
 .nav-icon-wrap{width:44px;height:28px;border-radius:14px;display:flex;align-items:center;justify-content:center}
@@ -71,6 +71,7 @@ html,body{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSyste
 .toast{position:fixed;top:calc(74px + var(--safe-top));left:50%;transform:translateX(-50%) translateY(-10px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;z-index:80;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+.hist-title{font-weight:700;font-size:15px}.hist-sub{font-size:12px;color:var(--text-muted);margin-top:2px;overflow-wrap:anywhere}.hist-row{display:flex;gap:8px;margin-top:10px}.hist-row .btn{flex:1;min-width:0}
 /* ===== IMPRESO DIN A5 HORIZONTAL 210 × 148 mm (mismas medidas que el PDF) ===== */
 .a5-sheet{width:210mm;height:148mm;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;padding:7mm 8mm;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 24px rgba(15,23,42,.18);border:1px solid #94a3b8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .p-top-row{display:flex;align-items:stretch;gap:2mm;height:24mm}
@@ -115,7 +116,7 @@ html,body{background:#fff!important;margin:0!important;padding:0!important;width
 <header class="app-header">
   <div class="header-brand">
     <div class="header-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
-    <div><h1 class="header-title">Parte PLV · A5</h1><p class="header-subtitle" id="headerSubtitle">Delta 340 · 20647 y 814272</p></div>
+    <div><h1 class="header-title">Parte PLV · A5</h1><p class="header-subtitle" id="headerSubtitle">Configura tus datos en Ajustes</p></div>
   </div>
   <button class="icon-btn" id="btnOpenSettings" aria-label="Ajustes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
 </header>
@@ -135,12 +136,12 @@ html,body{background:#fff!important;margin:0!important;padding:0!important;width
   <div class="card">
     <div class="card-header"><h2 class="card-title">Datos del Parte</h2><button id="btnClearForm" class="btn btn-ghost-danger" type="button">Limpiar</button></div>
     <div class="field-grid">
-      <div class="field"><label for="fDemanda">Nº Demanda</label><input id="fDemanda" class="input" type="text" placeholder="2026-12-20_000"></div>
-      <div class="field"><label for="fSire">Nº SIRE (6 cifras)</label><input id="fSire" class="input input-mono" type="text" maxlength="6" inputmode="numeric" placeholder="412406"></div>
+      <div class="field"><label for="fDemanda">Nº Demanda</label><input id="fDemanda" class="input" type="text" placeholder="Nº de demanda"></div>
+      <div class="field"><label for="fSire">Nº SIRE (6 cifras)</label><input id="fSire" class="input input-mono" type="text" maxlength="6" inputmode="numeric" placeholder="000000"></div>
       <div class="field"><label>Comisiona POLO</label><div class="segmented" data-field="fPolo"><button type="button" class="seg-btn active" data-value="SI">SI</button><button type="button" class="seg-btn" data-value="NO">NO</button></div></div>
       <div class="field"><label>Mediable</label><div class="segmented" data-field="fMediable"><button type="button" class="seg-btn" data-value="SI">SI</button><button type="button" class="seg-btn active" data-value="NO">NO</button></div></div>
-      <div class="field"><label for="fPolicias">Policías (TIP)</label><input id="fPolicias" class="input" type="text" placeholder="20647 y 814272"></div>
-      <div class="field"><label for="fIndicativo">Indicativo</label><input id="fIndicativo" class="input" type="text" placeholder="Delta 340"></div>
+      <div class="field"><label for="fPolicias">Policías (TIP)</label><input id="fPolicias" class="input" type="text" placeholder="TIP y TIP"></div>
+      <div class="field"><label for="fIndicativo">Indicativo</label><input id="fIndicativo" class="input" type="text" placeholder="Indicativo"></div>
       <div class="field col-span-2"><label for="fExternas">Unidades externas</label><input id="fExternas" class="input" type="text" placeholder="CNP, CICU, Bomberos..."></div>
       <div class="field col-span-2"><label for="fFecha">Fecha</label><input id="fFecha" class="input" type="text" placeholder="DD/MM/YYYY"></div>
       <div class="col-span-2 field-grid-time">
@@ -149,10 +150,11 @@ html,body{background:#fff!important;margin:0!important;padding:0!important;width
         <button id="btnAdd15" class="btn-chip" type="button">+15m</button>
       </div>
       <div class="col-span-2 field-grid-address">
-        <div class="field"><label for="fDireccion">Dirección</label><input id="fDireccion" class="input" type="text" placeholder="C/ Gremis"></div>
-        <div class="field"><label for="fNum">Núm.</label><input id="fNum" class="input input-center" type="text" placeholder="57"></div>
+        <div class="field"><label for="fDireccion">Dirección</label><input id="fDireccion" class="input" type="text" placeholder="Calle"></div>
+        <div class="field"><label for="fNum">Núm.</label><input id="fNum" class="input input-center" type="text" placeholder="Nº"></div>
       </div>
       <div class="field col-span-2"><label for="fNotas">Notas (escuetas, sin repetir SIRE ni dirección)</label><textarea id="fNotas" class="textarea" placeholder="Descripción breve de la intervención..."></textarea></div>
+      <div class="col-span-2"><button id="btnSaveHist" class="btn btn-primary" type="button">Guardar en histórico</button></div>
     </div>
   </div>
 </section>
@@ -164,8 +166,8 @@ html,body{background:#fff!important;margin:0!important;padding:0!important;width
     <div class="a5-sheet" id="a5Sheet">
       <div class="p-top-row">
         <div class="p-logo" id="pLogo"></div>
-        <div class="p-unit-badge"><span id="pUnidad">3.ª COMISARÍA PATRAIX - JESÚS</span></div>
-        <div class="p-city-label"><span>AJUNTAMENT</span><span>DE VALÈNCIA</span></div>
+        <div class="p-unit-badge"><span id="pUnidad"></span></div>
+        <div class="p-city-label" id="pOrg"></div>
         <div class="p-box p-demanda-box"><span class="p-box-label">Nº DEMANDA:</span><span id="pDemanda" class="p-box-value"></span></div>
         <div class="p-box p-sire-box"><span class="p-box-label">Nº SIRE:</span><span id="pSire" class="p-box-value"></span></div>
       </div>
@@ -195,17 +197,21 @@ html,body{background:#fff!important;margin:0!important;padding:0!important;width
 <section id="tab-enviar" class="tab-panel">
   <div class="card"><div class="card-header"><h2 class="card-title">Resumen listo para compartir</h2></div><div id="sharePreview" class="summary-box"></div></div>
   <div class="stack">
-    <button id="btnWhatsApp" class="btn btn-success" type="button"><span>Enviar por WhatsApp</span></button>
     <button id="btnCopy" class="btn btn-secondary" type="button"><span>Copiar texto</span></button>
     <button id="btnPdfEnviar" class="btn btn-primary" type="button"><span>Descargar PDF (A5)</span></button>
     <button id="btnPrintFromEnviar" class="btn btn-secondary" type="button"><span>Imprimir</span></button>
   </div>
+</section>
+<section id="tab-historico" class="tab-panel">
+  <div class="card-header" style="padding:0 4px"><h2 class="card-title">Histórico de partes</h2><button id="btnClearHist" class="btn btn-ghost-danger" type="button">Vaciar</button></div>
+  <div id="histList"></div>
 </section>
 </main>
 
 <nav class="bottom-nav" aria-label="Navegación principal">
   <button class="nav-item active" data-tab="tab-nuevo" type="button"><span class="nav-icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></span><span>Nuevo</span></button>
   <button class="nav-item" data-tab="tab-vista" type="button"><span class="nav-icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="9" x2="18" y2="9"/><line x1="6" y1="13" x2="14" y2="13"/></svg></span><span>Vista A5</span></button>
+  <button class="nav-item" data-tab="tab-historico" type="button"><span class="nav-icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span><span>Histórico</span></button>
   <button class="nav-item" data-tab="tab-enviar" type="button"><span class="nav-icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span><span>Enviar</span></button>
 </nav>
 
@@ -214,10 +220,11 @@ html,body{background:#fff!important;margin:0!important;padding:0!important;width
     <div class="sheet-handle"></div>
     <div class="card-header" style="margin-bottom:14px"><h2 id="settingsTitle" class="card-title" style="font-size:14px">Ajustes · Datos fijos</h2><button id="btnCloseSettings" class="btn-chip" style="min-height:32px;font-size:12px" type="button">Cerrar</button></div>
     <div class="field-grid">
-      <div class="field"><label for="cfgTip1">TIP Oficial</label><input id="cfgTip1" class="input" type="text" placeholder="20647"></div>
-      <div class="field"><label for="cfgTip2">TIP Compañero</label><input id="cfgTip2" class="input" type="text" placeholder="814272"></div>
-      <div class="field col-span-2"><label for="cfgIndicativo">Indicativo</label><input id="cfgIndicativo" class="input" type="text" placeholder="Delta 340"></div>
-      <div class="field col-span-2"><label for="cfgUnidad">Unidad / Comisaría</label><input id="cfgUnidad" class="input" type="text" placeholder="3.ª COMISARÍA PATRAIX - JESÚS"></div>
+      <div class="field"><label for="cfgTip1">TIP Oficial</label><input id="cfgTip1" class="input" type="text" placeholder="TIP"></div>
+      <div class="field"><label for="cfgTip2">TIP Compañero</label><input id="cfgTip2" class="input" type="text" placeholder="TIP"></div>
+      <div class="field col-span-2"><label for="cfgIndicativo">Indicativo</label><input id="cfgIndicativo" class="input" type="text" placeholder="Indicativo"></div>
+      <div class="field col-span-2"><label for="cfgUnidad">Unidad / Comisaría</label><input id="cfgUnidad" class="input" type="text" placeholder="Unidad / Comisaría"></div>
+      <div class="field col-span-2"><label for="cfgOrg">Organismo (cabecera, p. ej. ayuntamiento)</label><input id="cfgOrg" class="input" type="text" placeholder="Organismo"></div>
       <div class="field col-span-2"><label>Logo / escudo (se ve en la hoja y en el PDF)</label>
         <div class="logo-row"><div class="logo-thumb" id="logoThumb"></div>
           <input id="cfgLogo" type="file" accept="image/*" hidden>
@@ -232,7 +239,7 @@ html,body{background:#fff!important;margin:0!important;padding:0!important;width
 <script>
 (function(){
 const STORAGE_KEY='plv_parte_a5_app_v2', LOGO_KEY=STORAGE_KEY+'_logo';
-const DEFAULTS={tip1:'20647',tip2:'814272',indicativo:'Delta 340',unidad:'3.ª COMISARÍA PATRAIX - JESÚS'};
+const DEFAULTS={tip1:'',tip2:'',indicativo:'',unidad:'',org:''};
 const state={polo:'SI',mediable:'NO',zoomFull:false};
 const $=id=>document.getElementById(id);
 const SHIELD='<svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg"><path d="M50 4L94 18V58C94 88 72 108 50 116C28 108 6 88 6 58V18Z" fill="#0f2537"/><path d="M50 14L84 25V57C84 81 67 98 50 105C33 98 16 81 16 57V25Z" fill="none" stroke="#fff" stroke-width="3"/><path d="M33 58l12 12 23-26" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -264,16 +271,16 @@ $('cfgLogo').addEventListener('change',e=>{
 });
 
 // ---- Config ----
-function getConfig(){try{const r=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');return{tip1:r.tip1!==undefined?r.tip1:DEFAULTS.tip1,tip2:r.tip2!==undefined?r.tip2:DEFAULTS.tip2,indicativo:r.indicativo!==undefined?r.indicativo:DEFAULTS.indicativo,unidad:r.unidad||DEFAULTS.unidad};}catch(e){return{...DEFAULTS};}}
+function getConfig(){try{return{...DEFAULTS,...JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')};}catch(e){return{...DEFAULTS};}}
 function applyConfig(c){
-  $('cfgTip1').value=c.tip1;$('cfgTip2').value=c.tip2;$('cfgIndicativo').value=c.indicativo;$('cfgUnidad').value=c.unidad;
+  $('cfgTip1').value=c.tip1;$('cfgTip2').value=c.tip2;$('cfgIndicativo').value=c.indicativo;$('cfgUnidad').value=c.unidad;$('cfgOrg').value=c.org||'';
   const p=c.tip1&&c.tip2?`${c.tip1} y ${c.tip2}`:(c.tip1||c.tip2||'');
   $('fPolicias').value=p;$('fIndicativo').value=c.indicativo;
-  $('headerSubtitle').textContent=`${c.indicativo||'PLV'} · ${p||'Sin TIP'}`;
-  $('pUnidad').textContent=c.unidad;syncAll();
+  $('headerSubtitle').textContent=[c.indicativo,p].filter(Boolean).join(' · ')||'Configura tus datos en Ajustes';
+  $('pUnidad').textContent=c.unidad;$('pOrg').textContent=c.org||'';syncAll();
 }
 function saveConfig(){
-  const c={tip1:$('cfgTip1').value.trim(),tip2:$('cfgTip2').value.trim(),indicativo:$('cfgIndicativo').value.trim(),unidad:$('cfgUnidad').value.trim()||DEFAULTS.unidad};
+  const c={tip1:$('cfgTip1').value.trim(),tip2:$('cfgTip2').value.trim(),indicativo:$('cfgIndicativo').value.trim(),unidad:$('cfgUnidad').value.trim(),org:$('cfgOrg').value.trim()};
   try{localStorage.setItem(STORAGE_KEY,JSON.stringify(c));}catch(e){}
   applyConfig(c);closeSettings();showToast('Datos fijos guardados.');
 }
@@ -289,6 +296,7 @@ function switchTab(id){
   window.scrollTo(0,0);
   if(id==='tab-vista')requestAnimationFrame(fitPreview);
   if(id==='tab-enviar')$('sharePreview').textContent=buildShareText();
+  if(id==='tab-historico')renderHist();
 }
 document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 
@@ -302,7 +310,7 @@ window.addEventListener('resize',()=>{if($('tab-vista').classList.contains('acti
 
 function syncAll(){
   const c=getConfig();
-  $('pUnidad').textContent=c.unidad;
+  $('pUnidad').textContent=c.unidad;$('pOrg').textContent=c.org||'';
   $('pDemanda').textContent=$('fDemanda').value.trim();$('pSire').textContent=$('fSire').value.trim();
   $('pPoloSi').textContent=state.polo==='SI'?'X':'';$('pPoloNo').textContent=state.polo==='NO'?'X':'';
   $('pMedSi').textContent=state.mediable==='SI'?'X':'';$('pMedNo').textContent=state.mediable==='NO'?'X':'';
@@ -312,7 +320,7 @@ function syncAll(){
 }
 function buildShareText(){
   const c=getConfig(),v=id=>$(id).value.trim();
-  return [`*PARTE DE SERVICIO (${c.unidad})*`,v('fDemanda')?`• Demanda: ${v('fDemanda')}`:'',v('fSire')?`• SIRE: ${v('fSire')}`:'',
+  return [`*PARTE DE SERVICIO${c.unidad?' ('+c.unidad+')':''}*`,v('fDemanda')?`• Demanda: ${v('fDemanda')}`:'',v('fSire')?`• SIRE: ${v('fSire')}`:'',
   `• Policías: ${v('fPolicias')||'-'} | Indicativo: ${v('fIndicativo')||'-'}`,v('fExternas')?`• Unidades externas: ${v('fExternas')}`:'',
   `• Fecha: ${v('fFecha')||'-'} | Horario: ${v('fHoraInicio')||'--:--'} - ${v('fHoraFinal')||'--:--'}`,
   `• Dirección: ${v('fDireccion')||'-'}${v('fNum')?', nº '+v('fNum'):''}`,v('fNotas')?`\n${v('fNotas')}`:''].filter(Boolean).join('\n');
@@ -366,7 +374,7 @@ function wrap(s,maxW,size,bold){
 }
 function fitSize(s,size,bold,maxW,min){while(size>min&&tw(s,size,bold)>maxW)size-=0.5;return size;}
 
-async function buildPDF(){
+async function buildPDF(data){
   const c=[],n=v=>(+v).toFixed(2);
   const col=h=>{h=h.replace('#','');return [0,2,4].map(i=>(parseInt(h.substr(i,2),16)/255).toFixed(3)).join(' ');};
   const X=v=>n(v*PT),Y=v=>n(PH-v*PT);
@@ -385,7 +393,7 @@ async function buildPDF(){
     c.push(`BT /${bold?'F2':'F1'} ${size} Tf ${col(color||'#000000')} rg ${X(px)} ${Y(y)} Td (${enc(s)}) Tj ET`);
   };
   const cbox=(x,y,on)=>{rect(x,y,4,4,{fill:'#ffffff',stroke:INK,lw:.4});if(on){line(x+.8,y+.8,x+3.2,y+3.2,.5,'#000000');line(x+3.2,y+.8,x+.8,y+3.2,.5,'#000000');}};
-  const v=id=>$(id).value.trim();
+  const v=id=>String(data[id.slice(1)]||'').trim();
 
   // Logo
   const d=getLogo();let img=null,bin='';
@@ -402,12 +410,12 @@ async function buildPDF(){
   }
   // Unidad
   rect(34,7,54,24,{fill:NAVY,stroke:NAVY});
-  const unidad=getConfig().unidad;let us=11,ul=wrap(unidad,50,us,true);
+  const unidad=data.unidad||'';let us=11,ul=wrap(unidad,50,us,true);
   while(ul.length>3&&us>7){us-=.5;ul=wrap(unidad,50,us,true);}
   const lh=us*.3528*1.25,sy=19-(ul.length*lh)/2+lh*.8;
   ul.forEach((t,i)=>text(t,61,sy+i*lh,us,true,'#ffffff','c'));
   // Ajuntament
-  text('AJUNTAMENT',102,17.4,8.5,true,'#1e293b','c');text('DE VALÈNCIA',102,21.6,8.5,true,'#1e293b','c');
+  {const ol=wrap(data.org||'',22,8.5,true).slice(0,3),oh=3.6,oy=19-(ol.length-1)*oh/2+1.1;ol.forEach((t,i)=>text(t,102,oy+i*oh,8.5,true,'#1e293b','c'));}
   // Demanda / SIRE
   rect(116,7,50,24,{stroke:INK,lw:.5});text('Nº DEMANDA:',118,12.6,8,true,GRAY);
   const dv=v('fDemanda');text(dv,118,24.5,fitSize(dv,14,true,46,8),true);
@@ -419,7 +427,7 @@ async function buildPDF(){
     text(label,x0,38.6,8.5,true);let xx=x0+tw(label,8.5,true)+2.5;
     ['SI','NO'].forEach(o=>{cbox(xx,35.2,val===o);text(o,xx+5,38.6,8.5,true);xx+=5+tw(o,8.5,true)+3;});
   };
-  side(10,'COMISIONA POLO:',state.polo);side(142,'MEDIABLE:',state.mediable);
+  side(10,'COMISIONA POLO:',data.polo);side(142,'MEDIABLE:',data.mediable);
   text('PARTE DE SERVICIO',105,39.2,14,true,NAVY,'c');
   // Tabla
   const TY=42,RH=13.5,c1=M,c2=M+194*.32,c3=M+194*.58;
@@ -433,8 +441,8 @@ async function buildPDF(){
   // Notas
   const NY=84.5,NB=132;rect(M,NY,194,NB-NY,{stroke:INK,lw:.5});text('NOTAS:',10,NY+4,7.5,true,GRAY);
   const ys=[];for(let ly=NY+13;ly<=NB-1;ly+=8){ys.push(ly);line(10,ly,200,ly,.2,'#64748b');}
-  let ns=11.5,nl=wrap($('fNotas').value,188,ns,false);
-  while(nl.length>ys.length&&ns>8.5){ns-=.5;nl=wrap($('fNotas').value,188,ns,false);}
+  let ns=11.5,nl=wrap(data.Notas||'',188,ns,false);
+  while(nl.length>ys.length&&ns>8.5){ns-=.5;nl=wrap(data.Notas||'',188,ns,false);}
   if(nl.length>ys.length){nl=nl.slice(0,ys.length);nl[nl.length-1]=nl[nl.length-1].replace(/.{0,3}$/,'')+'...';}
   nl.forEach((t,i)=>text(t,10.5,ys[i]-1.6,ns,false));
   // Horas extra
@@ -456,11 +464,11 @@ async function buildPDF(){
   return new Blob([bytes],{type:'application/pdf'});
 }
 
-async function downloadPDF(){
-  syncAll();
+async function downloadPDF(data){
+  data=data||getData();
   try{
-    const blob=await buildPDF();
-    const base=$('fDemanda').value.trim()||$('fFecha').value.replace(/\//g,'-')||'sin_numero';
+    const blob=await buildPDF(data);
+    const base=data.Demanda||(data.Fecha||'').replace(/\//g,'-')||'sin_numero';
     const name=('Parte_PLV_'+base).replace(/[^\w\-]+/g,'_')+'.pdf';
     const file=new File([blob],name,{type:'application/pdf'});
     if(/iPhone|iPad|Android/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]})){
@@ -470,6 +478,46 @@ async function downloadPDF(){
     setTimeout(()=>URL.revokeObjectURL(u),4000);showToast('PDF descargado.');
   }catch(e){console.error(e);showToast('Error al generar el PDF.');}
 }
+
+// ---- Histórico (guardado en este dispositivo) ----
+const HIST_KEY=STORAGE_KEY+'_hist';let editingId=null;
+const FIELDS=['Demanda','Sire','Policias','Indicativo','Externas','Fecha','HoraInicio','HoraFinal','Direccion','Num','Notas'];
+const getHist=()=>{try{return JSON.parse(localStorage.getItem(HIST_KEY)||'[]');}catch(e){return[];}};
+const setHist=a=>{try{localStorage.setItem(HIST_KEY,JSON.stringify(a));return true;}catch(e){showToast('No se pudo guardar en el histórico.');return false;}};
+function getData(){const c=getConfig(),d={unidad:c.unidad,org:c.org,polo:state.polo,mediable:state.mediable};FIELDS.forEach(k=>d[k]=k==='Notas'?$('fNotas').value:$('f'+k).value.trim());return d;}
+function saveHist(){
+  const d=getData();
+  if(!(d.Demanda||d.Sire||d.Direccion||d.Notas)){showToast('El parte está vacío.');return;}
+  const a=getHist(),i=editingId?a.findIndex(x=>x.id===editingId):-1;
+  if(i>=0){d.id=editingId;a[i]=d;}else{d.id=String(Date.now());a.unshift(d);editingId=d.id;}
+  if(setHist(a.slice(0,300)))showToast(i>=0?'Parte actualizado en el histórico.':'Parte guardado en el histórico.');
+}
+function loadHist(d){
+  FIELDS.forEach(k=>$('f'+k).value=d[k]||'');
+  setSegmented('fPolo',d.polo||'SI');setSegmented('fMediable',d.mediable||'NO');
+  editingId=d.id;syncAll();switchTab('tab-nuevo');showToast('Parte cargado para editar.');
+}
+function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+function renderHist(){
+  const a=getHist(),box=$('histList');box.innerHTML='';
+  if(!a.length){const e=mk('div','card','Aún no hay partes guardados.');e.style.textAlign='center';e.style.color='var(--text-muted)';box.appendChild(e);return;}
+  a.forEach(d=>{
+    const card=mk('div','card');
+    card.appendChild(mk('div','hist-title',[d.Fecha,d.HoraInicio].filter(Boolean).join(' · ')||'Sin fecha'));
+    const sub=[d.Demanda&&'Demanda '+d.Demanda,d.Sire&&'SIRE '+d.Sire].filter(Boolean).join(' · ');
+    if(sub)card.appendChild(mk('div','hist-sub',sub));
+    const addr=[d.Direccion,d.Num&&'nº '+d.Num].filter(Boolean).join(', ');
+    if(addr)card.appendChild(mk('div','hist-sub',addr));
+    if(d.Notas)card.appendChild(mk('div','hist-sub',d.Notas.length>110?d.Notas.slice(0,110)+'…':d.Notas));
+    const row=mk('div','hist-row');
+    const bp=mk('button','btn btn-primary','Descargar PDF');bp.type='button';bp.onclick=()=>downloadPDF(d);
+    const be=mk('button','btn-chip','Editar');be.type='button';be.onclick=()=>loadHist(d);
+    const bd=mk('button','btn-chip','Borrar');bd.type='button';bd.onclick=()=>{if(confirm('¿Borrar este parte del histórico?')){setHist(getHist().filter(x=>x.id!==d.id));if(editingId===d.id)editingId=null;renderHist();}};
+    row.append(bp,be,bd);card.appendChild(row);box.appendChild(card);
+  });
+}
+$('btnSaveHist').addEventListener('click',saveHist);
+$('btnClearHist').addEventListener('click',()=>{if(confirm('¿Vaciar todo el histórico?')){setHist([]);editingId=null;renderHist();}});
 
 // ---- Listeners ----
 $('btnOpenSettings').addEventListener('click',openSettings);
@@ -483,17 +531,16 @@ $('btnAdd15').addEventListener('click',()=>{
   const e=addMinutes(s,15);if(!e){showToast('Formato de hora inválido (HH:MM).');return;}
   $('fHoraFinal').value=e;syncAll();showToast(`Hora final: ${e}`);
 });
-$('btnClearForm').addEventListener('click',()=>{
+$('btnClearForm').addEventListener('click',()=>{editingId=null;
   ['rawPLV','fDemanda','fSire','fExternas','fHoraInicio','fHoraFinal','fDireccion','fNum','fNotas'].forEach(i=>$(i).value='');
   $('fFecha').value=todayStr();setSegmented('fPolo','SI');setSegmented('fMediable','NO');applyConfig(getConfig());showToast('Formulario limpio.');
 });
 $('btnToggleZoom').addEventListener('click',()=>{state.zoomFull=!state.zoomFull;fitPreview();});
 $('btnPrintFromVista').addEventListener('click',printA5);
 $('btnPrintFromEnviar').addEventListener('click',printA5);
-$('btnPdfVista').addEventListener('click',downloadPDF);
-$('btnPdfEnviar').addEventListener('click',downloadPDF);
+$('btnPdfVista').addEventListener('click',()=>downloadPDF());
+$('btnPdfEnviar').addEventListener('click',()=>downloadPDF());
 $('btnCopy').addEventListener('click',copySummary);
-$('btnWhatsApp').addEventListener('click',()=>window.open(`https://wa.me/?text=${encodeURIComponent(buildShareText())}`,'_blank'));
 ['fDemanda','fSire','fPolicias','fIndicativo','fExternas','fFecha','fHoraInicio','fHoraFinal','fDireccion','fNum','fNotas'].forEach(id=>$(id).addEventListener('input',syncAll));
 
 $('fFecha').value=todayStr();
