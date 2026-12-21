@@ -98,7 +98,6 @@ html,body{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSyste
     max-width: 1320px;
     padding: 18px 24px 36px;
   }
-  /* En la pestaña Nuevo, formulario y vista previa A5 lado a lado */
   body.tab-nuevo-active .app-main {
     display: grid;
     grid-template-columns: minmax(380px, 500px) 1fr;
@@ -191,7 +190,6 @@ html,body{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSyste
         <div class="field"><label for="fNum">Núm.</label><input id="fNum" class="input input-center" type="text" placeholder="Nº"></div>
       </div>
       <div class="field col-span-2"><label for="fNotas">Notas (escuetas, sin repetir SIRE ni dirección)</label><textarea id="fNotas" class="textarea" placeholder="Descripción breve de la intervención..."></textarea></div>
-      <label class="col-span-2" style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--text-muted);cursor:pointer"><input type="checkbox" id="chkDorso"> Incluir dorso con renglones aunque no haga falta</label>
       <div class="col-span-2"><button id="btnSaveHist" class="btn btn-primary" type="button">Guardar en histórico</button></div>
     </div>
   </div>
@@ -199,14 +197,14 @@ html,body{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSyste
 
 <!-- VISTA A5 -->
 <section id="tab-vista" class="tab-panel">
-  <div class="no-print zoom-bar"><span class="preview-hint">Hoja DIN A5 Horizontal (210 × 148 mm)</span><button id="btnToggleZoom" class="zoom-btn" type="button">Ampliar 100%</button></div>
+  <div class="no-print zoom-bar"><span class="preview-hint">Hoja DIN A5 Horizontal (210 × 148 mm · doble cara)</span><button id="btnToggleZoom" class="zoom-btn" type="button">Ampliar 100%</button></div>
   <div class="preview-viewport" id="previewViewport"><div class="preview-scaler" id="previewScaler">
     <div class="a5-sheet" id="a5Sheet"></div>
   </div></div>
   <p class="no-print preview-hint" id="dorsoHint" style="margin:10px 0 0"></p>
   <div class="no-print stack" style="margin-top:14px">
-    <button id="btnPdfVista" class="btn btn-primary" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar PDF (A5)</span></button>
-    <button id="btnSheetNow" class="btn btn-secondary" type="button"><span>PDF en folio A4 (parte arriba)</span></button>
+    <button id="btnPdfVista" class="btn btn-primary" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar PDF (A5 doble cara)</span></button>
+    <button id="btnSheetNow" class="btn btn-secondary" type="button"><span>PDF en folio A4 (doble cara, parte arriba)</span></button>
     <button id="btnPrintFromVista" class="btn btn-secondary" type="button"><span>Imprimir</span></button>
   </div>
 </section>
@@ -225,7 +223,7 @@ html,body{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSyste
   <div class="card" id="selBar">
     <div class="btn-row" style="margin:0 0 10px"><button id="btnSelAll" class="btn-chip" type="button">Seleccionar todos</button><button id="btnSelNone" class="btn-chip" type="button">Ninguno</button></div>
     <button id="btnSheets" class="btn btn-primary" type="button">PDF para imprimir en folios (0)</button>
-    <p class="hist-sub" style="margin:8px 0 0">Coloca 2 partes por folio A4 en orden cronológico real (fecha y hora). Si algún parte del lote lleva dorso, se añade página trasera a todos los folios para que nunca se descuadren al imprimir a doble cara (voltear por el borde largo).</p>
+    <p class="hist-sub" style="margin:8px 0 0">Siempre a doble cara: coloca 2 partes por folio A4 en orden cronológico real (fecha y hora), con cada dorso justo detrás de su parte. Imprime a doble cara volteando por el borde largo.</p>
   </div>
   <div id="histList"></div>
 </section>
@@ -235,7 +233,7 @@ html,body{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSyste
   <div class="card"><div class="card-header"><h2 class="card-title">Resumen listo para compartir</h2></div><div id="sharePreview" class="summary-box"></div></div>
   <div class="stack">
     <button id="btnCopy" class="btn btn-secondary" type="button"><span>Copiar texto</span></button>
-    <button id="btnPdfEnviar" class="btn btn-primary" type="button"><span>Descargar PDF (A5)</span></button>
+    <button id="btnPdfEnviar" class="btn btn-primary" type="button"><span>Descargar PDF (A5 doble cara)</span></button>
     <button id="btnPrintFromEnviar" class="btn btn-secondary" type="button"><span>Imprimir</span></button>
   </div>
 </section>
@@ -337,7 +335,7 @@ function syncAll(){renderSheet();$('sharePreview').textContent=buildShareText();
 function renderSheet(){
   const pg=layout(getData());
   $('a5Sheet').innerHTML=pg.map(toSvg).join('');
-  $('dorsoHint').textContent=pg.length>1?'Hay dorso: imprime a doble cara (volteando por el borde largo) o da la vuelta a la hoja.':'';
+  $('dorsoHint').textContent='Doble cara activa: imprime volteando por el borde largo.';
   if($('tab-vista').classList.contains('active')||(window.innerWidth>=960&&$('tab-nuevo').classList.contains('active')))fitPreview();
 }
 function buildShareText(){
@@ -448,18 +446,18 @@ function layout(data){
   text(L,xx,138.4,9,true);xx+=lw+4;cbox(xx,135.7,false);text('SI',xx+4.4,138.4,9,true);xx+=4.4+sw+4;cbox(xx,135.7,false);text('NO',xx+4.4,138.4,9,true);
   pages.push(o);
 
-  if(all.length>ys.length||data.dorso){
-    o=[];
-    text('CONTINUACIÓN DE NOTAS',M,12,12,true,NAVY);
-    text([v('Demanda')&&'Nº DEMANDA: '+v('Demanda'),v('Sire')&&'SIRE: '+v('Sire'),v('Fecha')].filter(Boolean).join('  ·  '),R,12,8.5,true,GRAY,'r');
-    line(M,15,R,15,.5);
-    const y2=[];for(let ly=24;ly<=138;ly+=8)y2.push(ly);
-    y2.forEach(ly=>line(M,ly,R,ly,.2,'#64748b'));
-    let rest=all.slice(ys.length);
-    if(rest.length>y2.length){rest=rest.slice(0,y2.length);rest[rest.length-1]=rest[rest.length-1].replace(/.{0,3}$/,'')+'...';}
-    rest.forEach((t,i)=>text(t,M+.5,y2[i]-1.6,11.5,false));
-    pages.push(o);
-  }
+  // Dorso siempre presente en todos los partes
+  o=[];
+  text('CONTINUACIÓN DE NOTAS',M,12,12,true,NAVY);
+  text([v('Demanda')&&'Nº DEMANDA: '+v('Demanda'),v('Sire')&&'SIRE: '+v('Sire'),v('Fecha')].filter(Boolean).join('  ·  '),R,12,8.5,true,GRAY,'r');
+  line(M,15,R,15,.5);
+  const y2=[];for(let ly=24;ly<=138;ly+=8)y2.push(ly);
+  y2.forEach(ly=>line(M,ly,R,ly,.2,'#64748b'));
+  let rest=all.slice(ys.length);
+  if(rest.length>y2.length){rest=rest.slice(0,y2.length);rest[rest.length-1]=rest[rest.length-1].replace(/.{0,3}$/,'')+'...';}
+  rest.forEach((t,i)=>text(t,M+.5,y2[i]-1.6,11.5,false));
+  pages.push(o);
+
   return pages;
 }
 
@@ -518,21 +516,19 @@ async function pdfFromStreams(streams,pw,ph){
 
 async function buildPDF(data){await loadLogo();return pdfFromStreams(layout(data).map(o=>opsToPdf(o,0,PH)),PW,PH);}
 
-// Folios A4 vertical: 2 partes A5 por folio (arriba dy=0, abajo dy=148.5).
-// Si al menos un parte del lote tiene dorso, TODOS los folios llevan cara trasera para no descuadrar la doble cara.
+// Folios A4 vertical: siempre doble cara (anverso y reverso en cada folio).
 async function buildSheetsPDF(list){
   await loadLogo();
   const H4=841.89,half=148.5;
   const cut=opsToPdf([{t:'l',x1:0,y1:half,x2:210,y2:half,lw:.2,color:'#9ca3af',dash:true}],0,H4);
   const parts=list.map(layout);
-  const hasAnyBack=parts.some(p=>p[1]);
   const streams=[];
   for(let i=0;i<parts.length;i+=2){
     const a=parts[i],b=parts[i+1];
+    // Cara delantera (anverso): parte A arriba (dy=0), parte B abajo (dy=half)
     streams.push([opsToPdf(a[0],0,H4),b?opsToPdf(b[0],half,H4):'',cut].join('\n'));
-    if(hasAnyBack){
-      streams.push([a[1]?opsToPdf(a[1],0,H4):'',b&&b[1]?opsToPdf(b[1],half,H4):'',cut].join('\n'));
-    }
+    // Cara trasera (reverso): siempre se añade para imprimir a doble cara (borde largo)
+    streams.push([a[1]?opsToPdf(a[1],0,H4):'',b&&b[1]?opsToPdf(b[1],half,H4):'',cut].join('\n'));
   }
   return pdfFromStreams(streams,PW,H4);
 }
@@ -570,7 +566,7 @@ function chronoKey(d){
   const timePart=String(d.HoraInicio||'00:00').replace(':','').padStart(4,'0');
   return datePart+timePart+(d.id||'');
 }
-function getData(){const c=getConfig(),d={unidad:c.unidad,org:c.org,polo:state.polo,mediable:state.mediable,dorso:$('chkDorso').checked};FIELDS.forEach(k=>d[k]=k==='Notas'?$('fNotas').value:$('f'+k).value.trim());return d;}
+function getData(){const c=getConfig(),d={unidad:c.unidad,org:c.org,polo:state.polo,mediable:state.mediable,dorso:true};FIELDS.forEach(k=>d[k]=k==='Notas'?$('fNotas').value:$('f'+k).value.trim());return d;}
 function saveHist(){
   const d=getData();
   if(!(d.Demanda||d.Sire||d.Direccion||d.Notas)){showToast('El parte está vacío.');return;}
@@ -580,7 +576,7 @@ function saveHist(){
 }
 function loadHist(d){
   FIELDS.forEach(k=>$('f'+k).value=d[k]||'');
-  $('chkDorso').checked=!!d.dorso;setSegmented('fPolo',d.polo||'SI');setSegmented('fMediable',d.mediable||'NO');
+  setSegmented('fPolo',d.polo||'SI');setSegmented('fMediable',d.mediable||'NO');
   setEditing(d.id);syncAll();switchTab('tab-nuevo');showToast('Parte cargado para editar.');
 }
 function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
@@ -636,7 +632,6 @@ $('btnSelAll').addEventListener('click',()=>{getHist().forEach(x=>sel.add(x.id))
 $('btnSelNone').addEventListener('click',()=>{sel.clear();renderHist();});
 $('btnSheets').addEventListener('click',()=>downloadSheets(getHist().filter(x=>sel.has(x.id)).sort((a,b)=>chronoKey(a).localeCompare(chronoKey(b)))));
 $('btnSheetNow').addEventListener('click',()=>downloadSheets([getData()]));
-$('chkDorso').addEventListener('change',syncAll);
 $('btnClearHist').addEventListener('click',()=>{if(confirm('¿Vaciar todo el histórico?')){setHist([]);sel.clear();setEditing(null);renderHist();}});
 
 // ---- Listeners ----
@@ -654,7 +649,6 @@ $('btnAdd15').addEventListener('click',()=>{
 $('btnClearForm').addEventListener('click',()=>{
   setEditing(null);
   ['rawPLV','fDemanda','fSire','fExternas','fHoraInicio','fHoraFinal','fDireccion','fNum','fNotas'].forEach(i=>$(i).value='');
-  $('chkDorso').checked=false;
   $('fFecha').value=todayStr();setSegmented('fPolo','SI');setSegmented('fMediable','NO');applyConfig(getConfig());showToast('Formulario limpio.');
 });
 $('btnToggleZoom').addEventListener('click',()=>{state.zoomFull=!state.zoomFull;fitPreview();});
