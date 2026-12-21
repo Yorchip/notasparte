@@ -5,922 +5,500 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0f172a">
-<title>Notas de Parte — Histórico e Impresión A4</title>
+<meta name="apple-mobile-web-app-title" content="Parte PLV A5">
+<meta name="theme-color" content="#0f2537">
+<title>Parte PLV · A5 Horizontal</title>
 <style>
-  :root {
-    --bg: #f1f5f9;
-    --card: #ffffff;
-    --primary: #0f172a;
-    --accent: #2563eb;
-    --border: #cbd5e1;
-    --text: #0f172a;
-    --muted: #64748b;
-    --success: #16a34a;
-    --danger: #dc2626;
-    --safe-top: env(safe-area-inset-top, 0px);
-    --safe-bottom: env(safe-area-inset-bottom, 0px);
-  }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    padding-bottom: calc(78px + var(--safe-bottom));
-  }
-  header {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    background: var(--primary);
-    color: #fff;
-    padding: calc(12px + var(--safe-top)) 16px 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-  }
-  .hdr-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .hdr-logo-img {
-    width: 34px; height: 34px; object-fit: contain; border-radius: 6px;
-    background: #fff; padding: 2px; flex-shrink: 0; display: none;
-  }
-  header h1 { margin: 0; font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  header small { display: block; font-size: 11px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .icon-btn {
-    background: rgba(255,255,255,0.14); color: #fff; border: none; border-radius: 10px;
-    padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer; flex-shrink: 0;
-  }
-  main { max-width: 860px; margin: 0 auto; padding: 12px; }
-  .tab-panel { display: none; }
-  .tab-panel.active { display: block; }
-  .card {
-    background: var(--card); border-radius: 14px; padding: 14px; margin-bottom: 12px;
-    box-shadow: 0 1px 4px rgba(15,23,42,0.06); border: 1px solid #e2e8f0;
-  }
-  .card-title {
-    font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px;
-    color: var(--muted); font-weight: 700; margin: 0 0 10px;
-  }
-  label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px; }
-  input[type="text"], input[type="date"], input[type="time"], input[type="search"], textarea, select {
-    width: 100%; padding: 10px 12px; font-size: 15px; border: 1px solid var(--border);
-    border-radius: 10px; background: #fff; color: var(--text); margin-bottom: 10px; font-family: inherit;
-  }
-  textarea { resize: vertical; min-height: 74px; }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .row-3 { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; }
-  .seg-group { display: flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 10px; }
-  .seg-group button {
-    flex: 1; border: none; background: #fff; padding: 10px; font-size: 14px;
-    font-weight: 600; color: #475569; cursor: pointer;
-  }
-  .seg-group button.active { background: var(--accent); color: #fff; }
-  .btn {
-    width: 100%; border: none; border-radius: 12px; padding: 12px 14px; font-size: 14.5px;
-    font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center;
-    gap: 8px; margin-bottom: 8px;
-  }
-  .btn-primary { background: var(--accent); color: #fff; }
-  .btn-dark { background: var(--primary); color: #fff; }
-  .btn-success { background: var(--success); color: #fff; }
-  .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
-  .btn-danger { background: #fee2e2; color: var(--danger); }
-  .btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 8px; width: auto; margin-bottom: 0; }
-  .inline-action { display: flex; gap: 6px; align-items: center; }
-  .inline-action input { margin-bottom: 0; flex: 1; }
+:root{--navy:#0f2537;--bg:#f1f5f9;--surface:#fff;--border:#e2e8f0;--border-strong:#cbd5e1;--text:#0f172a;--text-muted:#64748b;--success:#16a34a;--danger:#dc2626;--radius:16px;--radius-sm:12px;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+.app-shell{display:flex;flex-direction:column;min-height:100dvh}
+.app-header{position:fixed;top:0;left:0;right:0;z-index:40;background:var(--navy);color:#fff;padding:calc(10px + var(--safe-top)) 16px 10px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 10px rgba(15,37,55,.25)}
+.header-brand{display:flex;align-items:center;gap:10px}
+.header-badge{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}
+.header-title{margin:0;font-size:16px;font-weight:700;line-height:1.15}
+.header-subtitle{margin:2px 0 0;font-size:11px;color:#cbd5e1;font-weight:500;line-height:1}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.icon-btn:active{background:rgba(255,255,255,.25)}
+.app-main{flex:1;padding:calc(68px + var(--safe-top)) 12px calc(82px + var(--safe-bottom));max-width:640px;width:100%;margin:0 auto}
+.tab-panel{display:none;animation:fadeIn .18s ease-out}.tab-panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.card-title{margin:0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--navy)}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field-grid-address{display:grid;grid-template-columns:1fr 82px;gap:10px}
+.field-grid-time{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+.col-span-2{grid-column:span 2}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:11px;font-weight:600;color:var(--text-muted);padding-left:2px}
+.input,.textarea{width:100%;min-height:44px;padding:10px 12px;font-size:15px;font-family:inherit;color:var(--text);background:#f8fafc;border:1px solid var(--border-strong);border-radius:var(--radius-sm);outline:none}
+.input:focus,.textarea:focus{background:#fff;border-color:var(--navy);box-shadow:0 0 0 3px rgba(15,37,55,.1)}
+.input-mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600;letter-spacing:.5px}
+.input-center{text-align:center}
+.textarea{min-height:92px;resize:vertical;line-height:1.4}
+.segmented{display:grid;grid-template-columns:1fr 1fr;background:#e2e8f0;padding:3px;border-radius:11px;min-height:44px}
+.seg-btn{border:none;background:transparent;color:var(--text-muted);font-size:13px;font-weight:700;border-radius:9px;cursor:pointer}
+.seg-btn.active{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(15,23,42,.15)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 16px;border-radius:var(--radius-sm);font-size:14px;font-weight:700;font-family:inherit;border:none;cursor:pointer;width:100%}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-success{background:var(--success);color:#fff}
+.btn-secondary{background:#fff;color:var(--navy);border:1.5px solid var(--border-strong)}
+.btn-ghost-danger{background:#fef2f2;color:var(--danger);border:1px solid #fecaca;min-height:32px;padding:4px 10px;font-size:12px;width:auto;border-radius:8px}
+.btn-chip{min-height:44px;padding:0 12px;border-radius:var(--radius-sm);background:#e2e8f0;color:var(--navy);font-size:13px;font-weight:700;border:none;cursor:pointer;white-space:nowrap}
+.btn-row{display:flex;gap:8px;margin-top:10px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(3,1fr);padding:6px 8px calc(6px + var(--safe-bottom))}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;color:var(--text-muted);font-size:11px;font-weight:600;padding:4px 0;cursor:pointer}
+.nav-item.active{color:var(--navy)}
+.nav-icon-wrap{width:44px;height:28px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.nav-item.active .nav-icon-wrap{background:rgba(15,37,55,.1)}
+.preview-hint{font-size:12px;color:var(--text-muted)}
+.preview-viewport{width:100%;overflow:auto;-webkit-overflow-scrolling:touch;background:#e2e8f0;border-radius:var(--radius);padding:12px;border:1px solid var(--border-strong);display:flex;justify-content:center;align-items:flex-start}
+.preview-scaler{transform-origin:top center}
+.zoom-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.zoom-btn{background:#fff;border:1px solid var(--border-strong);color:var(--navy);border-radius:10px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.summary-box{background:#f8fafc;border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:12px;font-size:13px;line-height:1.5;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:150px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.modal-backdrop.open{display:flex}
+.bottom-sheet{background:#fff;width:100%;max-width:560px;max-height:90dvh;overflow:auto;border-radius:22px 22px 0 0;padding:10px 18px calc(20px + var(--safe-bottom));box-shadow:0 -8px 30px rgba(15,23,42,.25);animation:slideUp .22s ease-out}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
+.sheet-handle{width:40px;height:4px;border-radius:2px;background:#cbd5e1;margin:0 auto 14px}
+.logo-row{display:flex;align-items:center;gap:10px}
+.logo-thumb{width:56px;height:56px;border:1px solid var(--border-strong);border-radius:10px;display:flex;align-items:center;justify-content:center;padding:4px;background:#fff;flex:0 0 56px}
+.logo-thumb img,.logo-thumb svg{max-width:100%;max-height:100%}
+.toast{position:fixed;top:calc(74px + var(--safe-top));left:50%;transform:translateX(-50%) translateY(-10px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;z-index:80;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-  .edit-banner {
-    display: none; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af;
-    border-radius: 10px; padding: 9px 12px; font-size: 12.5px; margin-bottom: 10px;
-    justify-content: space-between; align-items: center; gap: 8px;
-  }
-  .edit-banner.show { display: flex; }
+/* ===== IMPRESO DIN A5 HORIZONTAL 210 × 148 mm (mismas medidas que el PDF) ===== */
+.a5-sheet{width:210mm;height:148mm;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;padding:7mm 8mm;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 24px rgba(15,23,42,.18);border:1px solid #94a3b8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p-top-row{display:flex;align-items:stretch;gap:2mm;height:24mm}
+.p-logo{flex:0 0 24mm;display:flex;align-items:center;justify-content:center}
+.p-logo svg{height:24mm;width:20mm}
+.p-logo img{max-width:24mm;max-height:24mm;object-fit:contain}
+.p-unit-badge{background:#0f2537;color:#fff;padding:2mm;flex:0 0 54mm;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}
+#pUnidad{font-size:11pt;font-weight:bold}
+.p-city-label{display:flex;flex-direction:column;justify-content:center;font-size:8.5pt;font-weight:bold;line-height:1.3;color:#1e293b;text-align:center;flex:0 0 24mm}
+.p-box{border:1.5px solid #111827;padding:1mm 2mm;display:flex;flex-direction:column;justify-content:center}
+.p-demanda-box{flex:1 1 auto}
+.p-sire-box{flex:0 0 34mm;border-style:dashed}
+.p-box-label{font-size:8pt;font-weight:bold;color:#334155}
+.p-box-value{font-size:14pt;font-weight:bold;color:#000;min-height:6mm}
+.p-title-strip{display:flex;align-items:center;justify-content:space-between;border:1.8px solid #111827;border-bottom:none;background:#f8fafc;height:9mm}
+.p-strip-side{display:flex;align-items:center;gap:2mm;padding:0 2mm;font-size:8.5pt;font-weight:bold;white-space:nowrap;height:100%}
+.p-strip-center{flex:1;text-align:center;font-size:14pt;font-weight:bold;letter-spacing:.6px;color:#0f2537}
+.p-check-group{display:inline-flex;align-items:center;gap:1mm;font-weight:bold}
+.p-checkbox{display:inline-flex;align-items:center;justify-content:center;width:4mm;height:4mm;border:1.5px solid #111827;font-size:10pt;line-height:1;font-weight:bold;background:#fff}
+.p-table{width:100%;border-collapse:collapse;table-layout:fixed;border:1.8px solid #111827}
+.p-table td{border:1.2px solid #111827;padding:1mm 1.8mm;vertical-align:top;height:13.5mm}
+.p-field-label{display:block;font-size:7.5pt;font-weight:bold;color:#334155;margin-bottom:1mm}
+.p-field-value{display:block;font-size:12pt;color:#000;line-height:1.2;word-break:break-word}
+.p-notes-area{flex:1 1 auto;margin-top:2mm;display:flex;flex-direction:column;border:1.5px solid #111827;padding:1mm 2mm;min-height:0;overflow:hidden}
+.p-notes-title{font-size:7.5pt;font-weight:bold;color:#334155}
+.p-notes-lines{flex:1 1 auto;font-size:11.5pt;line-height:8mm;color:#111;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(8mm - 1px),#64748b calc(8mm - 1px),#64748b 8mm);white-space:pre-wrap;overflow-wrap:break-word;overflow:hidden}
+.extra-hours-bar{display:flex;justify-content:center;align-items:center;gap:6mm;font-size:10pt;font-weight:bold;color:#111827;padding-top:1mm}
 
-  /* Histórico list */
-  .hist-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
-  .note-item {
-    border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px; margin-bottom: 10px;
-    background: #fff; display: flex; gap: 10px; align-items: flex-start;
-  }
-  .note-item.selected { border-color: var(--accent); background: #f8fbff; }
-  .note-check {
-    width: 22px; height: 22px; accent-color: var(--accent); margin-top: 2px; flex-shrink: 0; cursor: pointer;
-  }
-  .note-body { flex: 1; min-width: 0; }
-  .note-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-  .note-ref { font-weight: 700; font-size: 14px; color: var(--primary); }
-  .note-date { font-size: 12px; color: var(--muted); white-space: nowrap; }
-  .note-meta { font-size: 12.5px; color: #334155; margin: 3px 0; }
-  .note-text { font-size: 12.5px; color: #475569; margin: 4px 0 8px; white-space: pre-wrap; }
-  .note-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-  .empty-state { text-align: center; color: var(--muted); padding: 24px 12px; font-size: 13.5px; }
-
-  .batch-bar {
-    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-    background: #0f172a; color: #fff; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;
-  }
-  .batch-bar strong { font-size: 13.5px; }
-  .badge-count {
-    background: var(--accent); color: #fff; font-size: 11px; font-weight: 700;
-    padding: 1px 6px; border-radius: 99px; margin-left: 3px;
-  }
-
-  /* Logo settings */
-  .logo-preview-box {
-    display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px dashed var(--border);
-    border-radius: 10px; margin-bottom: 10px; background: #f8fafc;
-  }
-  .logo-preview-box img {
-    width: 48px; height: 48px; object-fit: contain; border-radius: 6px;
-    background: #fff; border: 1px solid #e2e8f0; display: none;
-  }
-  .logo-preview-text { font-size: 12px; color: var(--muted); line-height: 1.35; }
-
-  .toast {
-    position: fixed; left: 50%; bottom: calc(82px + var(--safe-bottom)); transform: translateX(-50%);
-    background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 13px;
-    font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 90; white-space: nowrap;
-  }
-  .toast.show { opacity: 0.96; }
-
-  nav.bottom-nav {
-    position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e2e8f0;
-    display: flex; padding-bottom: var(--safe-bottom); z-index: 50;
-  }
-  nav.bottom-nav button {
-    flex: 1; border: none; background: transparent; padding: 10px 4px; font-size: 12px; font-weight: 600;
-    color: var(--muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
-  }
-  nav.bottom-nav button.active { color: var(--accent); }
-  nav.bottom-nav .nav-ico { font-size: 18px; line-height: 1; }
-
-  /* Modal */
-  .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 80;
-    display: none; align-items: flex-end; justify-content: center;
-  }
-  .modal-backdrop.open { display: flex; }
-  .sheet {
-    background: #fff; width: 100%; max-width: 600px; border-radius: 20px 20px 0 0;
-    padding: 18px 16px calc(20px + var(--safe-bottom)); max-height: 88vh; overflow-y: auto;
-  }
-  .sheet-handle { width: 40px; height: 4px; background: #cbd5e1; border-radius: 99px; margin: 0 auto 12px; }
-
-  /* Print Preview A4 Pages (2 notes per sheet, auto-paginated) */
-  .a4-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 6px 0 14px; }
-  .a4-page {
-    width: 210mm; height: 297mm; background: #fff; margin: 0 auto 14px; padding: 6mm;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.12); display: flex; flex-direction: column;
-    justify-content: space-between; color: #000; font-family: Arial, Helvetica, sans-serif;
-    page-break-after: always; break-after: page;
-  }
-  .a4-page:last-child { page-break-after: auto; break-after: auto; margin-bottom: 0; }
-  .parte-box {
-    width: 100%; height: 136mm; border: 1.5px solid #000; padding: 4.5mm 5mm;
-    display: flex; flex-direction: column; overflow: hidden;
-  }
-  .cut-line { border-top: 1px dashed #64748b; margin: 0; position: relative; height: 0; }
-  .cut-line::after {
-    content: "✂ Línea de corte — A4 (2 notas por hoja)";
-    position: absolute; top: -6.5px; left: 50%; transform: translateX(-50%);
-    background: #fff; padding: 0 6px; font-size: 7pt; color: #64748b; letter-spacing: 0.4px;
-  }
-  .p-header {
-    display: flex; justify-content: space-between; align-items: center;
-    border-bottom: 1.5px solid #000; padding-bottom: 2.5mm; margin-bottom: 2.5mm;
-  }
-  .p-brand { display: flex; align-items: center; gap: 3mm; }
-  .p-logo { max-height: 11mm; max-width: 18mm; object-fit: contain; }
-  .p-title { font-size: 10.5pt; font-weight: bold; text-transform: uppercase; }
-  .p-sub { font-size: 8.5pt; text-align: right; }
-  table.p-grid { width: 100%; border-collapse: collapse; margin-bottom: 2.5mm; table-layout: fixed; }
-  table.p-grid th, table.p-grid td {
-    border: 1px solid #000; padding: 1.4mm 2mm; text-align: left; vertical-align: top; word-wrap: break-word;
-  }
-  table.p-grid th { background: #f1f5f9; font-size: 7pt; font-weight: bold; text-transform: uppercase; }
-  table.p-grid td { font-size: 9pt; height: 6mm; }
-  .p-notes {
-    border: 1px solid #000; padding: 2mm 2.5mm; flex: 1; font-size: 9pt;
-    line-height: 1.35; white-space: pre-wrap; margin-bottom: 2.5mm; overflow: hidden;
-  }
-  .p-notes-label { font-size: 7pt; font-weight: bold; text-transform: uppercase; display: block; margin-bottom: 1.2mm; }
-  .p-footer {
-    display: flex; justify-content: space-between; align-items: center; font-size: 8pt;
-    font-weight: bold; border-top: 1px solid #000; padding-top: 2mm;
-  }
-  .chk {
-    display: inline-block; width: 3.8mm; height: 3.8mm; border: 1px solid #000;
-    vertical-align: middle; margin: 0 1mm 0 2.5mm;
-  }
-  .slot-empty {
-    display: flex; align-items: center; justify-content: center;
-    color: #94a3b8; font-size: 11pt; border-style: dashed;
-  }
-
-  @page { size: A4 portrait; margin: 0; }
-  @media print {
-    body { background: #fff !important; padding: 0 !important; }
-    header, nav.bottom-nav, .no-print, .toast, .modal-backdrop { display: none !important; }
-    main { max-width: none !important; padding: 0 !important; margin: 0 !important; }
-    .tab-panel { display: none !important; }
-    #tab-print { display: block !important; }
-    .a4-wrapper { overflow: visible !important; padding: 0 !important; }
-    .a4-page { box-shadow: none !important; margin: 0 !important; width: 210mm !important; height: 297mm !important; }
-    table.p-grid th { background: #eee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .p-logo { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  }
+@page{size:210mm 148mm;margin:0}
+@media print{
+html,body{background:#fff!important;margin:0!important;padding:0!important;width:210mm!important;height:148mm!important;overflow:visible!important}
+.app-header,.bottom-nav,.modal-backdrop,.toast,#tab-nuevo,#tab-enviar,.no-print{display:none!important}
+.app-shell,.app-main,#tab-vista{display:block!important;padding:0!important;margin:0!important;max-width:none!important;width:100%!important}
+.preview-viewport{display:block!important;background:none!important;border:none!important;padding:0!important;overflow:visible!important}
+.preview-scaler{transform:none!important;width:auto!important;height:auto!important}
+.a5-sheet{width:210mm!important;height:148mm!important;padding:7mm 8mm!important;border:none!important;box-shadow:none!important;margin:0!important;break-after:avoid}
+}
 </style>
 </head>
 <body>
+<div class="app-shell">
+<header class="app-header">
+  <div class="header-brand">
+    <div class="header-badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+    <div><h1 class="header-title">Parte PLV · A5</h1><p class="header-subtitle" id="headerSubtitle">Delta 340 · 20647 y 814272</p></div>
+  </div>
+  <button class="icon-btn" id="btnOpenSettings" aria-label="Ajustes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+</header>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<header>
-  <div class="hdr-brand">
-    <img id="hdr-logo-img" class="hdr-logo-img" alt="Logo local">
-    <div>
-      <h1>Notas de Parte</h1>
-      <small id="hdr-unit">Histórico local · Impresión A4 en lote</small>
+<main class="app-main">
+<!-- NUEVO -->
+<section id="tab-nuevo" class="tab-panel active">
+  <div class="card">
+    <div class="card-header"><h2 class="card-title">Pegado rápido · AsistentePLV</h2></div>
+    <textarea id="rawPLV" class="textarea" placeholder="Pega aquí el aviso de AsistentePLV (ID Demanda PLV, ID SIRE, Ubicación, Descripción, Hora Asignación...)"></textarea>
+    <div class="btn-row">
+      <button id="btnParsePLV" class="btn btn-primary" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Extraer datos</span></button>
+      <button id="btnClearRaw" class="btn-chip" type="button">Vaciar</button>
     </div>
   </div>
-  <button class="icon-btn" type="button" onclick="openSettings()">Ajustes</button>
-</header>
-
-<main>
-  <!-- TAB 1: NUEVA NOTA (UNA SOLA) -->
-  <section id="tab-form" class="tab-panel active">
-    <div class="edit-banner" id="edit-banner">
-      <span>Editando nota guardada en histórico</span>
-      <button type="button" class="btn btn-outline btn-sm" onclick="cancelEdit()">Cancelar</button>
+  <div class="card">
+    <div class="card-header"><h2 class="card-title">Datos del Parte</h2><button id="btnClearForm" class="btn btn-ghost-danger" type="button">Limpiar</button></div>
+    <div class="field-grid">
+      <div class="field"><label for="fDemanda">Nº Demanda</label><input id="fDemanda" class="input" type="text" placeholder="2026-12-20_000"></div>
+      <div class="field"><label for="fSire">Nº SIRE (6 cifras)</label><input id="fSire" class="input input-mono" type="text" maxlength="6" inputmode="numeric" placeholder="412406"></div>
+      <div class="field"><label>Comisiona POLO</label><div class="segmented" data-field="fPolo"><button type="button" class="seg-btn active" data-value="SI">SI</button><button type="button" class="seg-btn" data-value="NO">NO</button></div></div>
+      <div class="field"><label>Mediable</label><div class="segmented" data-field="fMediable"><button type="button" class="seg-btn" data-value="SI">SI</button><button type="button" class="seg-btn active" data-value="NO">NO</button></div></div>
+      <div class="field"><label for="fPolicias">Policías (TIP)</label><input id="fPolicias" class="input" type="text" placeholder="20647 y 814272"></div>
+      <div class="field"><label for="fIndicativo">Indicativo</label><input id="fIndicativo" class="input" type="text" placeholder="Delta 340"></div>
+      <div class="field col-span-2"><label for="fExternas">Unidades externas</label><input id="fExternas" class="input" type="text" placeholder="CNP, CICU, Bomberos..."></div>
+      <div class="field col-span-2"><label for="fFecha">Fecha</label><input id="fFecha" class="input" type="text" placeholder="DD/MM/YYYY"></div>
+      <div class="col-span-2 field-grid-time">
+        <div class="field"><label for="fHoraInicio">Hora Inicio</label><input id="fHoraInicio" class="input input-center" type="text" placeholder="HH:MM"></div>
+        <div class="field"><label for="fHoraFinal">Hora Final</label><input id="fHoraFinal" class="input input-center" type="text" placeholder="HH:MM"></div>
+        <button id="btnAdd15" class="btn-chip" type="button">+15m</button>
+      </div>
+      <div class="col-span-2 field-grid-address">
+        <div class="field"><label for="fDireccion">Dirección</label><input id="fDireccion" class="input" type="text" placeholder="C/ Gremis"></div>
+        <div class="field"><label for="fNum">Núm.</label><input id="fNum" class="input input-center" type="text" placeholder="57"></div>
+      </div>
+      <div class="field col-span-2"><label for="fNotas">Notas (escuetas, sin repetir SIRE ni dirección)</label><textarea id="fNotas" class="textarea" placeholder="Descripción breve de la intervención..."></textarea></div>
     </div>
+  </div>
+</section>
 
-    <div class="card">
-      <p class="card-title">Pegado rápido (texto bruto)</p>
-      <textarea id="raw-input" style="min-height:175px;" placeholder="Pega aquí el aviso para extraer Demanda, Código (6 cifras), Ubicación, Fecha y Hora (+15 min)...">AsistentePLV15:56
-Nueva Asignacion de Demanda
-ID Demanda PLV: 2026-12-20_646
-ID SIRE: 413698201226046
-Ubicación: C/ PEDRONES Nº 3
-Descripción Llamada: [15:52 PLV\U18626]motocicleta en zona de terraza 5564CKB
-Hora Entrada Llamada: 20/12/2026 15:52:48
-Descripción Intervención 092: N/A
-Hora Asignacion Servicio: 20/12/2026 15:55:41
-A la llegada la.moto ya no está. Ha sido retirada por su propietario</textarea>
-      <button class="btn btn-dark" type="button" onclick="parseRaw()">Rellenar campos automáticamente</button>
+<!-- VISTA A5 -->
+<section id="tab-vista" class="tab-panel">
+  <div class="no-print zoom-bar"><span class="preview-hint">Hoja DIN A5 Horizontal (210 × 148 mm)</span><button id="btnToggleZoom" class="zoom-btn" type="button">Ampliar 100%</button></div>
+  <div class="preview-viewport" id="previewViewport"><div class="preview-scaler" id="previewScaler">
+    <div class="a5-sheet" id="a5Sheet">
+      <div class="p-top-row">
+        <div class="p-logo" id="pLogo"></div>
+        <div class="p-unit-badge"><span id="pUnidad">3.ª COMISARÍA PATRAIX - JESÚS</span></div>
+        <div class="p-city-label"><span>AJUNTAMENT</span><span>DE VALÈNCIA</span></div>
+        <div class="p-box p-demanda-box"><span class="p-box-label">Nº DEMANDA:</span><span id="pDemanda" class="p-box-value"></span></div>
+        <div class="p-box p-sire-box"><span class="p-box-label">Nº SIRE:</span><span id="pSire" class="p-box-value"></span></div>
+      </div>
+      <div>
+        <div class="p-title-strip">
+          <div class="p-strip-side" style="border-right:1.8px solid #111827"><span>COMISIONA POLO:</span><span class="p-check-group"><span id="pPoloSi" class="p-checkbox">X</span> SI</span><span class="p-check-group"><span id="pPoloNo" class="p-checkbox"></span> NO</span></div>
+          <div class="p-strip-center">PARTE DE SERVICIO</div>
+          <div class="p-strip-side" style="border-left:1.8px solid #111827"><span>MEDIABLE:</span><span class="p-check-group"><span id="pMedSi" class="p-checkbox"></span> SI</span><span class="p-check-group"><span id="pMedNo" class="p-checkbox">X</span> NO</span></div>
+        </div>
+        <table class="p-table"><tbody>
+          <tr><td style="width:32%"><span class="p-field-label">POLICIAS:</span><span id="pPolicias" class="p-field-value"></span></td><td style="width:26%"><span class="p-field-label">INDICATIVO:</span><span id="pIndicativo" class="p-field-value"></span></td><td style="width:42%"><span class="p-field-label">UNIDADES EXTERNAS:</span><span id="pExternas" class="p-field-value"></span></td></tr>
+          <tr><td><span class="p-field-label">FECHA:</span><span id="pFecha" class="p-field-value"></span></td><td><span class="p-field-label">HORA DE INICIO:</span><span id="pHoraInicio" class="p-field-value"></span></td><td><span class="p-field-label">HORA FINAL:</span><span id="pHoraFinal" class="p-field-value"></span></td></tr>
+          <tr><td colspan="2"><span class="p-field-label">DIRECCIÓN:</span><span id="pDireccion" class="p-field-value"></span></td><td><span class="p-field-label">NÚM.</span><span id="pNum" class="p-field-value"></span></td></tr>
+        </tbody></table>
+      </div>
+      <div class="p-notes-area"><span class="p-notes-title">NOTAS:</span><div id="pNotas" class="p-notes-lines"></div></div>
+      <div class="extra-hours-bar"><span>GENERA HORAS EXTRA:</span><span class="p-check-group"><span class="p-checkbox"></span> SI</span><span class="p-check-group"><span class="p-checkbox"></span> NO</span></div>
     </div>
+  </div></div>
+  <div class="no-print stack" style="margin-top:14px">
+    <button id="btnPdfVista" class="btn btn-primary" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar PDF (A5)</span></button>
+    <button id="btnPrintFromVista" class="btn btn-secondary" type="button"><span>Imprimir</span></button>
+  </div>
+</section>
 
-    <div class="card">
-      <p class="card-title">Datos de la nota</p>
-      <div class="row">
-        <div>
-          <label>Nº Demanda / Ref.</label>
-          <input type="text" id="f-demanda" placeholder="REF-0000">
-        </div>
-        <div>
-          <label>Nº SIRE / Código (6 cifras)</label>
-          <input type="text" id="f-sire" placeholder="000000">
-        </div>
-      </div>
-
-      <div class="row">
-        <div>
-          <label>Comisiona Polo (SI/NO)</label>
-          <div class="seg-group" id="seg-polo">
-            <button type="button" class="active" data-val="SI" onclick="setSeg('polo','SI')">SI</button>
-            <button type="button" data-val="NO" onclick="setSeg('polo','NO')">NO</button>
-          </div>
-        </div>
-        <div>
-          <label>Mediable (SI/NO)</label>
-          <div class="seg-group" id="seg-mediable">
-            <button type="button" data-val="SI" onclick="setSeg('mediable','SI')">SI</button>
-            <button type="button" class="active" data-val="NO" onclick="setSeg('mediable','NO')">NO</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="row">
-        <div>
-          <label>Policías / Operadores</label>
-          <input type="text" id="f-policias" placeholder="Identificadores">
-        </div>
-        <div>
-          <label>Indicativo</label>
-          <input type="text" id="f-indicativo" placeholder="Indicativo">
-        </div>
-      </div>
-
-      <label>Unidades externas</label>
-      <input type="text" id="f-externas" placeholder="Opcional">
-
-      <div class="row-3">
-        <div>
-          <label>Fecha</label>
-          <input type="date" id="f-fecha">
-        </div>
-        <div>
-          <label>Hora inicio</label>
-          <input type="time" id="f-inicio">
-        </div>
-        <div>
-          <label>Hora final</label>
-          <div class="inline-action">
-            <input type="time" id="f-final">
-            <button type="button" class="btn btn-outline btn-sm" onclick="add15()">+15</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="row-3" style="grid-template-columns: 2.3fr 0.7fr;">
-        <div>
-          <label>Dirección / Ubicación</label>
-          <input type="text" id="f-direccion" placeholder="Vía / Lugar">
-        </div>
-        <div>
-          <label>Núm.</label>
-          <input type="text" id="f-num" placeholder="S/N">
-        </div>
-      </div>
-
-      <label>Notas (escueto, sin repetir SIRE ni dirección)</label>
-      <textarea id="f-notas" style="min-height:90px;" placeholder="Actuación realizada..."></textarea>
-
-      <button class="btn btn-primary" type="button" onclick="saveNote()">Guardar nota en histórico</button>
-      <button class="btn btn-outline" type="button" onclick="clearForm()">Limpiar formulario</button>
-    </div>
-  </section>
-
-  <!-- TAB 2: HISTÓRICO Y SELECCIÓN -->
-  <section id="tab-hist" class="tab-panel">
-    <div class="batch-bar">
-      <strong id="sel-summary">0 notas seleccionadas</strong>
-      <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button class="btn btn-primary btn-sm" type="button" onclick="openPrintSelected()">Ver / Imprimir lote</button>
-        <button class="btn btn-success btn-sm" type="button" onclick="shareSelectedWhatsApp()">WhatsApp</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <input type="search" id="hist-search" placeholder="Buscar por SIRE, demanda, dirección, fecha o texto..." oninput="renderHistory()">
-      <div class="hist-toolbar">
-        <button class="btn btn-outline btn-sm" type="button" onclick="selectAllVisible()">Seleccionar todo</button>
-        <button class="btn btn-outline btn-sm" type="button" onclick="clearSelection()">Quitar selección</button>
-        <button class="btn btn-dark btn-sm" type="button" onclick="exportBackup()">Exportar JSON</button>
-        <button class="btn btn-outline btn-sm" type="button" onclick="document.getElementById('import-file').click()">Importar JSON</button>
-      </div>
-      <div id="hist-list"></div>
-    </div>
-  </section>
-
-  <!-- TAB 3: VISTA PREVIA E IMPRESIÓN EN LOTE (A4, 2 por hoja) -->
-  <section id="tab-print" class="tab-panel">
-    <div class="card no-print">
-      <div class="row">
-        <button class="btn btn-primary" style="margin-bottom:0;" type="button" onclick="printBatch()">Imprimir / Guardar PDF</button>
-        <button class="btn btn-outline" style="margin-bottom:0;" type="button" onclick="switchTab('hist')">Volver al histórico</button>
-      </div>
-      <p id="print-info" style="font-size:12px; color:var(--muted); margin:8px 0 0; text-align:center;"></p>
-    </div>
-    <div class="a4-wrapper" id="print-pages"></div>
-  </section>
+<!-- ENVIAR -->
+<section id="tab-enviar" class="tab-panel">
+  <div class="card"><div class="card-header"><h2 class="card-title">Resumen listo para compartir</h2></div><div id="sharePreview" class="summary-box"></div></div>
+  <div class="stack">
+    <button id="btnWhatsApp" class="btn btn-success" type="button"><span>Enviar por WhatsApp</span></button>
+    <button id="btnCopy" class="btn btn-secondary" type="button"><span>Copiar texto</span></button>
+    <button id="btnPdfEnviar" class="btn btn-primary" type="button"><span>Descargar PDF (A5)</span></button>
+    <button id="btnPrintFromEnviar" class="btn btn-secondary" type="button"><span>Imprimir</span></button>
+  </div>
+</section>
 </main>
 
-<nav class="bottom-nav">
-  <button type="button" class="active" data-tab="form" onclick="switchTab('form')"><span class="nav-ico">✎</span><span>Nueva nota</span></button>
-  <button type="button" data-tab="hist" onclick="switchTab('hist')"><span class="nav-ico">◷</span><span>Histórico<span class="badge-count" id="nav-count" style="display:none">0</span></span></button>
-  <button type="button" data-tab="print" onclick="switchTab('print')"><span class="nav-ico">▤</span><span>Imprimir</span></button>
+<nav class="bottom-nav" aria-label="Navegación principal">
+  <button class="nav-item active" data-tab="tab-nuevo" type="button"><span class="nav-icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></span><span>Nuevo</span></button>
+  <button class="nav-item" data-tab="tab-vista" type="button"><span class="nav-icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="9" x2="18" y2="9"/><line x1="6" y1="13" x2="14" y2="13"/></svg></span><span>Vista A5</span></button>
+  <button class="nav-item" data-tab="tab-enviar" type="button"><span class="nav-icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span><span>Enviar</span></button>
 </nav>
 
-<div class="modal-backdrop" id="settings-modal" onclick="if(event.target===this) closeSettings()">
-  <div class="sheet">
+<div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="bottom-sheet">
     <div class="sheet-handle"></div>
-    <h2 style="margin:0 0 12px; font-size:17px;">Ajustes locales</h2>
-
-    <p class="card-title" style="margin-top:4px;">Logo propio (solo en este dispositivo)</p>
-    <div class="logo-preview-box">
-      <img id="settings-logo-preview" alt="Vista previa del logo">
-      <div class="logo-preview-text" id="settings-logo-text">Sin logo. Sube una imagen PNG, JPG, WebP o SVG; se guarda únicamente en este navegador.</div>
+    <div class="card-header" style="margin-bottom:14px"><h2 id="settingsTitle" class="card-title" style="font-size:14px">Ajustes · Datos fijos</h2><button id="btnCloseSettings" class="btn-chip" style="min-height:32px;font-size:12px" type="button">Cerrar</button></div>
+    <div class="field-grid">
+      <div class="field"><label for="cfgTip1">TIP Oficial</label><input id="cfgTip1" class="input" type="text" placeholder="20647"></div>
+      <div class="field"><label for="cfgTip2">TIP Compañero</label><input id="cfgTip2" class="input" type="text" placeholder="814272"></div>
+      <div class="field col-span-2"><label for="cfgIndicativo">Indicativo</label><input id="cfgIndicativo" class="input" type="text" placeholder="Delta 340"></div>
+      <div class="field col-span-2"><label for="cfgUnidad">Unidad / Comisaría</label><input id="cfgUnidad" class="input" type="text" placeholder="3.ª COMISARÍA PATRAIX - JESÚS"></div>
+      <div class="field col-span-2"><label>Logo / escudo (se ve en la hoja y en el PDF)</label>
+        <div class="logo-row"><div class="logo-thumb" id="logoThumb"></div>
+          <input id="cfgLogo" type="file" accept="image/*" hidden>
+          <button class="btn-chip" id="btnLogoPick" type="button">Subir imagen</button>
+          <button class="btn-chip" id="btnLogoReset" type="button">Quitar</button></div></div>
     </div>
-    <div class="row" style="margin-bottom:10px;">
-      <button class="btn btn-outline btn-sm" style="width:100%;" type="button" onclick="document.getElementById('logo-file').click()">Subir logo</button>
-      <button class="btn btn-danger btn-sm" style="width:100%;" type="button" onclick="removeLogo()">Quitar logo</button>
-    </div>
-    <input type="file" id="logo-file" accept="image/*" style="display:none" onchange="handleLogoUpload(event)">
-
-    <hr style="border:none; border-top:1px solid #e2e8f0; margin:12px 0;">
-
-    <label>Operador / TIP 1</label>
-    <input type="text" id="s-tip" placeholder="Opcional">
-    <label>Operador / TIP 2</label>
-    <input type="text" id="s-comp" placeholder="Opcional">
-    <label>Indicativo</label>
-    <input type="text" id="s-ind" placeholder="Opcional">
-    <label>Unidad / Comisaría</label>
-    <input type="text" id="s-unidad" placeholder="Opcional">
-    <button class="btn btn-primary" type="button" onclick="saveSettings()">Guardar ajustes</button>
-    <button class="btn btn-danger" type="button" onclick="wipeAllData()">Borrar todos los datos locales</button>
-    <div style="margin-top:10px;">
-      <button class="btn btn-dark" type="button" onclick="closeSettings()">Cerrar</button>
-    </div>
+    <button id="btnSaveSettings" class="btn btn-primary" style="margin-top:14px" type="button">Guardar datos fijos</button>
   </div>
 </div>
-
-<input type="file" id="import-file" accept=".json" style="display:none" onchange="importBackup(event)">
-<div class="toast" id="toast"></div>
+</div>
 
 <script>
-const KEY_CFG = 'notas_parte_cfg_v2';
-const KEY_NOTES = 'notas_parte_hist_v2';
-const KEY_LOGO = 'notas_parte_logo_v2';
+(function(){
+const STORAGE_KEY='plv_parte_a5_app_v2', LOGO_KEY=STORAGE_KEY+'_logo';
+const DEFAULTS={tip1:'20647',tip2:'814272',indicativo:'Delta 340',unidad:'3.ª COMISARÍA PATRAIX - JESÚS'};
+const state={polo:'SI',mediable:'NO',zoomFull:false};
+const $=id=>document.getElementById(id);
+const SHIELD='<svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg"><path d="M50 4L94 18V58C94 88 72 108 50 116C28 108 6 88 6 58V18Z" fill="#0f2537"/><path d="M50 14L84 25V57C84 81 67 98 50 105C33 98 16 81 16 57V25Z" fill="none" stroke="#fff" stroke-width="3"/><path d="M33 58l12 12 23-26" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-let state = {
-  polo: 'SI',
-  mediable: 'NO',
-  editingId: null,
-  selected: new Set()
-};
+let toastTimer=null;
+function showToast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),2300);}
+const todayStr=()=>{const d=new Date();return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;};
+function addMinutes(t,mins){const m=String(t||'').trim().match(/^(\d{1,2}):(\d{2})$/);if(!m)return '';let h=+m[1],mi=+m[2]+mins;h=(h+Math.floor(mi/60))%24;mi%=60;return `${String(h).padStart(2,'0')}:${String(mi).padStart(2,'0')}`;}
 
-function getCfg() { try { return JSON.parse(localStorage.getItem(KEY_CFG)) || {}; } catch { return {}; } }
-function getNotes() {
-  try {
-    const arr = JSON.parse(localStorage.getItem(KEY_NOTES));
-    return Array.isArray(arr) ? arr : [];
-  } catch { return []; }
+// ---- Logo ----
+function getLogo(){try{return localStorage.getItem(LOGO_KEY)||'';}catch(e){return '';}}
+function renderLogo(){
+  const d=getLogo();
+  [$('pLogo'),$('logoThumb')].forEach(box=>{box.innerHTML=d?'':SHIELD;if(d){const i=new Image();i.src=d;box.appendChild(i);}});
 }
-function saveNotes(arr) { localStorage.setItem(KEY_NOTES, JSON.stringify(arr)); updateNavBadge(); }
-function getLogo() { try { return localStorage.getItem(KEY_LOGO) || ''; } catch { return ''; } }
+$('btnLogoPick').addEventListener('click',()=>$('cfgLogo').click());
+$('btnLogoReset').addEventListener('click',()=>{try{localStorage.removeItem(LOGO_KEY);}catch(e){}renderLogo();showToast('Logo por defecto.');});
+$('cfgLogo').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{const im=new Image();im.onload=()=>{
+    const k=Math.min(1,500/Math.max(im.width,im.height));
+    const cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);
+    const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(im,0,0,cv.width,cv.height);
+    try{localStorage.setItem(LOGO_KEY,cv.toDataURL('image/jpeg',0.92));}catch(_){showToast('No se pudo guardar el logo.');}
+    renderLogo();showToast('Logo actualizado.');e.target.value='';};
+    im.src=r.result;};
+  r.readAsDataURL(f);
+});
 
-function toast(msg) {
-  const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 2300);
+// ---- Config ----
+function getConfig(){try{const r=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');return{tip1:r.tip1!==undefined?r.tip1:DEFAULTS.tip1,tip2:r.tip2!==undefined?r.tip2:DEFAULTS.tip2,indicativo:r.indicativo!==undefined?r.indicativo:DEFAULTS.indicativo,unidad:r.unidad||DEFAULTS.unidad};}catch(e){return{...DEFAULTS};}}
+function applyConfig(c){
+  $('cfgTip1').value=c.tip1;$('cfgTip2').value=c.tip2;$('cfgIndicativo').value=c.indicativo;$('cfgUnidad').value=c.unidad;
+  const p=c.tip1&&c.tip2?`${c.tip1} y ${c.tip2}`:(c.tip1||c.tip2||'');
+  $('fPolicias').value=p;$('fIndicativo').value=c.indicativo;
+  $('headerSubtitle').textContent=`${c.indicativo||'PLV'} · ${p||'Sin TIP'}`;
+  $('pUnidad').textContent=c.unidad;syncAll();
 }
-function pad2(n) { return String(n).padStart(2, '0'); }
-function formatDateES(iso) {
-  if (!iso) return '—';
-  const [y, m, d] = iso.split('-');
-  return `${d}/${m}/${y}`;
+function saveConfig(){
+  const c={tip1:$('cfgTip1').value.trim(),tip2:$('cfgTip2').value.trim(),indicativo:$('cfgIndicativo').value.trim(),unidad:$('cfgUnidad').value.trim()||DEFAULTS.unidad};
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(c));}catch(e){}
+  applyConfig(c);closeSettings();showToast('Datos fijos guardados.');
 }
-function esc(str) {
-  return String(str || '').replace(/[&<>"']/g, s => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  }[s]));
+const openSettings=()=>$('settingsModal').classList.add('open');
+const closeSettings=()=>$('settingsModal').classList.remove('open');
+
+// ---- Segmentados / pestañas ----
+document.querySelectorAll('.segmented').forEach(g=>{const f=g.dataset.field;g.querySelectorAll('.seg-btn').forEach(b=>b.addEventListener('click',()=>{g.querySelectorAll('.seg-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(f==='fPolo')state.polo=b.dataset.value;if(f==='fMediable')state.mediable=b.dataset.value;syncAll();}));});
+function setSegmented(f,v){const g=document.querySelector(`.segmented[data-field="${f}"]`);if(!g)return;g.querySelectorAll('.seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.value===v));if(f==='fPolo')state.polo=v;if(f==='fMediable')state.mediable=v;}
+function switchTab(id){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.tab===id));
+  window.scrollTo(0,0);
+  if(id==='tab-vista')requestAnimationFrame(fitPreview);
+  if(id==='tab-enviar')$('sharePreview').textContent=buildShareText();
+}
+document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+
+function fitPreview(){
+  const v=$('previewViewport'),s=$('previewScaler'),sh=$('a5Sheet');if(!v||!s||!sh)return;
+  if(state.zoomFull){s.style.transform='scale(1)';s.style.width='';s.style.height='';v.style.justifyContent='flex-start';$('btnToggleZoom').textContent='Ajustar a pantalla';return;}
+  const aw=Math.max(240,v.clientWidth-24),sw=sh.offsetWidth||794,shh=sh.offsetHeight||559,k=Math.min(1,aw/sw);
+  s.style.transform=`scale(${k})`;s.style.width=`${sw}px`;s.style.height=`${Math.ceil(shh*k)}px`;v.style.justifyContent='center';$('btnToggleZoom').textContent='Ampliar 100%';
+}
+window.addEventListener('resize',()=>{if($('tab-vista').classList.contains('active'))fitPreview();});
+
+function syncAll(){
+  const c=getConfig();
+  $('pUnidad').textContent=c.unidad;
+  $('pDemanda').textContent=$('fDemanda').value.trim();$('pSire').textContent=$('fSire').value.trim();
+  $('pPoloSi').textContent=state.polo==='SI'?'X':'';$('pPoloNo').textContent=state.polo==='NO'?'X':'';
+  $('pMedSi').textContent=state.mediable==='SI'?'X':'';$('pMedNo').textContent=state.mediable==='NO'?'X':'';
+  ['Policias','Indicativo','Externas','Fecha','HoraInicio','HoraFinal','Direccion','Num'].forEach(n=>$('p'+n).textContent=$('f'+n).value.trim());
+  $('pNotas').textContent=$('fNotas').value;
+  $('sharePreview').textContent=buildShareText();
+}
+function buildShareText(){
+  const c=getConfig(),v=id=>$(id).value.trim();
+  return [`*PARTE DE SERVICIO (${c.unidad})*`,v('fDemanda')?`• Demanda: ${v('fDemanda')}`:'',v('fSire')?`• SIRE: ${v('fSire')}`:'',
+  `• Policías: ${v('fPolicias')||'-'} | Indicativo: ${v('fIndicativo')||'-'}`,v('fExternas')?`• Unidades externas: ${v('fExternas')}`:'',
+  `• Fecha: ${v('fFecha')||'-'} | Horario: ${v('fHoraInicio')||'--:--'} - ${v('fHoraFinal')||'--:--'}`,
+  `• Dirección: ${v('fDireccion')||'-'}${v('fNum')?', nº '+v('fNum'):''}`,v('fNotas')?`\n${v('fNotas')}`:''].filter(Boolean).join('\n');
 }
 
-function updateNavBadge() {
-  const badge = document.getElementById('nav-count');
-  const count = state.selected.size;
-  if (count > 0) { badge.textContent = count; badge.style.display = 'inline'; }
-  else { badge.style.display = 'none'; }
-  const sum = document.getElementById('sel-summary');
-  if (sum) sum.textContent = count === 1 ? '1 nota seleccionada' : `${count} notas seleccionadas`;
-}
-
-function applyLogoUI() {
-  const logo = getLogo();
-  const hdrImg = document.getElementById('hdr-logo-img');
-  const setImg = document.getElementById('settings-logo-preview');
-  const setTxt = document.getElementById('settings-logo-text');
-  if (logo) {
-    hdrImg.src = logo; hdrImg.style.display = 'block';
-    setImg.src = logo; setImg.style.display = 'block';
-    setTxt.textContent = 'Logo guardado en local en este navegador.';
-  } else {
-    hdrImg.removeAttribute('src'); hdrImg.style.display = 'none';
-    setImg.removeAttribute('src'); setImg.style.display = 'none';
-    setTxt.textContent = 'Sin logo. Sube una imagen PNG, JPG, WebP o SVG; se guarda únicamente en este navegador.';
+// ---- Extractor AsistentePLV ----
+function parseAsistentePLV(){
+  const text=$('rawPLV').value.trim();
+  if(!text){showToast('Pega primero el aviso de AsistentePLV.');return;}
+  const mD=text.match(/(?:ID\s*Demanda\s*PLV|Demanda\s*PLV)\s*:\s*([^\n\r]+)/i);if(mD)$('fDemanda').value=mD[1].trim();
+  const mS=text.match(/ID\s*SIRE\s*:\s*(\d+)/i);if(mS)$('fSire').value=mS[1].trim().slice(0,6);
+  const mU=text.match(/Ubicaci[oó]n\s*:\s*([^\n\r]+)/i);
+  if(mU){const r=mU[1].trim(),mN=r.match(/^(.*?)\s+(?:N[º°o\.]\s*|NUM\.?\s*)(\S+)\s*$/i);if(mN){$('fDireccion').value=mN[1].trim();$('fNum').value=mN[2].trim();}else{$('fDireccion').value=r;$('fNum').value='';}}
+  const mA=text.match(/Hora\s*Asignaci[oó]n\s*Servicio\s*:\s*(\d{2}\/\d{2}\/\d{4})\s+(\d{2}:\d{2})/i);
+  const mE=text.match(/Hora\s*Entrada\s*Llamada\s*:\s*(\d{2}\/\d{2}\/\d{4})\s+(\d{2}:\d{2})/i);
+  const mm=mA||mE;
+  if(mm){$('fFecha').value=mm[1];$('fHoraInicio').value=mm[2];$('fHoraFinal').value=addMinutes(mm[2],15);}
+  else if(!$('fFecha').value.trim())$('fFecha').value=todayStr();
+  const mDesc=text.match(/Descripci[oó]n\s*Llamada\s*:\s*([\s\S]*?)(?=\n\s*(?:Hora\s*Entrada|Descripci[oó]n\s*Intervenci[oó]n|Hora\s*Asignaci[oó]n|$))/i);
+  const mInt=text.match(/Descripci[oó]n\s*Intervenci[oó]n\s*092\s*:\s*([\s\S]*?)(?=\n\s*(?:Hora\s*Asignaci[oó]n|$))/i);
+  const clean=s=>s.replace(/`/g,'').replace(/\[\d{2}:\d{2}\s*PLV\\[^\]]+\]\s*/gi,'').replace(/\s+/g,' ').trim();
+  const parts=[];
+  [mDesc,mInt].forEach(m=>{if(m){const d=clean(m[1]);if(d&&d.toUpperCase()!=='N/A')parts.push(d);}});
+  if(parts.length){
+    const comb=parts.join(' ');$('fNotas').value=comb;
+    const ext=[];if(/\bCNP\b/i.test(comb))ext.push('CNP');if(/\bCICU\b|\bSAMU\b|\bSVB\b/i.test(comb))ext.push('CICU');if(/\bBOMBEROS?\b/i.test(comb))ext.push('Bomberos');
+    if(ext.length&&!$('fExternas').value.trim())$('fExternas').value=ext.join(', ');
   }
+  setSegmented('fPolo','SI');syncAll();showToast('Datos extraídos de AsistentePLV.');
 }
-function handleLogoUpload(ev) {
-  const file = ev.target.files[0];
-  if (!file) return;
-  if (!file.type.startsWith('image/')) { toast('Selecciona una imagen válida'); ev.target.value = ''; return; }
-  if (file.size > 1500000) { toast('Imagen demasiado grande (máx. 1,5 MB)'); ev.target.value = ''; return; }
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      localStorage.setItem(KEY_LOGO, reader.result);
-      applyLogoUI();
-      renderPrintPages();
-      toast('Logo guardado en local');
-    } catch { toast('Sin espacio en localStorage para esa imagen'); }
-    ev.target.value = '';
+function copySummary(){
+  const ta=document.createElement('textarea');ta.value=buildShareText();ta.style.cssText='position:fixed;left:-9999px';document.body.appendChild(ta);ta.focus();ta.select();
+  try{document.execCommand('copy');showToast('Texto copiado al portapapeles.');}catch(e){showToast('No se pudo copiar.');}
+  document.body.removeChild(ta);
+}
+function printA5(){syncAll();window.print();}
+
+/* =====================================================================
+   PDF DIRECTO (sin librerías ni programas de terceros)
+   Genera un PDF A5 horizontal real, con las mismas medidas que la hoja.
+   Coordenadas en mm desde la esquina superior izquierda.
+   ===================================================================== */
+const cvx=document.createElement('canvas').getContext('2d');
+const PT=72/25.4, PW=595.28, PH=419.53;
+function tw(s,size,bold){cvx.font=(bold?'bold ':'')+'100px Helvetica, Arial, sans-serif';return cvx.measureText(s).width/100*size*25.4/72;}
+const enc=s=>String(s).replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/[\u2013\u2014]/g,'-').split('').map(c=>c.charCodeAt(0)>255?'?':c).join('').replace(/[\\()]/g,'\\$&');
+function wrap(s,maxW,size,bold){
+  const out=[];
+  String(s).split(/\r?\n/).forEach(p=>{let cur='';p.split(/\s+/).filter(Boolean).forEach(w=>{const t=cur?cur+' '+w:w;if(tw(t,size,bold)<=maxW||!cur)cur=t;else{out.push(cur);cur=w;}});out.push(cur);});
+  return out;
+}
+function fitSize(s,size,bold,maxW,min){while(size>min&&tw(s,size,bold)>maxW)size-=0.5;return size;}
+
+async function buildPDF(){
+  const c=[],n=v=>(+v).toFixed(2);
+  const col=h=>{h=h.replace('#','');return [0,2,4].map(i=>(parseInt(h.substr(i,2),16)/255).toFixed(3)).join(' ');};
+  const X=v=>n(v*PT),Y=v=>n(PH-v*PT);
+  const NAVY='#0f2537',INK='#111827',GRAY='#334155';
+  const rect=(x,y,w,h,o={})=>{
+    let s='q ';
+    if(o.fill)s+=col(o.fill)+' rg ';
+    if(o.stroke)s+=col(o.stroke)+' RG '+n((o.lw||.4)*PT)+' w ';
+    if(o.dash)s+=`[${n(1.6*PT)} ${n(PT)}] 0 d `;
+    s+=`${X(x)} ${Y(y+h)} ${n(w*PT)} ${n(h*PT)} re ${o.fill&&o.stroke?'B':o.fill?'f':'S'} Q`;c.push(s);
   };
-  reader.readAsDataURL(file);
-}
-function removeLogo() {
-  localStorage.removeItem(KEY_LOGO);
-  applyLogoUI();
-  renderPrintPages();
-  toast('Logo eliminado');
-}
-
-function switchTab(name) {
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('nav.bottom-nav button').forEach(b => b.classList.remove('active'));
-  document.getElementById('tab-' + name).classList.add('active');
-  document.querySelector(`nav.bottom-nav button[data-tab="${name}"]`).classList.add('active');
-  if (name === 'hist') renderHistory();
-  if (name === 'print') renderPrintPages();
-  window.scrollTo({ top: 0, behavior: 'instant' });
-}
-
-function setSeg(group, val) {
-  state[group] = val;
-  document.querySelectorAll(`#seg-${group} button`).forEach(b => b.classList.toggle('active', b.dataset.val === val));
-}
-
-function applyCfg() {
-  const cfg = getCfg();
-  document.getElementById('hdr-unit').textContent = cfg.unidad ? `${cfg.unidad} · Local` : 'Histórico local · Impresión A4 en lote';
-  const pol = [cfg.tip, cfg.comp].filter(Boolean).join(' y ');
-  if (pol && !document.getElementById('f-policias').value) document.getElementById('f-policias').value = pol;
-  if (cfg.ind && !document.getElementById('f-indicativo').value) document.getElementById('f-indicativo').value = cfg.ind;
-}
-function openSettings() {
-  const cfg = getCfg();
-  document.getElementById('s-tip').value = cfg.tip || '';
-  document.getElementById('s-comp').value = cfg.comp || '';
-  document.getElementById('s-ind').value = cfg.ind || '';
-  document.getElementById('s-unidad').value = cfg.unidad || '';
-  applyLogoUI();
-  document.getElementById('settings-modal').classList.add('open');
-}
-function closeSettings() { document.getElementById('settings-modal').classList.remove('open'); }
-function saveSettings() {
-  const cfg = {
-    tip: document.getElementById('s-tip').value.trim(),
-    comp: document.getElementById('s-comp').value.trim(),
-    ind: document.getElementById('s-ind').value.trim(),
-    unidad: document.getElementById('s-unidad').value.trim()
+  const line=(x1,y1,x2,y2,lw,color)=>c.push(`q ${col(color||INK)} RG ${n(lw*PT)} w ${X(x1)} ${Y(y1)} m ${X(x2)} ${Y(y2)} l S Q`);
+  const text=(s,x,y,size,bold,color,al)=>{
+    if(!s)return;let px=x;const w=tw(s,size,bold);
+    if(al==='c')px=x-w/2;else if(al==='r')px=x-w;
+    c.push(`BT /${bold?'F2':'F1'} ${size} Tf ${col(color||'#000000')} rg ${X(px)} ${Y(y)} Td (${enc(s)}) Tj ET`);
   };
-  localStorage.setItem(KEY_CFG, JSON.stringify(cfg));
-  document.getElementById('f-policias').value = [cfg.tip, cfg.comp].filter(Boolean).join(' y ');
-  document.getElementById('f-indicativo').value = cfg.ind;
-  applyCfg();
-  renderPrintPages();
-  closeSettings();
-  toast('Ajustes guardados');
-}
-function wipeAllData() {
-  localStorage.removeItem(KEY_CFG);
-  localStorage.removeItem(KEY_NOTES);
-  localStorage.removeItem(KEY_LOGO);
-  state.selected.clear();
-  state.editingId = null;
-  document.getElementById('edit-banner').classList.remove('show');
-  clearForm();
-  document.getElementById('f-policias').value = '';
-  document.getElementById('f-indicativo').value = '';
-  applyCfg();
-  applyLogoUI();
-  updateNavBadge();
-  renderHistory();
-  renderPrintPages();
-  closeSettings();
-  toast('Todos los datos locales eliminados');
+  const cbox=(x,y,on)=>{rect(x,y,4,4,{fill:'#ffffff',stroke:INK,lw:.4});if(on){line(x+.8,y+.8,x+3.2,y+3.2,.5,'#000000');line(x+3.2,y+.8,x+.8,y+3.2,.5,'#000000');}};
+  const v=id=>$(id).value.trim();
+
+  // Logo
+  const d=getLogo();let img=null,bin='';
+  if(d){img=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=d;});if(img)bin=atob(d.split(',')[1]);}
+  const M=8,R=202;
+  if(img){
+    const k=Math.min(24/img.width,24/img.height),w=img.width*k,h=img.height*k;
+    c.push(`q ${n(w*PT)} 0 0 ${n(h*PT)} ${X(M+(24-w)/2)} ${Y(7+(24+h)/2)} cm /Im1 Do Q`);
+  }else{
+    const k=.2,x0=M+2,P=(u,w)=>`${X(x0+u*k)} ${Y(7+w*k)}`;
+    c.push(`q ${col(NAVY)} rg ${P(50,4)} m ${P(94,18)} l ${P(94,58)} l ${P(94,88)} ${P(72,108)} ${P(50,116)} c ${P(28,108)} ${P(6,88)} ${P(6,58)} c ${P(6,18)} l h f Q`);
+    c.push(`q 1 1 1 RG ${n(.6*PT)} w ${P(50,14)} m ${P(84,25)} l ${P(84,57)} l ${P(84,81)} ${P(67,98)} ${P(50,105)} c ${P(33,98)} ${P(16,81)} ${P(16,57)} c ${P(16,25)} l h S Q`);
+    c.push(`q 1 1 1 RG ${n(1.4*PT)} w 1 J 1 j ${P(33,58)} m ${P(45,70)} l ${P(68,44)} l S Q`);
+  }
+  // Unidad
+  rect(34,7,54,24,{fill:NAVY,stroke:NAVY});
+  const unidad=getConfig().unidad;let us=11,ul=wrap(unidad,50,us,true);
+  while(ul.length>3&&us>7){us-=.5;ul=wrap(unidad,50,us,true);}
+  const lh=us*.3528*1.25,sy=19-(ul.length*lh)/2+lh*.8;
+  ul.forEach((t,i)=>text(t,61,sy+i*lh,us,true,'#ffffff','c'));
+  // Ajuntament
+  text('AJUNTAMENT',102,17.4,8.5,true,'#1e293b','c');text('DE VALÈNCIA',102,21.6,8.5,true,'#1e293b','c');
+  // Demanda / SIRE
+  rect(116,7,50,24,{stroke:INK,lw:.5});text('Nº DEMANDA:',118,12.6,8,true,GRAY);
+  const dv=v('fDemanda');text(dv,118,24.5,fitSize(dv,14,true,46,8),true);
+  rect(168,7,34,24,{stroke:INK,lw:.5,dash:true});text('Nº SIRE:',170,12.6,8,true,GRAY);
+  text(v('fSire'),170,24.5,14,true);
+  // Franja
+  rect(M,33,194,9,{fill:'#f8fafc',stroke:INK,lw:.5});line(70,33,70,42,.5);line(140,33,140,42,.5);
+  const side=(x0,label,val)=>{
+    text(label,x0,38.6,8.5,true);let xx=x0+tw(label,8.5,true)+2.5;
+    ['SI','NO'].forEach(o=>{cbox(xx,35.2,val===o);text(o,xx+5,38.6,8.5,true);xx+=5+tw(o,8.5,true)+3;});
+  };
+  side(10,'COMISIONA POLO:',state.polo);side(142,'MEDIABLE:',state.mediable);
+  text('PARTE DE SERVICIO',105,39.2,14,true,NAVY,'c');
+  // Tabla
+  const TY=42,RH=13.5,c1=M,c2=M+194*.32,c3=M+194*.58;
+  rect(M,TY,194,RH*3,{stroke:INK,lw:.5});
+  line(M,TY+RH,R,TY+RH,.4);line(M,TY+2*RH,R,TY+2*RH,.4);
+  line(c2,TY,c2,TY+2*RH,.4);line(c3,TY,c3,TY+3*RH,.4);
+  const cell=(x,y,w,label,val)=>{text(label,x+1.8,y+4.2,7.5,true,GRAY);text(val,x+1.8,y+10.6,fitSize(val,12,false,w-3.6,7.5),false);};
+  cell(c1,TY,c2-c1,'POLICIAS:',v('fPolicias'));cell(c2,TY,c3-c2,'INDICATIVO:',v('fIndicativo'));cell(c3,TY,R-c3,'UNIDADES EXTERNAS:',v('fExternas'));
+  cell(c1,TY+RH,c2-c1,'FECHA:',v('fFecha'));cell(c2,TY+RH,c3-c2,'HORA DE INICIO:',v('fHoraInicio'));cell(c3,TY+RH,R-c3,'HORA FINAL:',v('fHoraFinal'));
+  cell(c1,TY+2*RH,c3-c1,'DIRECCIÓN:',v('fDireccion'));cell(c3,TY+2*RH,R-c3,'NÚM.',v('fNum'));
+  // Notas
+  const NY=84.5,NB=132;rect(M,NY,194,NB-NY,{stroke:INK,lw:.5});text('NOTAS:',10,NY+4,7.5,true,GRAY);
+  const ys=[];for(let ly=NY+13;ly<=NB-1;ly+=8){ys.push(ly);line(10,ly,200,ly,.2,'#64748b');}
+  let ns=11.5,nl=wrap($('fNotas').value,188,ns,false);
+  while(nl.length>ys.length&&ns>8.5){ns-=.5;nl=wrap($('fNotas').value,188,ns,false);}
+  if(nl.length>ys.length){nl=nl.slice(0,ys.length);nl[nl.length-1]=nl[nl.length-1].replace(/.{0,3}$/,'')+'...';}
+  nl.forEach((t,i)=>text(t,10.5,ys[i]-1.6,ns,false));
+  // Horas extra
+  text('GENERA HORAS EXTRA:',64,138.6,10,true);
+  cbox(108,135.6,false);text('SI',113.5,138.6,10,true);cbox(128,135.6,false);text('NO',133.5,138.6,10,true);
+
+  const content=c.join('\n');
+  const objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${n(PW)} ${n(PH)}] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >>${img?' /XObject << /Im1 7 0 R >>':''} >> >>`,
+    `<< /Length ${content.length} >>\nstream\n${content}\nendstream`,
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
+  if(img)objs.push(`<< /Type /XObject /Subtype /Image /Width ${img.width} /Height ${img.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bin.length} >>\nstream\n${bin}\nendstream`);
+  let pdf='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';const off=[];
+  objs.forEach((o,i)=>{off.push(pdf.length);pdf+=`${i+1} 0 obj\n${o}\nendobj\n`;});
+  const xr=pdf.length;
+  pdf+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
+  const bytes=new Uint8Array(pdf.length);for(let i=0;i<pdf.length;i++)bytes[i]=pdf.charCodeAt(i)&255;
+  return new Blob([bytes],{type:'application/pdf'});
 }
 
-function add15() {
-  const ini = document.getElementById('f-inicio').value;
-  if (!ini) return;
-  const [h, m] = ini.split(':').map(Number);
-  const total = (h * 60 + m + 15) % 1440;
-  document.getElementById('f-final').value = `${pad2(Math.floor(total / 60))}:${pad2(total % 60)}`;
-}
-
-function parseRaw() {
-  const txt = document.getElementById('raw-input').value;
-  if (!txt.trim()) { toast('Pega primero el texto'); return; }
-  const mDem = txt.match(/Demanda[^:]*:\s*([^\n\r]+)/i);
-  if (mDem) document.getElementById('f-demanda').value = mDem[1].trim();
-  const mSire = txt.match(/(?:SIRE|C[oó]digo)[^:]*:\s*(\d+)/i);
-  if (mSire) document.getElementById('f-sire').value = mSire[1].slice(0, 6);
-  const mUbi = txt.match(/(?:Ubicaci[oó]n|Direcci[oó]n)[^:]*:\s*([^\n\r]+)/i);
-  if (mUbi) {
-    const rawUbi = mUbi[1].trim();
-    const mNum = rawUbi.match(/\s+N[º°o.]?\s*(\d+[A-Za-z]?)\s*$/i);
-    if (mNum) {
-      document.getElementById('f-direccion').value = rawUbi.slice(0, mNum.index).trim();
-      document.getElementById('f-num').value = mNum[1].trim();
-    } else {
-      document.getElementById('f-direccion').value = rawUbi;
-      document.getElementById('f-num').value = '';
+async function downloadPDF(){
+  syncAll();
+  try{
+    const blob=await buildPDF();
+    const base=$('fDemanda').value.trim()||$('fFecha').value.replace(/\//g,'-')||'sin_numero';
+    const name=('Parte_PLV_'+base).replace(/[^\w\-]+/g,'_')+'.pdf';
+    const file=new File([blob],name,{type:'application/pdf'});
+    if(/iPhone|iPad|Android/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file]});showToast('PDF listo.');return;}catch(e){if(e.name==='AbortError')return;}
     }
-  }
-  const mAsig = txt.match(/Hora\s+Asignaci[oó]n[^:]*:\s*(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})/i)
-             || txt.match(/(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})/);
-  if (mAsig) {
-    document.getElementById('f-fecha').value = `${mAsig[3]}-${mAsig[2]}-${mAsig[1]}`;
-    document.getElementById('f-inicio').value = `${mAsig[4]}:${mAsig[5]}`;
-    add15();
-  }
-  toast('Datos extraídos');
+    const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),4000);showToast('PDF descargado.');
+  }catch(e){console.error(e);showToast('Error al generar el PDF.');}
 }
 
-function collectData() {
-  return {
-    demanda: document.getElementById('f-demanda').value.trim(),
-    sire: document.getElementById('f-sire').value.trim().slice(0, 6),
-    polo: state.polo,
-    mediable: state.mediable,
-    policias: document.getElementById('f-policias').value.trim(),
-    indicativo: document.getElementById('f-indicativo').value.trim(),
-    externas: document.getElementById('f-externas').value.trim(),
-    fecha: document.getElementById('f-fecha').value,
-    inicio: document.getElementById('f-inicio').value,
-    final: document.getElementById('f-final').value,
-    direccion: document.getElementById('f-direccion').value.trim(),
-    num: document.getElementById('f-num').value.trim(),
-    notas: document.getElementById('f-notas').value.trim()
-  };
-}
+// ---- Listeners ----
+$('btnOpenSettings').addEventListener('click',openSettings);
+$('btnCloseSettings').addEventListener('click',closeSettings);
+$('btnSaveSettings').addEventListener('click',saveConfig);
+$('settingsModal').addEventListener('click',e=>{if(e.target===$('settingsModal'))closeSettings();});
+$('btnParsePLV').addEventListener('click',parseAsistentePLV);
+$('btnClearRaw').addEventListener('click',()=>{$('rawPLV').value='';});
+$('btnAdd15').addEventListener('click',()=>{
+  const s=$('fHoraInicio').value.trim();if(!s){showToast('Indica primero la hora de inicio.');return;}
+  const e=addMinutes(s,15);if(!e){showToast('Formato de hora inválido (HH:MM).');return;}
+  $('fHoraFinal').value=e;syncAll();showToast(`Hora final: ${e}`);
+});
+$('btnClearForm').addEventListener('click',()=>{
+  ['rawPLV','fDemanda','fSire','fExternas','fHoraInicio','fHoraFinal','fDireccion','fNum','fNotas'].forEach(i=>$(i).value='');
+  $('fFecha').value=todayStr();setSegmented('fPolo','SI');setSegmented('fMediable','NO');applyConfig(getConfig());showToast('Formulario limpio.');
+});
+$('btnToggleZoom').addEventListener('click',()=>{state.zoomFull=!state.zoomFull;fitPreview();});
+$('btnPrintFromVista').addEventListener('click',printA5);
+$('btnPrintFromEnviar').addEventListener('click',printA5);
+$('btnPdfVista').addEventListener('click',downloadPDF);
+$('btnPdfEnviar').addEventListener('click',downloadPDF);
+$('btnCopy').addEventListener('click',copySummary);
+$('btnWhatsApp').addEventListener('click',()=>window.open(`https://wa.me/?text=${encodeURIComponent(buildShareText())}`,'_blank'));
+['fDemanda','fSire','fPolicias','fIndicativo','fExternas','fFecha','fHoraInicio','fHoraFinal','fDireccion','fNum','fNotas'].forEach(id=>$(id).addEventListener('input',syncAll));
 
-function saveNote() {
-  const data = collectData();
-  if (!data.demanda && !data.sire && !data.direccion && !data.notas) {
-    toast('Rellena algún dato antes de guardar');
-    return;
-  }
-  const notes = getNotes();
-  if (state.editingId) {
-    const idx = notes.findIndex(n => n.id === state.editingId);
-    if (idx !== -1) {
-      notes[idx] = { ...notes[idx], ...data, updatedAt: new Date().toISOString() };
-      saveNotes(notes);
-      toast('Nota actualizada');
-    }
-    cancelEdit();
-  } else {
-    const id = Date.now();
-    notes.unshift({ id, ...data, createdAt: new Date().toISOString() });
-    state.selected.add(id);
-    saveNotes(notes);
-    clearForm();
-    toast('Guardada en histórico y añadida al lote');
-  }
-  renderHistory();
-}
-
-function clearForm() {
-  ['raw-input','f-demanda','f-sire','f-externas','f-inicio','f-final','f-direccion','f-num','f-notas']
-    .forEach(id => document.getElementById(id).value = '');
-  setSeg('polo', 'SI');
-  setSeg('mediable', 'NO');
-  applyCfg();
-}
-
-function cancelEdit() {
-  state.editingId = null;
-  document.getElementById('edit-banner').classList.remove('show');
-  clearForm();
-}
-
-function editNote(id) {
-  const n = getNotes().find(x => x.id === id);
-  if (!n) return;
-  state.editingId = id;
-  document.getElementById('edit-banner').classList.add('show');
-  document.getElementById('f-demanda').value = n.demanda || '';
-  document.getElementById('f-sire').value = n.sire || '';
-  setSeg('polo', n.polo || 'SI');
-  setSeg('mediable', n.mediable || 'NO');
-  document.getElementById('f-policias').value = n.policias || '';
-  document.getElementById('f-indicativo').value = n.indicativo || '';
-  document.getElementById('f-externas').value = n.externas || '';
-  document.getElementById('f-fecha').value = n.fecha || '';
-  document.getElementById('f-inicio').value = n.inicio || '';
-  document.getElementById('f-final').value = n.final || '';
-  document.getElementById('f-direccion').value = n.direccion || '';
-  document.getElementById('f-num').value = n.num || '';
-  document.getElementById('f-notas').value = n.notas || '';
-  switchTab('form');
-}
-
-function deleteNote(id) {
-  const notes = getNotes().filter(n => n.id !== id);
-  state.selected.delete(id);
-  saveNotes(notes);
-  renderHistory();
-  toast('Nota eliminada');
-}
-
-function toggleSelect(id) {
-  if (state.selected.has(id)) state.selected.delete(id);
-  else state.selected.add(id);
-  updateNavBadge();
-  renderHistory();
-}
-
-function getFilteredNotes() {
-  const q = (document.getElementById('hist-search').value || '').trim().toLowerCase();
-  const notes = getNotes();
-  if (!q) return notes;
-  return notes.filter(n =>
-    [n.demanda, n.sire, n.direccion, n.num, n.fecha, formatDateES(n.fecha), n.notas, n.policias, n.indicativo]
-      .join(' ').toLowerCase().includes(q)
-  );
-}
-
-function selectAllVisible() {
-  getFilteredNotes().forEach(n => state.selected.add(n.id));
-  updateNavBadge();
-  renderHistory();
-}
-function clearSelection() {
-  state.selected.clear();
-  updateNavBadge();
-  renderHistory();
-}
-
-function renderHistory() {
-  updateNavBadge();
-  const box = document.getElementById('hist-list');
-  const notes = getFilteredNotes();
-  if (!notes.length) {
-    box.innerHTML = '<div class="empty-state">No hay notas en el histórico. Crea una en la pestaña <strong>Nueva nota</strong>.</div>';
-    return;
-  }
-  box.innerHTML = notes.map(n => {
-    const isSel = state.selected.has(n.id);
-    const dir = [n.direccion, n.num ? `nº ${n.num}` : ''].filter(Boolean).join(', ') || 'Sin dirección';
-    const ref = [n.sire ? `SIRE ${n.sire}` : '', n.demanda || ''].filter(Boolean).join(' · ') || 'Nota sin ref.';
-    return `
-      <div class="note-item ${isSel ? 'selected' : ''}">
-        <input class="note-check" type="checkbox" ${isSel ? 'checked' : ''} onchange="toggleSelect(${n.id})">
-        <div class="note-body">
-          <div class="note-head">
-            <span class="note-ref">${esc(ref)}</span>
-            <span class="note-date">${esc(formatDateES(n.fecha))} · ${esc(n.inicio || '--:--')}-${esc(n.final || '--:--')}</span>
-          </div>
-          <div class="note-meta">${esc(dir)}</div>
-          ${n.notas ? `<div class="note-text">${esc(n.notas)}</div>` : ''}
-          <div class="note-actions">
-            <button class="btn btn-primary btn-sm" type="button" onclick="printSingle(${n.id})">Imprimir</button>
-            <button class="btn btn-outline btn-sm" type="button" onclick="editNote(${n.id})">Editar</button>
-            <button class="btn btn-danger btn-sm" type="button" onclick="deleteNote(${n.id})">Borrar</button>
-          </div>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-function buildParteHtml(data, cfg, logo) {
-  if (!data) {
-    return `<div class="parte-box slot-empty"><span>Espacio libre</span></div>`;
-  }
-  const dir = [data.direccion, data.num ? `nº ${data.num}` : ''].filter(Boolean).join(', ') || '—';
-  const logoHtml = logo ? `<img class="p-logo" src="${logo}" alt="Logo">` : '';
-  return `
-    <div class="parte-box">
-      <div class="p-header">
-        <div class="p-brand">
-          ${logoHtml}
-          <div class="p-title">Parte de Servicio</div>
-        </div>
-        <div class="p-sub">${esc(cfg.unidad || '')}</div>
-      </div>
-      <table class="p-grid">
-        <colgroup>
-          <col style="width:26%"><col style="width:18%"><col style="width:16%"><col style="width:14%"><col style="width:26%">
-        </colgroup>
-        <tr>
-          <th>Nº Demanda</th><th>Nº SIRE</th><th>Comisiona Polo</th><th>Mediable</th><th>Indicativo</th>
-        </tr>
-        <tr>
-          <td>${esc(data.demanda || '—')}</td>
-          <td>${esc(data.sire || '—')}</td>
-          <td>${esc(data.polo || 'SI')}</td>
-          <td>${esc(data.mediable || 'NO')}</td>
-          <td>${esc(data.indicativo || '—')}</td>
-        </tr>
-        <tr>
-          <th colspan="2">Policías</th><th colspan="3">Unidades Externas</th>
-        </tr>
-        <tr>
-          <td colspan="2">${esc(data.policias || '—')}</td>
-          <td colspan="3">${esc(data.externas || '—')}</td>
-        </tr>
-        <tr>
-          <th>Fecha</th><th>Hora de Inicio</th><th>Hora Final</th><th colspan="2">Dirección / Núm.</th>
-        </tr>
-        <tr>
-          <td>${esc(formatDateES(data.fecha))}</td>
-          <td>${esc(data.inicio || '—')}</td>
-          <td>${esc(data.final || '—')}</td>
-          <td colspan="2">${esc(dir)}</td>
-        </tr>
-      </table>
-      <div class="p-notes">
-        <span class="p-notes-label">Notas / Actuación realizada</span>
-        ${esc(data.notas || '')}
-      </div>
-      <div class="p-footer">
-        <div>GENERA HORAS EXTRA: SI <span class="chk"></span> NO <span class="chk"></span></div>
-        <div>A4 — 1/2 hoja</div>
-      </div>
-    </div>
-  `;
-}
-
-function getNotesForPrint() {
-  const all = getNotes();
-  const sel = all.filter(n => state.selected.has(n.id));
-  return sel.reverse(); // orden cronológico al imprimir
-}
-
-function renderPrintPages() {
-  const container = document.getElementById('print-pages');
-  const info = document.getElementById('print-info');
-  const list = getNotesForPrint();
-  if (!list.length) {
-    info.textContent = 'No hay notas seleccionadas.';
-    container.innerHTML = '<div class="empty-state">Selecciona una o varias notas en <strong>Histórico</strong> para generar las hojas A4.</div>';
-    return;
-  }
-  const pages = Math.ceil(list.length / 2);
-  info.textContent = `${list.length} nota${list.length > 1 ? 's' : ''} lista${list.length > 1 ? 's' : ''} en ${pages} hoja${pages > 1 ? 's' : ''} A4 (2 por hoja).`;
-  const cfg = getCfg();
-  const logo = getLogo();
-  let html = '';
-  for (let i = 0; i < list.length; i += 2) {
-    html += `
-      <div class="a4-page">
-        ${buildParteHtml(list[i], cfg, logo)}
-        <div class="cut-line"></div>
-        ${buildParteHtml(list[i + 1] || null, cfg, logo)}
-      </div>
-    `;
-  }
-  container.innerHTML = html;
-}
-
-function openPrintSelected() {
-  if (!state.selected.size) { toast('Selecciona al menos una nota'); return; }
-  switchTab('print');
-}
-function printSingle(id) {
-  state.selected = new Set([id]);
-  updateNavBadge();
-  switchTab('print');
-}
-function printBatch() {
-  if (!state.selected.size) { toast('Selecciona al menos una nota'); return; }
-  renderPrintPages();
-  const prevTitle = document.title;
-  document.title = `Partes_Lote_${new Date().toISOString().slice(0,10)}`;
-  window.print();
-  setTimeout(() => { document.title = prevTitle; }, 1000);
-}
-
-function shareSelectedWhatsApp() {
-  const list = getNotesForPrint();
-  if (!list.length) { toast('Selecciona al menos una nota'); return; }
-  const txt = list.map((n, i) => {
-    const dir = [n.direccion, n.num ? `nº ${n.num}` : ''].filter(Boolean).join(', ');
-    return `${i + 1}) ${n.sire || n.demanda || 'Sin ref'} | ${formatDateES(n.fecha)} ${n.inicio || ''}-${n.final || ''} | ${dir}\n${n.notas || ''}`;
-  }).join('\n\n');
-  window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
-}
-
-function exportBackup() {
-  const payload = { cfg: getCfg(), notes: getNotes(), exportedAt: new Date().toISOString() };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `historico_notas_parte_${new Date().toISOString().slice(0,10)}.json`;
-  a.click();
-  toast('Respaldo JSON exportado');
-}
-function importBackup(ev) {
-  const file = ev.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const data = JSON.parse(reader.result);
-      if (data.cfg) localStorage.setItem(KEY_CFG, JSON.stringify(data.cfg));
-      if (Array.isArray(data.notes)) localStorage.setItem(KEY_NOTES, JSON.stringify(data.notes));
-      state.selected.clear();
-      applyCfg();
-      updateNavBadge();
-      renderHistory();
-      renderPrintPages();
-      toast('Respaldo importado');
-    } catch { toast('Archivo JSON no válido'); }
-    ev.target.value = '';
-  };
-  reader.readAsText(file);
-}
-
-(function init() {
-  document.getElementById('f-fecha').value = new Date().toISOString().slice(0, 10);
-  applyCfg();
-  applyLogoUI();
-  updateNavBadge();
-  renderHistory();
+$('fFecha').value=todayStr();
+renderLogo();
+applyConfig(getConfig());
 })();
 </script>
 </body>
