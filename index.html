@@ -51,8 +51,8 @@ html,body{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSyste
 .btn-chip{min-height:44px;padding:0 12px;border-radius:var(--radius-sm);background:#e2e8f0;color:var(--navy);font-size:13px;font-weight:700;border:none;cursor:pointer;white-space:nowrap}
 .btn-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .stack{display:flex;flex-direction:column;gap:10px}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px calc(6px + var(--safe-bottom))}
-.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;color:var(--text-muted);font-size:11px;font-weight:600;padding:4px 0;cursor:pointer}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 8px calc(6px + var(--safe-bottom))}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;color:var(--text-muted);font-size:10.5px;font-weight:600;padding:4px 2px;cursor:pointer;white-space:nowrap}
 .nav-item.active{color:var(--navy)}
 .nav-icon-wrap{width:44px;height:28px;border-radius:14px;display:flex;align-items:center;justify-content:center}
 .nav-item.active .nav-icon-wrap{background:rgba(15,37,55,.1)}
@@ -324,7 +324,16 @@ function switchTab(id){
   if(id==='tab-enviar')$('sharePreview').textContent=buildShareText();
   if(id==='tab-historico')renderHist();
 }
-document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+
+// Al pulsar "Nuevo" en la barra: si ya estás en Nuevo, limpia el formulario para empezar otro parte
+document.querySelectorAll('.nav-item').forEach(b => b.addEventListener('click', () => {
+  const target = b.dataset.tab;
+  if (target === 'tab-nuevo' && $('tab-nuevo').classList.contains('active')) {
+    resetForm('Nuevo parte listo. Campos vaciados.');
+  } else {
+    switchTab(target);
+  }
+}));
 
 function fitPreview(){
   const v=$('previewViewport'),s=$('previewScaler'),sh=$('a5Sheet');if(!v||!s||!sh)return;
@@ -349,25 +358,25 @@ function buildShareText(){
   `• Dirección: ${v('fDireccion')||'-'}${v('fNum')?', nº '+v('fNum'):''}`,v('fNotas')?`\n${v('fNotas')}`:''].filter(Boolean).join('\n');
 }
 
-// ---- Reset / Nuevo parte con feedback claro ----
+// ---- Reset / Nuevo parte con feedback inmediato (sin confirm bloqueante) ----
 function resetForm(msg = 'Nuevo parte listo. Campos vaciados.') {
   setEditing(null);
-  ['rawPLV','fDemanda','fSire','fExternas','fHoraInicio','fHoraFinal','fDireccion','fNum','fNotas'].forEach(i => $(i).value = '');
+  ['rawPLV','fDemanda','fSire','fExternas','fHoraInicio','fHoraFinal','fDireccion','fNum','fNotas'].forEach(i => {
+    const el = $(i);
+    if (el) el.value = '';
+  });
   $('fFecha').value = todayStr();
   setSegmented('fPolo', 'SI');
   setSegmented('fMediable', 'NO');
   applyConfig(getConfig());
   switchTab('tab-nuevo');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  setTimeout(() => $('rawPLV').focus(), 200);
+  window.scrollTo(0, 0);
+  try { $('rawPLV').focus(); } catch (e) {}
   showToast(msg);
 }
 
 function handleNewParte() {
-  const tieneDatos = ['rawPLV','fDemanda','fSire','fExternas','fHoraInicio','fHoraFinal','fDireccion','fNum','fNotas']
-    .some(id => $(id).value.trim() !== '');
-  if (tieneDatos && !confirm('¿Limpiar el formulario y empezar un parte nuevo?')) return;
-  resetForm();
+  resetForm('Formulario vaciado. Listo para un parte nuevo.');
 }
 
 // ---- Extractor AsistentePLV ----
