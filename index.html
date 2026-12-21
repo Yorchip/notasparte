@@ -71,7 +71,7 @@ html,body{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSyste
 .toast{position:fixed;top:calc(74px + var(--safe-top));left:50%;transform:translateX(-50%) translateY(-10px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;z-index:80;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-.hist-title{font-weight:700;font-size:15px}.hist-sub{font-size:12px;color:var(--text-muted);margin-top:2px;overflow-wrap:anywhere}.hist-row{display:flex;gap:8px;margin-top:10px}.hist-row .btn{flex:1;min-width:0}
+.hist-head{display:flex;gap:10px;align-items:center}.hist-head input{width:22px;height:22px;flex:0 0 22px}.hist-title{font-weight:700;font-size:15px}.hist-sub{font-size:12px;color:var(--text-muted);margin-top:2px;overflow-wrap:anywhere}.hist-row{display:flex;gap:8px;margin-top:10px}.hist-row .btn{flex:1;min-width:0}
 .logo-thumb{font-size:10px;color:#64748b;text-align:center}
 .a5-sheet{width:210mm;display:flex;flex-direction:column;gap:4mm}
 .a5-page{display:block;width:210mm;height:148mm;background:#fff;box-shadow:0 8px 24px rgba(15,23,42,.18);border:1px solid #94a3b8}
@@ -146,6 +146,7 @@ html,body{background:#fff!important;margin:0!important;padding:0!important;width
   <p class="no-print preview-hint" id="dorsoHint" style="margin:10px 0 0"></p>
   <div class="no-print stack" style="margin-top:14px">
     <button id="btnPdfVista" class="btn btn-primary" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar PDF (A5)</span></button>
+    <button id="btnSheetNow" class="btn btn-secondary" type="button"><span>PDF en folio A4 (parte arriba)</span></button>
     <button id="btnPrintFromVista" class="btn btn-secondary" type="button"><span>Imprimir</span></button>
   </div>
 </section>
@@ -161,6 +162,11 @@ html,body{background:#fff!important;margin:0!important;padding:0!important;width
 </section>
 <section id="tab-historico" class="tab-panel">
   <div class="card-header" style="padding:0 4px"><h2 class="card-title">Histórico de partes</h2><button id="btnClearHist" class="btn btn-ghost-danger" type="button">Vaciar</button></div>
+  <div class="card" id="selBar">
+    <div class="btn-row" style="margin:0 0 10px"><button id="btnSelAll" class="btn-chip" type="button">Seleccionar todos</button><button id="btnSelNone" class="btn-chip" type="button">Ninguno</button></div>
+    <button id="btnSheets" class="btn btn-primary" type="button">PDF para imprimir en folios (0)</button>
+    <p class="hist-sub" style="margin:8px 0 0">Coloca 2 partes por folio A4, en orden cronológico, con cada dorso justo detrás de su parte. Imprime a doble cara volteando por el borde largo.</p>
+  </div>
   <div id="histList"></div>
 </section>
 </main>
@@ -393,8 +399,9 @@ function layout(data){
   return pages;
 }
 
-function opsToPdf(ops){
-  const n=v=>(+v).toFixed(2),X=v=>n(v*PT),Y=v=>n(PH-v*PT);
+function opsToPdf(ops,dy,ph){
+  dy=dy||0;ph=ph||PH;
+  const n=v=>(+v).toFixed(2),X=v=>n(v*PT),Y=v=>n(ph-(v+dy)*PT);
   const col=h=>{h=h.replace('#','');return [0,2,4].map(i=>(parseInt(h.substr(i,2),16)/255).toFixed(3)).join(' ');};
   return ops.map(p=>{
     if(p.t==='r'){
@@ -403,7 +410,7 @@ function opsToPdf(ops){
       if(p.dash)s+=`[${n(1.6*PT)} ${n(PT)}] 0 d `;
       return s+`${X(p.x)} ${Y(p.y+p.h)} ${n(p.w*PT)} ${n(p.h*PT)} re ${p.fill&&p.stroke?'B':p.fill?'f':'S'} Q`;
     }
-    if(p.t==='l')return `q ${col(p.color)} RG ${n(p.lw*PT)} w ${X(p.x1)} ${Y(p.y1)} m ${X(p.x2)} ${Y(p.y2)} l S Q`;
+    if(p.t==='l')return `q ${col(p.color)} RG ${n(p.lw*PT)} w ${p.dash?`[${n(2*PT)} ${n(1.5*PT)}] 0 d `:''}${X(p.x1)} ${Y(p.y1)} m ${X(p.x2)} ${Y(p.y2)} l S Q`;
     if(p.t==='t'){let px=p.x;const w=tw(p.s,p.size,p.bold);if(p.al==='c')px-=w/2;else if(p.al==='r')px-=w;
       return `BT /${p.bold?'F2':'F1'} ${p.size} Tf ${col(p.color)} rg ${X(px)} ${Y(p.y)} Td (${enc(p.s)}) Tj ET`;}
     if(p.t==='i')return `q ${n(p.w*PT)} 0 0 ${n(p.h*PT)} ${X(p.x)} ${Y(p.y+p.h)} cm /Im1 Do Q`;
@@ -416,25 +423,24 @@ function toSvg(ops){
   let h='<svg class="a5-page" xmlns="http://www.w3.org/2000/svg" width="210mm" height="148mm" viewBox="0 0 210 148" font-family="Helvetica, Arial, sans-serif"><rect width="210" height="148" fill="#fff"/>';
   ops.forEach(p=>{
     if(p.t==='r')h+=`<rect x="${f(p.x)}" y="${f(p.y)}" width="${f(p.w)}" height="${f(p.h)}" fill="${p.fill||'none'}"${p.stroke?` stroke="${p.stroke}" stroke-width="${p.lw||.4}"`:''}${p.dash?' stroke-dasharray="1.6 1"':''}/>`;
-    else if(p.t==='l')h+=`<line x1="${f(p.x1)}" y1="${f(p.y1)}" x2="${f(p.x2)}" y2="${f(p.y2)}" stroke="${p.color}" stroke-width="${p.lw}"/>`;
+    else if(p.t==='l')h+=`<line x1="${f(p.x1)}" y1="${f(p.y1)}" x2="${f(p.x2)}" y2="${f(p.y2)}" stroke="${p.color}" stroke-width="${p.lw}"${p.dash?' stroke-dasharray="2 1.5"':''}/>`;
     else if(p.t==='t')h+=`<text x="${f(p.x)}" y="${f(p.y)}" font-size="${f(p.size*25.4/72)}" font-weight="${p.bold?700:400}" fill="${p.color}" text-anchor="${p.al==='c'?'middle':p.al==='r'?'end':'start'}">${e(p.s)}</text>`;
     else if(p.t==='i'&&logoSrc)h+=`<image href="${logoSrc}" x="${f(p.x)}" y="${f(p.y)}" width="${f(p.w)}" height="${f(p.h)}" preserveAspectRatio="none"/>`;
   });
   return h+'</svg>';
 }
 
-async function buildPDF(data){
-  await loadLogo();
-  const pages=layout(data),img=logoImg,bin=img?atob(logoSrc.split(',')[1]):'';
+async function pdfFromStreams(streams,pw,ph){
+  const img=logoImg,bin=img?atob(logoSrc.split(',')[1]):'';
   const objs=[],add=x=>{objs.push(x);return objs.length;};
   add('');add('');
   const f1=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
   const f2=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
   const im=img?add(`<< /Type /XObject /Subtype /Image /Width ${img.width} /Height ${img.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bin.length} >>\nstream\n${bin}\nendstream`):0;
   const kids=[];
-  pages.forEach(ops=>{
-    const st=opsToPdf(ops),cid=add(`<< /Length ${st.length} >>\nstream\n${st}\nendstream`);
-    kids.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW.toFixed(2)} ${PH.toFixed(2)}] /Contents ${cid} 0 R /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >>${im?` /XObject << /Im1 ${im} 0 R >>`:''} >> >>`)+' 0 R');
+  streams.forEach(st=>{
+    const cid=add(`<< /Length ${st.length} >>\nstream\n${st}\nendstream`);
+    kids.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw.toFixed(2)} ${ph.toFixed(2)}] /Contents ${cid} 0 R /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >>${im?` /XObject << /Im1 ${im} 0 R >>`:''} >> >>`)+' 0 R');
   });
   objs[0]='<< /Type /Catalog /Pages 2 0 R >>';
   objs[1]=`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
@@ -445,24 +451,45 @@ async function buildPDF(data){
   const bytes=new Uint8Array(pdf.length);for(let i=0;i<pdf.length;i++)bytes[i]=pdf.charCodeAt(i)&255;
   return new Blob([bytes],{type:'application/pdf'});
 }
-
+// A5 suelto (1 página, o 2 si hay dorso)
+async function buildPDF(data){await loadLogo();return pdfFromStreams(layout(data).map(o=>opsToPdf(o,0,PH)),PW,PH);}
+// Folios A4 vertical: 2 partes A5 por folio (arriba/abajo). El dorso de cada parte va en la cara trasera,
+// en la MISMA mitad (la impresora debe voltear por el borde largo, lo habitual en dúplex).
+async function buildSheetsPDF(list){
+  await loadLogo();
+  const H4=841.89,half=148.5;
+  const cut=opsToPdf([{t:'l',x1:0,y1:half,x2:210,y2:half,lw:.2,color:'#9ca3af',dash:true}],0,H4);
+  const parts=list.map(layout),streams=[];
+  for(let i=0;i<parts.length;i+=2){
+    const a=parts[i],b=parts[i+1];
+    streams.push([opsToPdf(a[0],0,H4),b?opsToPdf(b[0],half,H4):'',cut].join('\n'));
+    if(a[1]||(b&&b[1]))streams.push([a[1]?opsToPdf(a[1],0,H4):'',b&&b[1]?opsToPdf(b[1],half,H4):'',cut].join('\n'));
+  }
+  return pdfFromStreams(streams,PW,H4);
+}
+async function deliverPDF(blob,name){
+  const file=new File([blob],name,{type:'application/pdf'});
+  if(/iPhone|iPad|Android/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file]});showToast('PDF listo.');return;}catch(e){if(e.name==='AbortError')return;}
+  }
+  const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),4000);showToast('PDF descargado.');
+}
 async function downloadPDF(data){
   data=data||getData();
   try{
-    const blob=await buildPDF(data);
     const base=data.Demanda||(data.Fecha||'').replace(/\//g,'-')||'sin_numero';
-    const name=('Parte_PLV_'+base).replace(/[^\w\-]+/g,'_')+'.pdf';
-    const file=new File([blob],name,{type:'application/pdf'});
-    if(/iPhone|iPad|Android/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]})){
-      try{await navigator.share({files:[file]});showToast('PDF listo.');return;}catch(e){if(e.name==='AbortError')return;}
-    }
-    const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(u),4000);showToast('PDF descargado.');
+    await deliverPDF(await buildPDF(data),('Parte_PLV_'+base).replace(/[^\w\-]+/g,'_')+'.pdf');
   }catch(e){console.error(e);showToast('Error al generar el PDF.');}
+}
+async function downloadSheets(list){
+  if(!list.length){showToast('Selecciona al menos un parte.');return;}
+  try{await deliverPDF(await buildSheetsPDF(list),'Partes_A4_'+todayStr().replace(/\//g,'-')+'.pdf');}
+  catch(e){console.error(e);showToast('Error al generar el PDF.');}
 }
 
 // ---- Histórico (guardado en este dispositivo) ----
-const HIST_KEY=STORAGE_KEY+'_hist';let editingId=null;
+const HIST_KEY=STORAGE_KEY+'_hist';let editingId=null;const sel=new Set();
 const FIELDS=['Demanda','Sire','Policias','Indicativo','Externas','Fecha','HoraInicio','HoraFinal','Direccion','Num','Notas'];
 const getHist=()=>{try{return JSON.parse(localStorage.getItem(HIST_KEY)||'[]');}catch(e){return[];}};
 const setHist=a=>{try{localStorage.setItem(HIST_KEY,JSON.stringify(a));return true;}catch(e){showToast('No se pudo guardar en el histórico.');return false;}};
@@ -485,7 +512,9 @@ function renderHist(){
   if(!a.length){const e=mk('div','card','Aún no hay partes guardados.');e.style.textAlign='center';e.style.color='var(--text-muted)';box.appendChild(e);return;}
   a.forEach(d=>{
     const card=mk('div','card');
-    card.appendChild(mk('div','hist-title',[d.Fecha,d.HoraInicio].filter(Boolean).join(' · ')||'Sin fecha'));
+    const head=mk('label','hist-head'),cb=document.createElement('input');cb.type='checkbox';cb.checked=sel.has(d.id);
+    cb.onchange=()=>{cb.checked?sel.add(d.id):sel.delete(d.id);updSel();};
+    head.append(cb,mk('span','hist-title',[d.Fecha,d.HoraInicio].filter(Boolean).join(' · ')||'Sin fecha'));card.appendChild(head);
     const sub=[d.Demanda&&'Demanda '+d.Demanda,d.Sire&&'SIRE '+d.Sire].filter(Boolean).join(' · ');
     if(sub)card.appendChild(mk('div','hist-sub',sub));
     const addr=[d.Direccion,d.Num&&'nº '+d.Num].filter(Boolean).join(', ');
@@ -494,13 +523,19 @@ function renderHist(){
     const row=mk('div','hist-row');
     const bp=mk('button','btn btn-primary','Descargar PDF');bp.type='button';bp.onclick=()=>downloadPDF(d);
     const be=mk('button','btn-chip','Editar');be.type='button';be.onclick=()=>loadHist(d);
-    const bd=mk('button','btn-chip','Borrar');bd.type='button';bd.onclick=()=>{if(confirm('¿Borrar este parte del histórico?')){setHist(getHist().filter(x=>x.id!==d.id));if(editingId===d.id)editingId=null;renderHist();}};
+    const bd=mk('button','btn-chip','Borrar');bd.type='button';bd.onclick=()=>{if(confirm('¿Borrar este parte del histórico?')){setHist(getHist().filter(x=>x.id!==d.id));sel.delete(d.id);if(editingId===d.id)editingId=null;renderHist();}};
     row.append(bp,be,bd);card.appendChild(row);box.appendChild(card);
   });
+  updSel();
 }
+function updSel(){const n=[...sel].filter(id=>getHist().some(x=>x.id===id)).length;$('btnSheets').textContent=`PDF para imprimir en folios (${n} ${n===1?'parte':'partes'} · ${Math.ceil(n/2)} ${Math.ceil(n/2)===1?'folio':'folios'})`;}
 $('btnSaveHist').addEventListener('click',saveHist);
+$('btnSelAll').addEventListener('click',()=>{getHist().forEach(x=>sel.add(x.id));renderHist();});
+$('btnSelNone').addEventListener('click',()=>{sel.clear();renderHist();});
+$('btnSheets').addEventListener('click',()=>downloadSheets(getHist().filter(x=>sel.has(x.id)).sort((a,b)=>Number(a.id)-Number(b.id))));
+$('btnSheetNow').addEventListener('click',()=>downloadSheets([getData()]));
 $('chkDorso').addEventListener('change',syncAll);
-$('btnClearHist').addEventListener('click',()=>{if(confirm('¿Vaciar todo el histórico?')){setHist([]);editingId=null;renderHist();}});
+$('btnClearHist').addEventListener('click',()=>{if(confirm('¿Vaciar todo el histórico?')){setHist([]);sel.clear();editingId=null;renderHist();}});
 
 // ---- Listeners ----
 $('btnOpenSettings').addEventListener('click',openSettings);
