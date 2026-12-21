@@ -340,17 +340,18 @@ function layout(data){
 
   // Cabecera: logo arriba a la izquierda, unidad y organismo a su lado, demanda y SIRE anchos
   if(logoImg){const bw=38,bh=24,k=Math.min(bw/logoImg.width,bh/logoImg.height),w=logoImg.width*k,h=logoImg.height*k;o.push({t:'i',x:M+(bw-w)/2,y:6+(bh-h)/2,w,h});}
-  const blk=(s,x,w,size,max,min,color)=>{const b=fitBlock(s||'',w,size,true,max,min),lh=b.size*.3528*1.2;b.l.forEach((t,i)=>text(t,x,18-(b.l.length-1)*lh/2+b.size*.3528*.35+i*lh,b.size,true,color,'c'));};
-  blk(data.unidad,66,36,8.5,4,6,INK);
-  blk(data.org,104,36,12.5,3,7.5,NAVY);
-  const wide=(y,label,val,dash)=>{rect(124,y,78,11.5,{stroke:INK,lw:.45,dash:!!dash});text(label,126,y+7.3,7,true,GRAY);const lx=126+tw(label,7,true)+2;text(val,lx,y+7.9,fitSize(val,13,true,200-lx,8),true);};
+  // Unidad y organismo: mismo tamaño de letra (el mayor que quepa a ambos)
+  const bs=Math.min(fitBlock(data.unidad||'',42,12.5,true,3,7).size,fitBlock(data.org||'',42,12.5,true,3,7).size);
+  const blk=(s,x,color)=>{const l=wrap(s||'',42,bs,true).slice(0,3),lh=bs*.3528*1.2;l.forEach((t,i)=>text(t,x,18-(l.length-1)*lh/2+bs*.3528*.35+i*lh,bs,true,color,'c'));};
+  blk(data.unidad,70,INK);blk(data.org,116,NAVY);
+  const wide=(y,label,val,dash)=>{rect(140,y,62,11.5,{stroke:INK,lw:.45,dash:!!dash});text(label,142,y+7.3,7,true,GRAY);const lx=142+tw(label,7,true)+2;text(val,lx,y+7.9,fitSize(val,13,true,200-lx,8),true);};
   wide(6,'Nº DEMANDA:',v('Demanda'));wide(18.5,'Nº SIRE:',v('Sire'),true);
 
   // Franja de lado a lado: POLO (pequeño) | PARTE DE SERVICIO (largo) | MEDIABLE (pequeño)
-  rect(M,31,194,8,{stroke:INK,lw:.5});line(53,31,53,39,.5);line(166,31,166,39,.5);
+  rect(M,31,194,8,{stroke:INK,lw:.5});line(54,31,54,39,.5);line(164,31,164,39,.5);
   const side=(x0,label,val)=>{text(label,x0,36,6.5,true);let xx=x0+tw(label,6.5,true)+2;['SI','NO'].forEach(q=>{cbox(xx,33.4,val===q);text(q,xx+4.2,36,6.5,true);xx+=4.2+tw(q,6.5,true)+2.4;});};
-  side(10,'COMISIONA POLO:',data.polo);side(168,'MEDIABLE:',data.mediable);
-  text('PARTE DE SERVICIO',109.5,36.9,15,true,NAVY,'c');
+  side(10,'COMISIONA POLO:',data.polo);side(166,'MEDIABLE:',data.mediable);
+  text('PARTE DE SERVICIO',109,36.9,15,true,NAVY,'c');
 
   // Tabla de datos a todo el ancho (2 filas bajas)
   const TY=39,RH=10.5;
