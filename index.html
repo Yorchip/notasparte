@@ -325,8 +325,9 @@ function wrap(s,maxW,size,bold){
   return out;
 }
 function fitSize(s,size,bold,maxW,min){while(size>min&&tw(s,size,bold)>maxW)size-=0.5;return size;}
+function fitBlock(s,w,size,bold,maxL,min){let l=wrap(s,w,size,bold);const ok=a=>a.length<=maxL&&a.every(t=>tw(t,size,bold)<=w);while(!ok(l)&&size>min){size-=.5;l=wrap(s,w,size,bold);}return{l,size};}
 
-const NAVY='#000000',INK='#111827',GRAY='#334155';
+const NAVY='#0f2537',INK='#111827',GRAY='#334155';
 /* Un único "layout" (lista de operaciones en mm) alimenta la vista previa (SVG) y el PDF. */
 function layout(data){
   const pages=[];let o=[];
@@ -337,40 +338,30 @@ function layout(data){
   const cbox=(x,y,on)=>{rect(x,y,3.2,3.2,{fill:'#ffffff',stroke:INK,lw:.35});if(on){line(x+.7,y+.7,x+2.5,y+2.5,.45,'#000000');line(x+2.5,y+.7,x+.7,y+2.5,.45,'#000000');}};
   const M=8,R=202;
 
-  // Logo grande (columna izquierda) + unidad en texto pequeño debajo
-  if(logoImg){const bw=42,bh=41,k=Math.min(bw/logoImg.width,bh/logoImg.height),w=logoImg.width*k,h=logoImg.height*k;o.push({t:'i',x:M+(bw-w)/2,y:6+(bh-h)/2,w,h});}
-  wrap(data.unidad||'',42,6.5,true).slice(0,3).forEach((t,i)=>text(t,29,50.2+i*2.7,6.5,true,INK,'c'));
+  // Cabecera: logo arriba a la izquierda, unidad y organismo a su lado, demanda y SIRE anchos
+  if(logoImg){const bw=38,bh=24,k=Math.min(bw/logoImg.width,bh/logoImg.height),w=logoImg.width*k,h=logoImg.height*k;o.push({t:'i',x:M+(bw-w)/2,y:6+(bh-h)/2,w,h});}
+  const blk=(s,x,w,size,max,min,color)=>{const b=fitBlock(s||'',w,size,true,max,min),lh=b.size*.3528*1.2;b.l.forEach((t,i)=>text(t,x,18-(b.l.length-1)*lh/2+b.size*.3528*.35+i*lh,b.size,true,color,'c'));};
+  blk(data.unidad,66,36,8.5,4,6,INK);
+  blk(data.org,104,36,12.5,3,7.5,NAVY);
+  const wide=(y,label,val,dash)=>{rect(124,y,78,11.5,{stroke:INK,lw:.45,dash:!!dash});text(label,126,y+7.3,7,true,GRAY);const lx=126+tw(label,7,true)+2;text(val,lx,y+7.9,fitSize(val,13,true,200-lx,8),true);};
+  wide(6,'Nº DEMANDA:',v('Demanda'));wide(18.5,'Nº SIRE:',v('Sire'),true);
 
-  // Organismo junto al logo
-  const org=data.org||'';let os=12.5,ol=wrap(org,62,os,true);
-  while(ol.length>2&&os>8){os-=.5;ol=wrap(org,62,os,true);}
-  const olh=os*.3528*1.15;
-  ol.forEach((t,i)=>text(t,85,11.25-(ol.length-1)*olh/2+os*.3528*.35+i*olh,os,true,NAVY,'c'));
+  // Franja de lado a lado: POLO (pequeño) | PARTE DE SERVICIO (largo) | MEDIABLE (pequeño)
+  rect(M,31,194,8,{stroke:INK,lw:.5});line(53,31,53,39,.5);line(166,31,166,39,.5);
+  const side=(x0,label,val)=>{text(label,x0,36,6.5,true);let xx=x0+tw(label,6.5,true)+2;['SI','NO'].forEach(q=>{cbox(xx,33.4,val===q);text(q,xx+4.2,36,6.5,true);xx+=4.2+tw(q,6.5,true)+2.4;});};
+  side(10,'COMISIONA POLO:',data.polo);side(168,'MEDIABLE:',data.mediable);
+  text('PARTE DE SERVICIO',109.5,36.9,15,true,NAVY,'c');
 
-  // Nº demanda y SIRE (cajas bajas)
-  rect(118,6,50,10.5,{stroke:INK,lw:.45});text('Nº DEMANDA:',119.6,9.5,6.5,true,GRAY);
-  const dv=v('Demanda');text(dv,119.6,15,fitSize(dv,13,true,46.8,8),true);
-  rect(170,6,32,10.5,{stroke:INK,lw:.45,dash:true});text('Nº SIRE:',171.6,9.5,6.5,true,GRAY);
-  text(v('Sire'),171.6,15,13,true);
-
-  // Franja: POLO / título / MEDIABLE (compactos)
-  rect(54,18,R-54,8,{fill:'#f8fafc',stroke:INK,lw:.5});line(100,18,100,26,.5);line(162,18,162,26,.5);
-  const side=(x0,label,val)=>{text(label,x0,22.9,7,true);let xx=x0+tw(label,7,true)+2;['SI','NO'].forEach(q=>{cbox(xx,20.4,val===q);text(q,xx+4.2,22.9,7,true);xx+=4.2+tw(q,7,true)+2.4;});};
-  side(56,'COMISIONA POLO:',data.polo);side(164,'MEDIABLE:',data.mediable);
-  text('PARTE DE SERVICIO',131,23.5,13,true,NAVY,'c');
-
-  // Tabla de datos (filas bajas)
-  const TY=26,RH=10.5,X0=54,X1=X0+148*.30,X2=X0+148*.56;
-  rect(X0,TY,R-X0,RH*3,{stroke:INK,lw:.5});
-  line(X0,TY+RH,R,TY+RH,.35);line(X0,TY+2*RH,R,TY+2*RH,.35);
-  line(X1,TY,X1,TY+2*RH,.35);line(X2,TY,X2,TY+2*RH,.35);line(172,TY+2*RH,172,TY+3*RH,.35);
+  // Tabla de datos a todo el ancho (2 filas bajas)
+  const TY=39,RH=10.5;
+  rect(M,TY,194,RH*2,{stroke:INK,lw:.5});line(M,TY+RH,R,TY+RH,.35);
+  [54,90,126,164].forEach(x=>line(x,TY,x,TY+RH,.35));[108,132].forEach(x=>line(x,TY+RH,x,TY+2*RH,.35));
   const cell=(x,y,w,l,val)=>{text(l,x+1.6,y+3.5,6.5,true,GRAY);text(val,x+1.6,y+8.9,fitSize(val,12,false,w-3.2,7.5));};
-  cell(X0,TY,X1-X0,'POLICIAS:',v('Policias'));cell(X1,TY,X2-X1,'INDICATIVO:',v('Indicativo'));cell(X2,TY,R-X2,'UNIDADES EXTERNAS:',v('Externas'));
-  cell(X0,TY+RH,X1-X0,'FECHA:',v('Fecha'));cell(X1,TY+RH,X2-X1,'HORA DE INICIO:',v('HoraInicio'));cell(X2,TY+RH,R-X2,'HORA FINAL:',v('HoraFinal'));
-  cell(X0,TY+2*RH,172-X0,'DIRECCIÓN:',v('Direccion'));cell(172,TY+2*RH,R-172,'NÚM.',v('Num'));
+  cell(8,TY,46,'POLICIAS:',v('Policias'));cell(54,TY,36,'INDICATIVO:',v('Indicativo'));cell(90,TY,36,'FECHA:',v('Fecha'));cell(126,TY,38,'HORA DE INICIO:',v('HoraInicio'));cell(164,TY,38,'HORA FINAL:',v('HoraFinal'));
+  cell(8,TY+RH,100,'DIRECCIÓN:',v('Direccion'));cell(108,TY+RH,24,'NÚM.',v('Num'));cell(132,TY+RH,70,'UNIDADES EXTERNAS:',v('Externas'));
 
   // Notas (hoja principal)
-  const NY=59.5,NB=132;
+  const NY=62,NB=132;
   rect(M,NY,194,NB-NY,{stroke:INK,lw:.5});
   const ys=[];for(let ly=NY+12;ly<=NB-1;ly+=8)ys.push(ly);
   ys.forEach(ly=>line(10,ly,200,ly,.2,'#64748b'));
