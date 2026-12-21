@@ -190,7 +190,10 @@ html,body{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSyste
         <div class="field"><label for="fNum">Núm.</label><input id="fNum" class="input input-center" type="text" placeholder="Nº"></div>
       </div>
       <div class="field col-span-2"><label for="fNotas">Notas (escuetas, sin repetir SIRE ni dirección)</label><textarea id="fNotas" class="textarea" placeholder="Descripción breve de la intervención..."></textarea></div>
-      <div class="col-span-2"><button id="btnSaveHist" class="btn btn-primary" type="button">Guardar en histórico</button></div>
+      <div class="col-span-2 stack">
+        <button id="btnSaveHist" class="btn btn-primary" type="button">Guardar en histórico</button>
+        <button id="btnNewParte" class="btn btn-secondary" type="button">Nuevo parte (limpiar y empezar)</button>
+      </div>
     </div>
   </div>
 </section>
@@ -344,6 +347,27 @@ function buildShareText(){
   `• Policías: ${v('fPolicias')||'-'} | Indicativo: ${v('fIndicativo')||'-'}`,v('fExternas')?`• Unidades externas: ${v('fExternas')}`:'',
   `• Fecha: ${v('fFecha')||'-'} | Horario: ${v('fHoraInicio')||'--:--'} - ${v('fHoraFinal')||'--:--'}`,
   `• Dirección: ${v('fDireccion')||'-'}${v('fNum')?', nº '+v('fNum'):''}`,v('fNotas')?`\n${v('fNotas')}`:''].filter(Boolean).join('\n');
+}
+
+// ---- Reset / Nuevo parte con feedback claro ----
+function resetForm(msg = 'Nuevo parte listo. Campos vaciados.') {
+  setEditing(null);
+  ['rawPLV','fDemanda','fSire','fExternas','fHoraInicio','fHoraFinal','fDireccion','fNum','fNotas'].forEach(i => $(i).value = '');
+  $('fFecha').value = todayStr();
+  setSegmented('fPolo', 'SI');
+  setSegmented('fMediable', 'NO');
+  applyConfig(getConfig());
+  switchTab('tab-nuevo');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(() => $('rawPLV').focus(), 200);
+  showToast(msg);
+}
+
+function handleNewParte() {
+  const tieneDatos = ['rawPLV','fDemanda','fSire','fExternas','fHoraInicio','fHoraFinal','fDireccion','fNum','fNotas']
+    .some(id => $(id).value.trim() !== '');
+  if (tieneDatos && !confirm('¿Limpiar el formulario y empezar un parte nuevo?')) return;
+  resetForm();
 }
 
 // ---- Extractor AsistentePLV ----
@@ -525,9 +549,7 @@ async function buildSheetsPDF(list){
   const streams=[];
   for(let i=0;i<parts.length;i+=2){
     const a=parts[i],b=parts[i+1];
-    // Cara delantera (anverso): parte A arriba (dy=0), parte B abajo (dy=half)
     streams.push([opsToPdf(a[0],0,H4),b?opsToPdf(b[0],half,H4):'',cut].join('\n'));
-    // Cara trasera (reverso): siempre se añade para imprimir a doble cara (borde largo)
     streams.push([a[1]?opsToPdf(a[1],0,H4):'',b&&b[1]?opsToPdf(b[1],half,H4):'',cut].join('\n'));
   }
   return pdfFromStreams(streams,PW,H4);
@@ -627,6 +649,8 @@ $('fileImportHist').addEventListener('change',e=>{
 });
 
 $('btnSaveHist').addEventListener('click',saveHist);
+$('btnNewParte').addEventListener('click',handleNewParte);
+$('btnClearForm').addEventListener('click',handleNewParte);
 $('btnCancelEdit').addEventListener('click',()=>{setEditing(null);showToast('Edición cancelada. Al guardar se creará uno nuevo.');});
 $('btnSelAll').addEventListener('click',()=>{getHist().forEach(x=>sel.add(x.id));renderHist();});
 $('btnSelNone').addEventListener('click',()=>{sel.clear();renderHist();});
@@ -645,11 +669,6 @@ $('btnAdd15').addEventListener('click',()=>{
   const s=$('fHoraInicio').value.trim();if(!s){showToast('Indica primero la hora de inicio.');return;}
   const e=addMinutes(s,15);if(!e){showToast('Formato de hora inválido (HH:MM).');return;}
   $('fHoraFinal').value=e;syncAll();showToast(`Hora final: ${e}`);
-});
-$('btnClearForm').addEventListener('click',()=>{
-  setEditing(null);
-  ['rawPLV','fDemanda','fSire','fExternas','fHoraInicio','fHoraFinal','fDireccion','fNum','fNotas'].forEach(i=>$(i).value='');
-  $('fFecha').value=todayStr();setSegmented('fPolo','SI');setSegmented('fMediable','NO');applyConfig(getConfig());showToast('Formulario limpio.');
 });
 $('btnToggleZoom').addEventListener('click',()=>{state.zoomFull=!state.zoomFull;fitPreview();});
 $('btnPrintFromVista').addEventListener('click',printA5);
