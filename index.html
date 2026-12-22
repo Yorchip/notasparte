@@ -116,14 +116,14 @@ html,body{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSyste
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <nav class="bottom-nav" aria-label="Navegación principal">
-  <button class="nav-item active" data-tab="tab-nuevo" type="button"><span class="nav-icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></span><span>Nuevo</span></button>
+  <button class="nav-item active" data-tab="tab-nuevo" type="button"><span class="nav-icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></span><span>Parte</span></button>
   <button class="nav-item" data-tab="tab-vista" type="button"><span class="nav-icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="9" x2="18" y2="9"/><line x1="6" y1="13" x2="14" y2="13"/></svg></span><span>Vista A5</span></button>
   <button class="nav-item" data-tab="tab-historico" type="button"><span class="nav-icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span><span>Histórico</span></button>
   <button class="nav-item" data-tab="tab-enviar" type="button"><span class="nav-icon-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span><span>Enviar</span></button>
 </nav>
 
 <main class="app-main">
-<!-- NUEVO -->
+<!-- PARTE -->
 <section id="tab-nuevo" class="tab-panel active">
   <div class="card">
     <div class="card-header"><h2 class="card-title">Pegado rápido · AsistentePLV</h2></div>
@@ -234,7 +234,7 @@ html,body{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSyste
 
 <script>
 (function(){
-const STORAGE_KEY='plv_parte_a5_app_v2', LOGO_KEY=STORAGE_KEY+'_logo', HIST_KEY=STORAGE_KEY+'_hist';
+const STORAGE_KEY='plv_parte_a5_app_v2', LOGO_KEY=STORAGE_KEY+'_logo', HIST_KEY=STORAGE_KEY+'_hist', DRAFT_KEY=STORAGE_KEY+'_draft';
 const DEFAULTS={tip1:'',tip2:'',indicativo:'',unidad:'',org:''};
 const state={polo:'SI',mediable:'NO',zoomFull:false};
 const $=id=>document.getElementById(id);
@@ -282,6 +282,27 @@ function saveConfig(){
 const openSettings=()=>$('settingsModal').classList.add('open');
 const closeSettings=()=>$('settingsModal').classList.remove('open');
 
+// ---- Borrador automático ----
+function saveDraft(){
+  try{
+    const d=getData();d.raw=$('rawPLV').value;
+    localStorage.setItem(DRAFT_KEY,JSON.stringify(d));
+  }catch(e){}
+}
+function loadDraft(){
+  try{
+    const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');
+    if(!d)return false;
+    FIELDS.forEach(k=>{if(d[k]!==undefined&&d[k]!=='')$('f'+k).value=d[k];});
+    if(d.raw!==undefined)$('rawPLV').value=d.raw;
+    if(d.polo)setSegmented('fPolo',d.polo);
+    if(d.mediable)setSegmented('fMediable',d.mediable);
+    $('chkDorso').checked=!!d.dorso;
+    return true;
+  }catch(e){return false;}
+}
+function clearDraft(){try{localStorage.removeItem(DRAFT_KEY);}catch(e){}}
+
 // ---- Segmentados / pestañas ----
 document.querySelectorAll('.segmented').forEach(g=>{const f=g.dataset.field;g.querySelectorAll('.seg-btn').forEach(b=>b.addEventListener('click',()=>{g.querySelectorAll('.seg-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(f==='fPolo')state.polo=b.dataset.value;if(f==='fMediable')state.mediable=b.dataset.value;syncAll();}));});
 function setSegmented(f,v){const g=document.querySelector(`.segmented[data-field="${f}"]`);if(!g)return;g.querySelectorAll('.seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.value===v));if(f==='fPolo')state.polo=v;if(f==='fMediable')state.mediable=v;}
@@ -294,12 +315,7 @@ function switchTab(id){
   if(id==='tab-enviar')$('sharePreview').textContent=buildShareText();
   if(id==='tab-historico')renderHist();
 }
-// Pulsar "Nuevo" estando ya en Nuevo vacía el formulario para empezar otro parte
-document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>{
-  const t=b.dataset.tab;
-  if(t==='tab-nuevo'&&$('tab-nuevo').classList.contains('active'))resetForm('Nuevo parte listo. Campos vaciados.');
-  else switchTab(t);
-}));
+document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 
 function fitPreview(){
   const v=$('previewViewport'),s=$('previewScaler'),sh=$('a5Sheet');if(!v||!s||!sh)return;
@@ -309,7 +325,7 @@ function fitPreview(){
 }
 window.addEventListener('resize',()=>{if($('tab-vista').classList.contains('active')||(isWide()&&$('tab-nuevo').classList.contains('active')))fitPreview();});
 
-function syncAll(){renderSheet();$('sharePreview').textContent=buildShareText();}
+function syncAll(){renderSheet();$('sharePreview').textContent=buildShareText();saveDraft();}
 function renderSheet(){
   const pg=layout(getData());
   $('a5Sheet').innerHTML=pg.map(toSvg).join('');
@@ -327,6 +343,7 @@ function buildShareText(){
 // ---- Nuevo parte ----
 function setEditing(id){editingId=id;$('editBanner').classList.toggle('show',!!id);}
 function resetForm(msg){
+  clearDraft();
   setEditing(null);
   ['rawPLV','fDemanda','fSire','fExternas','fHoraInicio','fHoraFinal','fDireccion','fNum','fNotas'].forEach(i=>{const el=$(i);if(el)el.value='';});
   $('fFecha').value=todayStr();$('chkDorso').checked=false;
@@ -349,13 +366,17 @@ function parseAsistentePLV(){
   const mm=mA||mE;
   if(mm){$('fFecha').value=mm[1];$('fHoraInicio').value=mm[2];$('fHoraFinal').value=addMinutes(mm[2],15);}
   else if(!$('fFecha').value.trim())$('fFecha').value=todayStr();
-  const mDesc=text.match(/Descripci[oó]n\s*Llamada\s*:\s*([\s\S]*?)(?=\n\s*(?:Hora\s*Entrada|Descripci[oó]n\s*Intervenci[oó]n|Hora\s*Asignaci[oó]n|$))/i);
-  const mInt=text.match(/Descripci[oó]n\s*Intervenci[oó]n\s*092\s*:\s*([\s\S]*?)(?=\n\s*(?:Hora\s*Asignaci[oó]n|$))/i);
+
+  // Captura robusta de "Descripción de la llamada" y "Descripción Intervención 092"
+  const mDesc=text.match(/Descripci[oó]n\s*(?:de\s*la\s*)?Llamada\s*:\s*([\s\S]*?)(?=\n\s*(?:Hora\s*Entrada|Descripci[oó]n\s*Intervenci[oó]n|Hora\s*Asignaci[oó]n|Ubicaci[oó]n|ID\s*SIRE|ID\s*Demanda|$))/i);
+  const mInt=text.match(/Descripci[oó]n\s*(?:de\s*la\s*)?Intervenci[oó]n(?:\s*092)?\s*:\s*([\s\S]*?)(?=\n\s*(?:Hora\s*Asignaci[oó]n|Hora\s*Entrada|Ubicaci[oó]n|ID\s*SIRE|ID\s*Demanda|$))/i);
   const clean=s=>s.replace(/`/g,'').replace(/\[\d{2}:\d{2}\s*PLV\\[^\]]+\]\s*/gi,'').replace(/\s+/g,' ').trim();
   const parts=[];
-  [mDesc,mInt].forEach(m=>{if(m){const d=clean(m[1]);if(d&&d.toUpperCase()!=='N/A')parts.push(d);}});
+  if(mDesc){const d=clean(mDesc[1]);if(d&&d.toUpperCase()!=='N/A')parts.push(d);}
+  if(mInt){const d=clean(mInt[1]);if(d&&d.toUpperCase()!=='N/A'&&!parts.includes(d))parts.push(d);}
   if(parts.length){
-    const comb=parts.join(' ');$('fNotas').value=comb;
+    const comb=parts.join(' — ');
+    $('fNotas').value=comb;
     const ext=[];if(/\bCNP\b/i.test(comb))ext.push('CNP');if(/\bCICU\b|\bSAMU\b|\bSVB\b/i.test(comb))ext.push('CICU');if(/\bBOMBEROS?\b/i.test(comb))ext.push('Bomberos');
     if(ext.length&&!$('fExternas').value.trim())$('fExternas').value=ext.join(', ');
   }
@@ -390,7 +411,6 @@ function fitBlock(s,w,size,bold,maxL,min){let l=wrap(s,w,size,bold);const ok=a=>
 
 const NAVY='#0f2537',INK='#111827',GRAY='#334155';
 
-// Devuelve [anverso] o [anverso, dorso]. El dorso se incluye si se pide o si las notas no caben.
 function layout(data){
   const v=k=>String(data[k]||'').trim();
   const M=8,R=202;
@@ -400,7 +420,6 @@ function layout(data){
   const text=(s,x,y,size,bold,color,al)=>{if(s)o.push({t:'t',s,x,y,size,bold:!!bold,color:color||'#000000',al:al||'l'});};
   const cbox=(x,y,on)=>{rect(x,y,3.2,3.2,{fill:'#ffffff',stroke:INK,lw:.35});if(on){line(x+.7,y+.7,x+2.5,y+2.5,.45,'#000000');line(x+2.5,y+.7,x+.7,y+2.5,.45,'#000000');}};
 
-  // Cabecera: logo arriba a la izquierda, unidad y organismo a su lado (mismo tamaño), demanda y SIRE a la derecha
   if(logoImg){const bw=38,bh=24,k=Math.min(bw/logoImg.width,bh/logoImg.height),w=logoImg.width*k,h=logoImg.height*k;o.push({t:'i',x:M+(bw-w)/2,y:6+(bh-h)/2,w,h});}
   const bs=Math.min(fitBlock(data.unidad||'',42,12.5,true,3,7).size,fitBlock(data.org||'',42,12.5,true,3,7).size);
   const blk=(s,x,color)=>{const l=wrap(s||'',42,bs,true).slice(0,3),lh=bs*.3528*1.2;l.forEach((t,i)=>text(t,x,18-(l.length-1)*lh/2+bs*.3528*.35+i*lh,bs,true,color,'c'));};
@@ -408,13 +427,11 @@ function layout(data){
   const wide=(y,label,val,dash)=>{rect(140,y,62,11.5,{stroke:INK,lw:.45,dash:!!dash});text(label,142,y+7.3,7,true,GRAY);const lx=142+tw(label,7,true)+2;text(val,lx,y+7.9,fitSize(val,13,true,200-lx,8),true);};
   wide(6,'Nº DEMANDA:',v('Demanda'));wide(18.5,'Nº SIRE:',v('Sire'),true);
 
-  // Franja a lado a lado: POLO | PARTE DE SERVICIO | MEDIABLE
   rect(M,31,194,8,{stroke:INK,lw:.5});line(54,31,54,39,.5);line(164,31,164,39,.5);
   const side=(x0,label,val)=>{text(label,x0,36,6.5,true);let xx=x0+tw(label,6.5,true)+2;['SI','NO'].forEach(q=>{cbox(xx,33.4,val===q);text(q,xx+4.2,36,6.5,true);xx+=4.2+tw(q,6.5,true)+2.4;});};
   side(10,'COMISIONA POLO:',data.polo);side(166,'MEDIABLE:',data.mediable);
   text('PARTE DE SERVICIO',109,36.9,15,true,NAVY,'c');
 
-  // Tabla de datos
   const TY=39,RH=10.5;
   rect(M,TY,194,RH*2,{stroke:INK,lw:.5});line(M,TY+RH,R,TY+RH,.35);
   [54,90,126,164].forEach(x=>line(x,TY,x,TY+RH,.35));[108,132].forEach(x=>line(x,TY+RH,x,TY+2*RH,.35));
@@ -422,7 +439,6 @@ function layout(data){
   cell(8,TY,46,'POLICIAS:',v('Policias'));cell(54,TY,36,'INDICATIVO:',v('Indicativo'));cell(90,TY,36,'FECHA:',v('Fecha'));cell(126,TY,38,'HORA DE INICIO:',v('HoraInicio'));cell(164,TY,38,'HORA FINAL:',v('HoraFinal'));
   cell(8,TY+RH,100,'DIRECCIÓN:',v('Direccion'));cell(108,TY+RH,24,'NÚM.',v('Num'));cell(132,TY+RH,70,'UNIDADES EXTERNAS:',v('Externas'));
 
-  // Notas (anverso)
   const NY=62,NB=132;
   rect(M,NY,194,NB-NY,{stroke:INK,lw:.5});
   const ys=[];for(let ly=NY+12;ly<=NB-1;ly+=8)ys.push(ly);
@@ -432,13 +448,11 @@ function layout(data){
   if(all.length>ys.length)text('(continúa al dorso)',200,NY+4,7,true,GRAY,'r');
   all.slice(0,ys.length).forEach((t,i)=>text(t,10.5,ys[i]-1.6,11.5,false));
 
-  // Horas extra
   const L='GENERA HORAS EXTRA:',lw=tw(L,9,true),sw=tw('SI',9,true),nw=tw('NO',9,true);
   let xx=105-(lw+4+4.4+sw+4+4.4+nw)/2;
   text(L,xx,138.4,9,true);xx+=lw+4;cbox(xx,135.7,false);text('SI',xx+4.4,138.4,9,true);xx+=4.4+sw+4;cbox(xx,135.7,false);text('NO',xx+4.4,138.4,9,true);
   const pages=[o];
 
-  // Dorso: solo si se pide o si las notas no caben
   const rest=all.slice(ys.length);
   if(data.dorso||rest.length){
     o=[];
@@ -508,11 +522,8 @@ async function pdfFromStreams(streams,pw,ph){
   return new Blob([bytes],{type:'application/pdf'});
 }
 
-// A5 suelto: 1 página, o 2 si lleva dorso
 async function buildPDF(data){await loadLogo();return pdfFromStreams(layout(data).map(o=>opsToPdf(o,0,PH)),PW,PH);}
 
-// Folios A4 vertical: siempre doble cara. Arriba un parte, abajo el siguiente.
-// El dorso de cada parte va en la misma mitad de la cara trasera; si no tiene, ese hueco sale en blanco.
 async function buildSheetsPDF(list){
   await loadLogo();
   const H4=841.89,half=148.5;
@@ -547,7 +558,7 @@ async function downloadSheets(list){
   catch(e){console.error(e);showToast('Error al generar el PDF.');}
 }
 
-// ---- Histórico (en este dispositivo) + Exportar/Importar JSON ----
+// ---- Histórico + Exportar/Importar JSON ----
 let editingId=null;const sel=new Set();
 const FIELDS=['Demanda','Sire','Policias','Indicativo','Externas','Fecha','HoraInicio','HoraFinal','Direccion','Num','Notas'];
 const getHist=()=>{try{return JSON.parse(localStorage.getItem(HIST_KEY)||'[]');}catch(e){return[];}};
@@ -639,7 +650,7 @@ $('btnCloseSettings').addEventListener('click',closeSettings);
 $('btnSaveSettings').addEventListener('click',saveConfig);
 $('settingsModal').addEventListener('click',e=>{if(e.target===$('settingsModal'))closeSettings();});
 $('btnParsePLV').addEventListener('click',parseAsistentePLV);
-$('btnClearRaw').addEventListener('click',()=>{$('rawPLV').value='';});
+$('btnClearRaw').addEventListener('click',()=>{$('rawPLV').value='';saveDraft();});
 $('btnAdd15').addEventListener('click',()=>{
   const s=$('fHoraInicio').value.trim();if(!s){showToast('Indica primero la hora de inicio.');return;}
   const e=addMinutes(s,15);if(!e){showToast('Formato de hora inválido (HH:MM).');return;}
@@ -651,12 +662,13 @@ $('btnPrintFromEnviar').addEventListener('click',printA5);
 $('btnPdfVista').addEventListener('click',()=>downloadPDF());
 $('btnPdfEnviar').addEventListener('click',()=>downloadPDF());
 $('btnCopy').addEventListener('click',copySummary);
-['fDemanda','fSire','fPolicias','fIndicativo','fExternas','fFecha','fHoraInicio','fHoraFinal','fDireccion','fNum','fNotas'].forEach(id=>$(id).addEventListener('input',syncAll));
+['rawPLV','fDemanda','fSire','fPolicias','fIndicativo','fExternas','fFecha','fHoraInicio','fHoraFinal','fDireccion','fNum','fNotas'].forEach(id=>$(id).addEventListener('input',syncAll));
 $('chkDorso').addEventListener('change',syncAll);
 
 $('fFecha').value=todayStr();
 renderLogo();
 applyConfig(getConfig());
+if(loadDraft())syncAll();
 })();
 </script>
 </body>
